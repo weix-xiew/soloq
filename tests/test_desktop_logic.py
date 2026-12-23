@@ -274,3 +274,14 @@ def test_the_installer_and_the_app_agree():
     script = (Path(__file__).resolve().parent.parent / "tools" / "SoloQ.iss").read_text("utf-8-sig")
     assert install._ENTRY.removesuffix("_is1") in script
     assert "CheckForMutexes('SoloQ.Running')" in script
+
+
+def test_a_typed_letter_cannot_delete_the_library():
+    """In a Yes/No message box one letter is an answer, and people type while the uninstaller opens its question."""
+    from pathlib import Path
+
+    script = (Path(__file__).resolve().parent.parent / "tools" / "SoloQ.iss").read_text("utf-8-sig")
+    question = script[script.index("function WantsDataDeleted") : script.index("procedure CurUninstallStepChanged")]
+    assert "SuppressibleTaskDialogMsgBox" in question and "IDYES) = IDNO" in question
+    labels = [line for line in script.splitlines() if ".DataKeep=" in line or ".DataDelete=" in line]
+    assert len(labels) == 4 and not any("&" in label for label in labels)

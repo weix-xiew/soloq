@@ -38,8 +38,14 @@ Name: "sk"; MessagesFile: "compiler:Languages\Slovak.isl"
 [CustomMessages]
 en.StillRunning=SoloQ is running. Quit it, also from the notification area next to the clock, and choose Retry.
 sk.StillRunning=SoloQ je spustený. Ukonči ho, aj v oznamovacej oblasti pri hodinách, a zvoľ Znova.
-en.DeleteData=Do you also want to delete your SoloQ library, playlists and settings?%n%nThe songs in your music folder stay either way.
-sk.DeleteData=Chceš odstrániť aj knižnicu, playlisty a nastavenia SoloQ?%n%nSkladby v priečinku s hudbou zostanú v oboch prípadoch.
+en.DataTitle=Keep your SoloQ library?
+en.DataText=It holds your playlists, likes and settings. The songs in your music folder stay either way.
+en.DataKeep=Keep the library
+en.DataDelete=Delete the library, playlists and settings
+sk.DataTitle=Ponechať knižnicu SoloQ?
+sk.DataText=Sú v nej playlisty, obľúbené skladby a nastavenia. Skladby v priečinku s hudbou zostanú v oboch prípadoch.
+sk.DataKeep=Ponechať knižnicu
+sk.DataDelete=Odstrániť knižnicu, playlisty a nastavenia
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"
@@ -90,9 +96,21 @@ begin
   RemoveDir(Folder);
 end;
 
+{ Not a Yes/No message box: there a single letter typed as the window appears is an answer, and it deleted the library. }
+function WantsDataDeleted(): Boolean;
+var
+  Labels: TArrayOfString;
+begin
+  SetArrayLength(Labels, 2);
+  Labels[0] := CustomMessage('DataKeep');
+  Labels[1] := CustomMessage('DataDelete');
+  Result := SuppressibleTaskDialogMsgBox(CustomMessage('DataTitle'), CustomMessage('DataText'),
+    mbConfirmation, MB_YESNO, Labels, 0, IDYES) = IDNO;
+end;
+
 procedure CurUninstallStepChanged(Step: TUninstallStep);
 begin
   if (Step = usPostUninstall) and DirExists(ExpandConstant('{#Data}')) then
-    if SuppressibleMsgBox(CustomMessage('DeleteData'), mbConfirmation, MB_YESNO or MB_DEFBUTTON2, IDNO) = IDYES then
+    if WantsDataDeleted() then
       DeleteData(ExpandConstant('{#Data}'));
 end;
