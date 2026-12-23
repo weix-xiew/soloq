@@ -1,0 +1,240 @@
+<script>
+  import { playlists } from "../../lib/playlists.svelte.js";
+  import { settings } from "../../lib/settings.svelte.js";
+  import {
+    addCode, change, copyCode, deletePreset, isStandard, look, removePicture, renamePreset, resetLook, savePreset, setPicture,
+    updatePreset, usePreset,
+  } from "../../lib/theme.svelte.js";
+  import { withPreset } from "../../lib/theme/options.js";
+  import { PRESETS } from "../../lib/theme/presets.js";
+  import { askText, openMenu, toast } from "../../lib/ui.svelte.js";
+  import Choice from "./Choice.svelte";
+  import Colour from "./Colour.svelte";
+  import Font from "./Font.svelte";
+  import Order from "./Order.svelte";
+  import PresetCard from "./PresetCard.svelte";
+  import Range from "./Range.svelte";
+  import Several from "./Several.svelte";
+  import Toggle from "./Toggle.svelte";
+
+  const NAV_NAMES = { home: "Home", search: "Search", library: "Your Library", liked: "Liked Songs", downloads: "Downloads" };
+  const HOME_NAMES = {
+    hero: "Current song", recent: "Recently played", top: "Most played", artists: "Favourite artists", added: "Recently added",
+    recommended: "Recommended for you",
+  };
+  const COLUMN_NAMES = { cover: "Cover", album: "Album", added: "Date added", plays: "Plays", time: "Length" };
+  const BUTTON_NAMES = { shuffle: "Shuffle", repeat: "Repeat", like: "Like", queue: "Queue", volume: "Volume", fullscreen: "Full screen" };
+
+  const theme = $derived(look.theme);
+  const set = (name) => (value) => change({ [name]: value });
+  let file;
+
+  async function saveAs() {
+    const name = await askText({ title: "Save this look", placeholder: "Name", confirm: "Save" });
+    if (name && (await savePreset(name))) toast(`${name} saved`);
+  }
+  async function paste() {
+    const code = await askText({ title: "Use a friend's look", placeholder: "Paste the code", confirm: "Use" });
+    if (code && !(await addCode(code))) toast("This isn't a SoloQ look. Copy the whole code and try again.", { kind: "error" });
+  }
+  async function rename(preset) {
+    const name = await askText({ title: "Rename look", value: preset.name, confirm: "Rename" });
+    if (name) renamePreset(preset.id, name);
+  }
+  const more = (preset) => (element) =>
+    openMenu(element, [
+      { label: "Rename", icon: "pencil-simple", action: () => rename(preset) },
+      { label: "Replace with the current look", icon: "arrow-clockwise", action: () => updatePreset(preset.id) },
+      { label: "Copy code for a friend", icon: "link", action: () => copyCode(preset.name, preset.theme) },
+      "separator",
+      { label: "Delete", icon: "trash", danger: true, action: () => deletePreset(preset.id) },
+    ]);
+  const currentName = $derived([...look.mine, ...PRESETS].find((preset) => preset.id === look.active)?.name ?? "My look");
+</script>
+
+<section>
+  <h2 class="heading">Presets</h2>
+  <p class="quiet">Pick one, then change anything below. Your menu, Home and window size stay as you set them.</p>
+  <div class="presets">
+    {#each PRESETS as preset (preset.id)}
+      <PresetCard name={preset.name} theme={withPreset(theme, preset)} active={look.active === preset.id} onuse={() => usePreset(preset)} />
+    {/each}
+    {#each look.mine as preset (preset.id)}
+      <PresetCard name={preset.name} theme={preset.theme} active={look.active === preset.id} onuse={() => usePreset(preset)} onmore={more(preset)} />
+    {/each}
+  </div>
+  <div class="actions">
+    <button class="btn primary" onclick={saveAs}>Save this look</button>
+    <button class="btn" onclick={() => copyCode(currentName)}>Copy code for a friend</button>
+    <button class="btn" onclick={paste}>Paste a code</button>
+    <button class="btn plain" disabled={isStandard()} onclick={resetLook}>Reset everything</button>
+  </div>
+</section>
+
+<section>
+  <h2 class="heading">Colours</h2>
+  {#if theme.background === "auto"}
+    <Choice title="Brightness" options={[["dark", "Dark"], ["light", "Light"]]} value={theme.scheme} onselect={set("scheme")} />
+  {/if}
+  <Colour title="Accent" note="Buttons, the current song and the glow." word="cover" automatic="From the cover" value={theme.accent} current={look.colors.accent} onselect={set("accent")} />
+  <Colour title="Background" word="auto" automatic="Automatic" value={theme.background} current={look.colors.chrome} onselect={set("background")} />
+  <Colour title="Text" note="Made lighter or darker when it would be hard to read." word="auto" automatic="Automatic" value={theme.text} current={look.colors.text} onselect={set("text")} />
+  <Range title="Contrast of quieter text" value={theme.contrast} onselect={set("contrast")} />
+  <Range title="Tint of the surfaces" note="How much of the cover's colour the background takes on." value={theme.tinted} max={300} step={5} onselect={set("tinted")} />
+  <Range title="Difference between surfaces" value={theme.depth} max={200} step={5} onselect={set("depth")} />
+  <Range title="Glow" value={theme.glow} max={200} step={5} onselect={set("glow")} />
+</section>
+
+<section>
+  <h2 class="heading">Background picture</h2>
+  <Choice
+    title="Picture"
+    options={[["none", "None"], ["cover", "Cover of the song"], ["picture", "My picture"]]}
+    value={theme.wallpaper}
+    onselect={(value) => (value === "picture" && !look.picture ? file.click() : change({ wallpaper: value }))}
+  />
+  <input
+    bind:this={file}
+    type="file"
+    accept="image/jpeg,image/png,image/webp"
+    hidden
+    onchange={(event) => {
+      const [chosen] = event.currentTarget.files;
+      event.currentTarget.value = "";
+      if (chosen) setPicture(chosen);
+    }}
+  />
+  {#if look.picture}
+    <div class="setting">
+      <div class="own"><img src={look.picture} alt="" /><h3>My picture</h3></div>
+      <div class="actions">
+        <button class="btn" onclick={() => file.click()}>Choose another</button>
+        <button class="btn plain" onclick={removePicture}>Remove</button>
+      </div>
+    </div>
+  {/if}
+  {#if theme.wallpaper !== "none"}
+    <Range title="Blur" value={theme.wallBlur} unit="px" onselect={set("wallBlur")} />
+    <Range title="Dimming" note="More makes text easier to read." value={theme.wallDim} min={20} max={95} onselect={set("wallDim")} />
+  {/if}
+</section>
+
+<section>
+  <h2 class="heading">Shapes and text</h2>
+  <Range title="Rounded corners" value={theme.round} max={20} unit="px" onselect={set("round")} />
+  <Choice title="Covers" options={[["rounded", "Rounded"], ["square", "Square"], ["circle", "Circle"]]} value={theme.covers} onselect={set("covers")} />
+  <Font title="Font" value={theme.font} onselect={set("font")} />
+  <Font title="Font of headings" value={theme.titleFont} same="Same as the text" onselect={set("titleFont")} />
+  <Range title="Size of headings" value={theme.titleSize} min={70} max={140} onselect={set("titleSize")} />
+  <Toggle title="Headings in capitals" value={theme.titleCase === "upper"} onselect={(on) => change({ titleCase: on ? "upper" : "none" })} />
+  {#if settings.info?.desktop}
+    <Range title="Size of everything" value={theme.zoom} min={80} max={130} step={5} live={false} onselect={set("zoom")} />
+  {/if}
+</section>
+
+<section>
+  <h2 class="heading">Layout</h2>
+  <Choice title="Spacing" options={[["compact", "Compact"], ["normal", "Normal"], ["roomy", "Roomy"]]} value={theme.density} onselect={set("density")} />
+  <Range title="Size of cards" value={theme.cards} min={110} max={260} unit="px" onselect={set("cards")} />
+  <Choice title="Sidebar" options={[["left", "Left"], ["right", "Right"]]} value={theme.sidebar} onselect={set("sidebar")} />
+  <Toggle title="Sidebar with icons only" value={theme.sidebarIcons} onselect={set("sidebarIcons")} />
+  {#if !theme.sidebarIcons}
+    <Range title="Width of the sidebar" value={theme.sidebarWidth} min={190} max={340} unit="px" onselect={set("sidebarWidth")} />
+  {/if}
+  <Toggle title="Playlists in the sidebar" value={theme.sidebarPlaylists} onselect={set("sidebarPlaylists")} />
+  <Order title="Menu" note="Settings always stays, so you can find your way back." names={NAV_NAMES} order={theme.nav} hidden={theme.navHidden} onorder={set("nav")} onhide={set("navHidden")} />
+  <Choice title="Player" options={[["bottom", "Bottom"], ["top", "Top"]]} value={theme.player} onselect={set("player")} />
+  <Toggle title="Floating player" value={theme.playerFloating} onselect={set("playerFloating")} />
+  <Several title="Buttons in the player" names={BUTTON_NAMES} value={theme.buttons} onselect={set("buttons")} />
+</section>
+
+<section>
+  <h2 class="heading">Pages</h2>
+  <div class="setting">
+    <div><h3 id="start-page">Open SoloQ on</h3></div>
+    <select class="field start" aria-labelledby="start-page" value={theme.start} onchange={(event) => change({ start: event.currentTarget.value })}>
+      {#each Object.entries(NAV_NAMES) as [id, label] (id)}<option value={id}>{label}</option>{/each}
+      {#each playlists.list as playlist (playlist.id)}<option value="playlist:{playlist.id}">{playlist.name}</option>{/each}
+    </select>
+  </div>
+  <Order title="Home" names={HOME_NAMES} order={theme.home} hidden={theme.homeHidden} onorder={set("home")} onhide={set("homeHidden")} />
+  <Several title="Columns in song lists" names={COLUMN_NAMES} value={theme.columns} onselect={set("columns")} />
+  <Toggle title="Singles among the albums" value={theme.singles} onselect={set("singles")} />
+</section>
+
+<section>
+  <h2 class="heading">Full screen</h2>
+  <Choice title="Style" options={[["classic", "Classic"], ["centred", "Centred"], ["record", "Record"]]} value={theme.nowPlaying} onselect={set("nowPlaying")} />
+  <Choice title="Background" options={[["cover", "Blurred cover"], ["colour", "Colour"], ["plain", "Plain"]]} value={theme.nowBackdrop} onselect={set("nowBackdrop")} />
+</section>
+
+<section>
+  <h2 class="heading">Motion</h2>
+  <Choice title="Animations" options={[["full", "All"], ["reduced", "Fewer"], ["off", "None"]]} value={theme.motion} onselect={set("motion")} />
+</section>
+
+<section>
+  <h2 class="heading">Your own CSS</h2>
+  <p class="quiet">For everything the options don't cover. It applies as you type. If something goes wrong, Ctrl + Alt + 0 resets the whole look.</p>
+  <textarea
+    class="field"
+    rows="8"
+    aria-label="Your own CSS"
+    spellcheck="false"
+    placeholder={":root { --accent: gold; }"}
+    value={theme.css}
+    oninput={(event) => change({ css: event.currentTarget.value })}></textarea>
+</section>
+
+<style>
+  section {
+    margin-top: 28px;
+  }
+  section > p {
+    margin: 2px 0 12px;
+    max-width: 66ch;
+    line-height: 1.5;
+  }
+  .heading {
+    margin-bottom: 4px;
+  }
+  .presets {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+    gap: 10px 16px;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .setting .actions {
+    flex: none;
+    margin: 0;
+  }
+  .own {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  img {
+    width: 88px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: var(--r-m);
+  }
+  .start {
+    width: 240px;
+  }
+  option {
+    background: var(--raised);
+    color: var(--text);
+  }
+  textarea {
+    height: auto;
+    padding: 10px 12px;
+    resize: vertical;
+    font: 13px/1.5 "Cascadia Mono", Consolas, monospace;
+  }
+</style>

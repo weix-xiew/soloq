@@ -1,0 +1,94 @@
+# SoloQ
+
+Hudobná appka pre Windows: vyhľadáš skladbu na YouTube Music a hneď si ju pustíš, alebo ju uložíš ako MP3 aj s metadátami a coverom a počúvaš bez internetu. Každý playlist má vlastné odporúčania. Farby rozhrania sa menia podľa coveru skladby, ktorá práve hrá, a celý vzhľad si upravíš v Settings.
+
+Bez účtu, bez reklám, bez telemetrie. Namiesto pribaleného prehliadača (Electron) používa WebView2, ktorý je súčasťou Windows 11.
+
+> Sťahuj len hudbu, na ktorú máš oprávnenie: vlastné nahrávky, skladby so slobodnou licenciou alebo so súhlasom vlastníka práv. SoloQ používa iba bežné funkcie `yt-dlp` a neobchádza DRM, prihlásenie ani kontroly YouTube.
+
+## Inštalácia
+
+1. V časti **Releases** na GitHube stiahni `SoloQ-…-win64.zip`.
+2. Rozbaľ ho do priečinka, do ktorého môžeš zapisovať, napríklad do Dokumentov.
+3. Spusti `SoloQ.exe`. Appka nie je digitálne podpísaná, takže Windows môže pri prvom spustení ukázať modré varovanie SmartScreen. Pokračuješ cez **Ďalšie informácie** a **Spustiť aj tak**.
+
+Prehrávanie z YouTube funguje hneď. Na sťahovanie do MP3 treba FFmpeg; ak ho nemáš, SoloQ ho na požiadanie stiahne (39 MB).
+
+Nové verzie si SoloQ stiahne sám a nainštaluje pri ďalšom spustení alebo po kliknutí na **Update**. Vypneš to v Settings, About.
+
+## Spustenie zo zdrojového kódu
+
+Zo zdrojového kódu (Python 3.11 alebo novší, overené s 3.14):
+
+```powershell
+.\setup.ps1
+```
+
+```powershell
+.\.venv\Scripts\pythonw.exe -m soloq
+```
+
+## Kde sú dáta
+
+| Čo | Kde |
+|---|---|
+| Hudba | `Hudba\SoloQ\<interpret>\<skladba>.mp3`, zmeníš v Settings |
+| Knižnica, covery, nastavenia | `%LOCALAPPDATA%\SoloQ` |
+
+## Skratky
+
+| Kláves | Akcia |
+|---|---|
+| Medzerník | Prehrať alebo pozastaviť |
+| Ctrl + ← / → | Predchádzajúca alebo ďalšia skladba |
+| Ctrl + ↑ / ↓ | Hlasitosť |
+| M, S, R, L | Stlmiť, náhodne, opakovať, obľúbiť |
+| Q, F | Front skladieb, celá obrazovka |
+| Ctrl + K | Vyhľadávanie |
+| Ctrl + V | Otvorí skopírovaný odkaz z YouTube |
+| Alt + ← / → | Späť alebo dopredu |
+| Ctrl + Alt + 0 | Vráti pôvodný vzhľad |
+
+Multimediálne klávesy fungujú, aj keď je okno skryté.
+
+## Keď sťahovanie prestane fungovať
+
+YouTube sa často mení a `yt-dlp` treba občas aktualizovať. V SoloQ otvor Settings, Download engine, Check for updates. Appku netreba preinštalovať, stačí ju reštartovať.
+
+## Vývoj
+
+```
+soloq/      Python: databáza, služby, HTTP API, okno
+web/        Svelte: rozhranie a prehrávač
+tests/      testy backendu
+web/tests/  testy frontendu
+docs/ARCHITECTURE.md  rozhrania medzi časťami
+```
+
+Testy:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+```
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+```powershell
+npm --prefix web test
+```
+
+Nové `.exe` v `dist\SoloQ` (skompiluje aj rozhranie, treba Node.js):
+
+```powershell
+.\tools\build.ps1
+```
+
+## Vydanie novej verzie
+
+```powershell
+.\tools\release.ps1 1.2.0
+```
+
+Skript nastaví verziu, vytvorí commit a tag a pošle ich na GitHub. Tam sa appka otestuje, zostaví a zverejní v Releases a všetky spustené kópie si ju stiahnu. Repozitár musí byť verejný, inak ju appky kamarátov neuvidia.

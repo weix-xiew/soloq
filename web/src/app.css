@@ -1,0 +1,489 @@
+@import "@fontsource-variable/instrument-sans/standard.css";
+
+/*
+  The playing track lights the app. --tint is the colour taken from its cover; every accent, glow and
+  surface below is derived from it, so one animated value recolours the whole interface.
+
+  Settings > Appearance changes the look by setting these variables on <html> (lib/theme.svelte.js).
+  The values here are the standard look.
+*/
+@property --tint {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f0a05c;
+}
+
+:root {
+  --tint: #f0a05c;
+  transition: --tint 900ms cubic-bezier(0.3, 0, 0.2, 1);
+
+  /* How strongly the options of the same name act, 1 is the standard. */
+  --tinted: 1;
+  --depth: 1;
+  --glow-alpha: 1;
+  --glow-extra: 0;
+
+  /* What lies on top of pictures looks the same in light and dark. */
+  --shade: #0c0a08;
+  --on-shade: #f6f3ee;
+
+  /* Roundness: everything follows one value. */
+  --r: 6px;
+  --r-s: calc(var(--r) * 2 / 3);
+  --r-i: calc(var(--r) * 5 / 6);
+  --r-m: var(--r);
+  --r-x: calc(var(--r) * 4 / 3);
+  --r-l: calc(var(--r) * 5 / 3);
+  --art-s: var(--r-s);
+  --art-m: var(--r-m);
+  --art-l: var(--r-x);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --fast: 120ms;
+  --mid: 220ms;
+
+  --gutter: 32px;
+  --nav-row: 34px;
+  --cards: 156px;
+  --side: 60px; /* icons only; lib/theme sets the width with labels */
+  --bar: 82px;
+
+  --font: "Instrument Sans Variable", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --title-font: var(--font);
+  --title-scale: 1;
+  --title-case: none;
+
+  font-family: var(--font);
+  font-size: 13.5px;
+  line-height: 1.4;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The scene is what a dark or light surface needs. Now playing uses the dark one on its darkened cover. */
+:root,
+.dark-scene {
+  /* Chrome (title bar, sidebar, player). The window's title bar uses the same value. */
+  --chrome: #0c0a08;
+  --stage: oklch(from var(--tint) calc(0.146 + 0.032 * var(--depth)) calc(min(c, 0.12) * 0.13 * var(--tinted)) h);
+  --raised: oklch(from var(--tint) calc(0.146 + max(0.05, 0.089 * var(--depth))) calc(min(c, 0.12) * 0.13 * var(--tinted)) h);
+  --glow: oklch(from var(--tint) calc(0.43 + 0.1 * var(--glow-extra)) calc(min(c, 0.17) * (0.78 + 0.3 * var(--glow-extra))) h);
+  --accent: oklch(from var(--tint) clamp(0.76, l, 0.87) min(c, 0.145) h);
+  --on-accent: oklch(from var(--tint) 0.19 calc(min(c, 0.12) * 0.35) h);
+  --text: #f6f3ee;
+  --text-2: #b5aea5;
+  --text-3: #8b847b;
+  --ink: #fff4e4; /* lines and washes, always see-through */
+  --danger: #ff8d7a;
+  --on-danger: #2a0b05;
+  --on-text: #17130e;
+  --danger-on-text: #b3301a;
+  --drop: 1; /* strength of shadows */
+  color-scheme: dark;
+}
+
+:root[data-scheme="light"] {
+  --chrome: #ebe6dd;
+  --stage: oklch(from var(--tint) calc(0.925 + 0.045 * var(--depth)) calc(min(c, 0.12) * 0.1 * var(--tinted)) h);
+  --raised: oklch(from var(--tint) calc(0.925 + max(0.03, 0.065 * var(--depth))) calc(min(c, 0.12) * 0.1 * var(--tinted)) h);
+  --glow: oklch(from var(--tint) calc(0.86 - 0.06 * var(--glow-extra)) calc(min(c, 0.17) * (0.6 + 0.35 * var(--glow-extra))) h);
+  --accent: oklch(from var(--tint) clamp(0.45, l, 0.55) min(c, 0.16) h);
+  --on-accent: #fff;
+  --text: #1d1914;
+  --text-2: #5a5349;
+  --text-3: #766e62;
+  --ink: #2a1c08;
+  --danger: #b3261e;
+  --on-danger: #fff;
+  --on-text: #f6f3ee;
+  --danger-on-text: #ff9d8c;
+  --drop: 0.45;
+  color-scheme: light;
+}
+
+:root,
+.dark-scene {
+  --accent-wash: oklch(from var(--accent) l c h / 0.13);
+  --line: rgb(from var(--ink) r g b / 0.075);
+  --line-2: rgb(from var(--ink) r g b / 0.14);
+  --hover: rgb(from var(--ink) r g b / 0.055);
+  --press: rgb(from var(--ink) r g b / 0.1);
+}
+
+:root[data-covers="square"] {
+  --art-s: 0px;
+  --art-m: 0px;
+  --art-l: 0px;
+}
+:root[data-covers="circle"] {
+  --art-s: 50%;
+  --art-m: 50%;
+  --art-l: 50%;
+}
+:root[data-density="compact"] {
+  --gutter: 22px;
+  --nav-row: 29px;
+  --bar: 72px;
+}
+:root[data-density="roomy"] {
+  --gutter: 44px;
+  --nav-row: 40px;
+  --bar: 92px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--chrome);
+  color: var(--text);
+  overflow: hidden;
+  user-select: none;
+  cursor: default;
+}
+
+body.dragging,
+body.dragging * {
+  cursor: grabbing !important;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+  font-weight: inherit;
+  font-size: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(from var(--ink) r g b / 0.14);
+  border: 4px solid transparent;
+  background-clip: padding-box;
+  border-radius: var(--r-x);
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(from var(--ink) r g b / 0.3);
+}
+
+/* -- shared pieces ------------------------------------------------------- */
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.clip {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.view {
+  padding: 8px var(--gutter) 48px;
+  animation: enter 260ms var(--ease);
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.title {
+  font-family: var(--title-font);
+  font-size: calc(clamp(30px, 4.2cqi, 52px) * var(--title-scale));
+  text-transform: var(--title-case);
+  line-height: 1.04;
+  font-weight: 650;
+  font-stretch: 80%;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+
+.heading {
+  font-family: var(--title-font);
+  font-size: calc(19px * var(--title-scale));
+  text-transform: var(--title-case);
+  line-height: 1.25;
+  font-weight: 620;
+  font-stretch: 90%;
+  letter-spacing: -0.008em;
+}
+
+.quiet {
+  color: var(--text-2);
+}
+.faint {
+  color: var(--text-3);
+}
+
+a.link:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 13px;
+  border-radius: var(--r-m);
+  font-weight: 560;
+  white-space: nowrap;
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  transition:
+    background var(--fast),
+    box-shadow var(--fast),
+    color var(--fast),
+    transform var(--fast) var(--ease);
+}
+.btn:hover:not(:disabled) {
+  background: var(--hover);
+  box-shadow: inset 0 0 0 1px rgb(from var(--ink) r g b / 0.24);
+}
+.btn:active:not(:disabled) {
+  transform: scale(0.975);
+}
+.btn.primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: none;
+  font-weight: 620;
+  /* The accent itself is animated; a transition on top of it would lag behind. */
+  transition:
+    filter var(--fast),
+    transform var(--fast) var(--ease);
+}
+.btn.primary:hover:not(:disabled) {
+  background: var(--accent);
+  box-shadow: none;
+  filter: brightness(1.09);
+}
+.btn.danger {
+  background: var(--danger);
+  color: var(--on-danger);
+  box-shadow: none;
+}
+.btn.plain {
+  box-shadow: none;
+  color: var(--text-2);
+}
+.btn.plain:hover:not(:disabled) {
+  color: var(--text);
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: var(--r-m);
+  color: var(--text-2);
+  transition:
+    color var(--fast),
+    background var(--fast),
+    transform var(--fast) var(--ease),
+    opacity var(--fast);
+}
+.icon-btn:hover:not(:disabled) {
+  color: var(--text);
+  background: var(--hover);
+}
+.icon-btn:active:not(:disabled) {
+  transform: scale(0.9);
+}
+.icon-btn.on {
+  color: var(--accent);
+}
+
+.field {
+  height: 36px;
+  width: 100%;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--r-m);
+  background: rgb(from var(--ink) r g b / 0.06);
+  box-shadow: inset 0 0 0 1px var(--line);
+  user-select: text;
+  transition:
+    box-shadow var(--fast),
+    background var(--fast);
+}
+.field::placeholder {
+  color: var(--text-3);
+}
+.field:hover {
+  background: rgb(from var(--ink) r g b / 0.08);
+}
+.field:focus {
+  outline: none;
+  background: rgb(from var(--ink) r g b / 0.08);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+
+/* -- settings -------------------------------------------------------------- */
+
+.setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.setting.wrap {
+  flex-wrap: wrap;
+  gap: 12px 32px;
+}
+.setting > div:first-child {
+  min-width: 0;
+}
+.setting h3 {
+  font-weight: 570;
+  font-size: 14px;
+}
+.setting p {
+  margin-top: 2px;
+  line-height: 1.5;
+  max-width: 58ch;
+}
+.setting .bad {
+  color: var(--danger);
+}
+.segments {
+  display: flex;
+  flex: none;
+  padding: 3px;
+  border-radius: var(--r-x);
+  background: rgb(from var(--ink) r g b / 0.06);
+}
+.segments button {
+  height: 28px;
+  min-width: 34px;
+  padding: 0 11px;
+  border-radius: var(--r-i);
+  color: var(--text-2);
+  font-weight: 550;
+  transition:
+    background var(--fast),
+    color var(--fast);
+}
+.segments button:hover {
+  color: var(--text);
+}
+.segments .on,
+.segments .on:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.switch {
+  flex: none;
+  width: 38px;
+  height: 22px;
+  padding: 3px;
+  border-radius: 11px;
+  background: rgb(from var(--ink) r g b / 0.18);
+  transition: background var(--mid);
+}
+.switch i {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--text);
+  transition: transform var(--mid) var(--ease);
+}
+.switch[aria-checked="true"] {
+  background: var(--accent);
+}
+.switch[aria-checked="true"] i {
+  background: var(--on-accent);
+  transform: translateX(16px);
+}
+
+/* Motion "reduced": nothing moves by itself, answers to the pointer stay. "off": nothing moves at all. */
+:root[data-motion="reduced"] {
+  transition: none;
+}
+:root[data-motion="reduced"] .view {
+  animation: none;
+}
+:root[data-motion="off"],
+:root[data-motion="off"] *,
+:root[data-motion="off"] *::before,
+:root[data-motion="off"] *::after {
+  animation-duration: 1ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 1ms !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}

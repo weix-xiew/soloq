@@ -1,0 +1,52 @@
+"""YouTube Music: search, artist, album and playlist pages, pasted links, streams, recommendations."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
+from starlette.routing import Route
+
+from ..services import links
+from . import check
+from .http import Call, route
+
+if TYPE_CHECKING:
+    from ..container import Services
+
+_TYPES = ("all", "songs", "artists", "albums", "playlists")
+
+
+def routes(services: Services) -> list[Route]:
+    yt = services.yt
+
+    def search(call: Call) -> dict[str, Any]:
+        kind = check.choice(call.query.get("type", "all"), _TYPES, "The type")
+        return yt.search(check.name(call.query.get("q", ""), "The search"), kind)
+
+    def suggest(call: Call) -> list[str]:
+        text = " ".join(call.query.get("q", "").split())[: check.MAX_NAME]
+        return yt.suggest(text) if text else []
+
+    def resolve(call: Call) -> dict[str, Any]:
+        return links.resolve(yt, check.name(call.query.get("url", ""), "The link", limit=2000))
+
+    def page(load):
+        return lambda call: load(check.youtube_id(call.params["yt_id"]))
+
+    def prepare(call: Call) -> None:
+        services.streams.prepare(check.video_id(call.params["video_id"]))
+
+    def color(call: Call) -> dict[str, str | None]:
+        return {"color": services.covers.color(check.name(call.query.get("url", ""), "The address", limit=2000))}
+
+    return [
+        route("GET", "/api/yt/search", search),
+        route("GET", "/api/yt/suggest", suggest),
+        route("GET", "/api/yt/resolve", resolve),
+        route("GET", "/api/yt/artist/{yt_id}", page(yt.artist)),
+        route("GET", "/api/yt/album/{yt_id}", page(yt.album)),
+        route("GET", "/api/yt/playlist/{yt_id}", page(yt.playlist)),
+        route("POST", "/api/yt/stream/{video_id}", prepare),
+        route("GET", "/api/yt/color", color),
+        route("GET", "/api/recommendations", lambda call: services.recommendations.get()),
+    ]

@@ -1,0 +1,9 @@
+pywebview>=6.2
+starlette>=1.0
+uvicorn>=0.40
+yt-dlp>=2026.12.12
+yt-dlp-ejs>=0.9
+ytmusicapi>=1.12
+mutagen>=1.47
+Pillow>=12.0
+pystray>=0.19.5

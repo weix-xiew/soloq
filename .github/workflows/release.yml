@@ -1,0 +1,44 @@
+# A pushed tag like v1.2.0 becomes a release with SoloQ-1.2.0-win64.zip, which running copies of SoloQ install.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Check that the tag is the version of the app
+        run: |
+          $version = [regex]::Match((Get-Content -Raw soloq/__init__.py), '__version__ = "([\d.]+)"').Groups[1].Value
+          if ($env:GITHUB_REF_NAME -ne "v$version") { throw "The tag is $env:GITHUB_REF_NAME, but the app is $version." }
+      - name: Set up
+        run: ./setup.ps1
+      - name: Test the interface
+        working-directory: web
+        run: |
+          npm ci
+          npm test
+      - name: Build
+        run: ./tools/build.ps1 -Zip
+      - name: Publish
+        run: |
+          $files = Get-ChildItem dist -Filter 'SoloQ-*-win64.zip*' | ForEach-Object FullName
+          gh release create $env:GITHUB_REF_NAME $files --title "SoloQ $($env:GITHUB_REF_NAME.TrimStart('v'))" --generate-notes --verify-tag
