@@ -1,0 +1,77 @@
+# SoloQ
+
+Appka na hudbu pre Windows, iPhone a Android. Najdes pesnicku na YouTube Music a hned si ju pustis, alebo si ju stiahnes a pocuvas aj bez netu. Ziadny ucet, ziadne reklamy, ziadne sledovanie a ziadny bloatware.
+
+## Co to vie
+
+- **Hladanie a prehravanie**: pesnicky, albumy, interpreti aj playlisty. Pustis ich rovno, nic netreba najprv stahovat.
+- **Stahovanie**: na PC ako MP3, na mobile ako M4A, vzdy aj s coverom a menami. Staci vlozit odkaz a stiahne sa pokojne cely album alebo playlist.
+- **Playlisty**: spravis si vlastne, posles ich kamosovi ako kod a appka ti ku kazdemu odporuci dalsie pesnicky.
+- **Texty**: idu spolu s hudbou a svieti prave ten riadok, co sa spieva. Ked ich chces po slovach, prepnes si to v nastaveniach.
+- **Vzhlad**: 19 hotovych vzhladov vratane Liquid Glass a k tomu si zmenis skoro vsetko, farby, pozadie, pismo, tvary, animacie aj to, co mas na uvodnej stranke. Svoj vzhlad posles kamosovi ako kod.
+- **Farby podla coveru**: appka sa prefarbi podla toho, co prave hra.
+
+> Stahuj len hudbu, na ktoru mas pravo: vlastne nahravky, veci s volnou licenciou alebo ked ti to autor dovolil. SoloQ neobchadza DRM, prihlasenie ani ochrany YouTube.
+
+## Windows
+
+1. V [Releases](https://github.com/weix-xiew/soloq/releases/latest) stiahni `SoloQ-Setup.exe` a spusti ho.
+2. Windows mozno ukaze modre okno, ze appku nepozna, lebo nie je digitalne podpisana. Klikni na **Dalsie informacie** a potom **Spustit aj tak**.
+3. Hotovo, SoloQ mas v ponuke Start. Prava spravcu netreba a odinstalujes ho ako hociktory iny program.
+
+Nechces nic instalovat? Stiahni `SoloQ-…-win64.zip`, rozbal ho a spusti `SoloQ.exe`.
+
+Na stahovanie do MP3 treba FFmpeg. Ked ho nemas, SoloQ si ho na poziadanie stiahne sam (39 MB).
+
+Nove verzie si appka stiahne sama a nainstaluje ich pri dalsom spusteni, alebo hned ked kliknes na **Update**. Vypnut sa to da v Settings, About.
+
+## iPhone
+
+Samostatna appka pre iOS 17 a novsi. **Pocitac na pouzivanie nepotrebuje**, hlada, hra aj stahuje sama. Hudba hra aj so zamknutym mobilom.
+
+V App Store nie je, takze ju do mobilu dostanes cez [Sideloadly](https://sideloadly.io) z PC:
+
+1. Z [Releases](https://github.com/weix-xiew/soloq/releases/latest) stiahni `SoloQ.ipa`.
+2. Nainstaluj Sideloadly, pripoj iPhone kablom a na mobile potvrd, ze pocitacu veris.
+3. Pretiahni `SoloQ.ipa` do Sideloadly, prihlas sa Apple ID a daj **Start**. Pokojne si na to sprav druhe Apple ID.
+4. Na iPhone zapni **Nastavenia, Sukromie a bezpecnost, Rezim vyvojara**. Po restarte este v **Vseobecne, VPN a sprava zariadenia** potvrd, ze svojmu Apple ID veris.
+
+S Apple ID zadarmo appka funguje 7 dni, potom ju treba nahrat znova. Hudba v nej ostane, len ju medzitym nevymaz.
+
+**Aktualizacie:** appka sama zisti, ze je nova verzia, a ukaze ti ju. Uplne potichu sa nainstalovat nevie, to Apple nedovoli. Ked mas [SideStore](https://sidestore.io) alebo AltStore, otvori sa ti nova verzia rovno tam. Inak ju nahras cez Sideloadly tak ako prvykrat, cez tu staru. Podpora YouTube sa obnovuje sama priamo v appke.
+
+Dlhsie stahovanie nechaj bezat s otvorenou appkou alebo ked hra hudba. iOS inak appky na pozadi po chvili zastavi, SoloQ potom pokracuje, ked ho otvoris.
+
+## Android
+
+Samostatna appka pre Android 8 a novsi (64-bit ARM, cize skoro vsetky mobily). Vie to iste co iPhone a pocitac tiez nepotrebuje.
+
+**Zatial je to testovacia verzia.** V [Releases](https://github.com/weix-xiew/soloq/releases) sa vola „SoloQ for Android“:
+
+1. V mobile stiahni `SoloQ.apk` a otvor ho.
+2. Ked sa Android opyta, povol prehliadacu instalovat nezname appky. Play Protect mozno zahlasi, ze vyvojara nepozna.
+
+Testovacia verzia sa neda nainstalovat cez starsiu. Staru treba najprv odinstalovat a tym sa zmaze aj hudba, co v nej mas.
+
+## Hudba z PC do mobilu (ked chces)
+
+Ked mas SoloQ aj na Windowse, vies si z neho cez domacu Wi-Fi skopirovat pesnicky, playlisty, covery aj texty. Na PC otvor Settings, iPhone a zapni **Copy music to an iPhone** (funguje to aj pre Android). V mobile daj Settings, Computer a naskenuj kod. Co si si v mobile zmazal alebo upravil, to sa neprepise.
+
+## Skratky na PC
+
+| Klaves | Co spravi |
+|---|---|
+| Medzernik | Pustit alebo pauza |
+| Ctrl + ← / → | Predosla alebo dalsia pesnicka |
+| Ctrl + ↑ / ↓ | Hlasitost |
+| M, S, R, L | Stlmit, nahodne, opakovat, srdiecko |
+| Q, T, F | Poradie pesniciek, text, cela obrazovka |
+| Ctrl + K | Hladanie |
+| Ctrl + V | Otvori skopirovany odkaz z YouTube alebo kod playlistu od kamosa |
+| Alt + ← / → | Spat alebo dopredu |
+| Ctrl + Alt + 0 | Vrati povodny vzhlad |
+
+## Ked nieco nejde
+
+- **Pesnicky z YouTube prestali hrat alebo sa stahovat.** YouTube sa casto meni. Na PC otvor Settings, Download engine, Check for updates a appku restartuj. Na mobile daj v Settings **Check now**.
+- **Kde mam hudbu na PC?** V `Hudba\SoloQ`, zmenis to v Settings. Kniznica, covery a nastavenia su v `%LOCALAPPDATA%\SoloQ`.
