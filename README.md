@@ -8,9 +8,11 @@ Bez účtu, bez reklám, bez telemetrie. Namiesto pribaleného prehliadača (Ele
 
 ## Inštalácia
 
-1. V časti **Releases** na GitHube stiahni `SoloQ-…-win64.zip`.
-2. Rozbaľ ho do priečinka, do ktorého môžeš zapisovať, napríklad do Dokumentov.
-3. Spusti `SoloQ.exe`. Appka nie je digitálne podpísaná, takže Windows môže pri prvom spustení ukázať modré varovanie SmartScreen. Pokračuješ cez **Ďalšie informácie** a **Spustiť aj tak**.
+1. V časti **Releases** na GitHube stiahni `SoloQ-Setup.exe`.
+2. Spusti ho. Inštalátor nie je digitálne podpísaný, takže Windows môže ukázať modré varovanie SmartScreen. Pokračuješ cez **Ďalšie informácie** a **Spustiť aj tak**.
+3. SoloQ nájdeš v ponuke Štart a odinštaluješ ho v Nastaveniach Windows ako každý iný program. Práva správcu netreba.
+
+Bez inštalácie: stiahni `SoloQ-…-win64.zip`, rozbaľ ho napríklad do Dokumentov a spusti `SoloQ.exe`.
 
 Prehrávanie z YouTube funguje hneď. Na sťahovanie do MP3 treba FFmpeg; ak ho nemáš, SoloQ ho na požiadanie stiahne (39 MB).
 
@@ -83,6 +85,12 @@ Nové `.exe` v `dist\SoloQ` (skompiluje aj rozhranie, treba Node.js):
 
 ```powershell
 .\tools\build.ps1
+```
+
+Inštalátor `dist\SoloQ-Setup.exe` (treba Inno Setup 6):
+
+```powershell
+.\tools\build.ps1 -Setup
 ```
 
 ## Vydanie novej verzie

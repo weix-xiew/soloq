@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import logging
+import sys
 import threading
+from pathlib import Path
 
 from ..api.app import create_app
 from ..api.security import Session
@@ -31,6 +33,9 @@ def main() -> int:
             return 0
         if install.at_start(paths):
             return 0
+        win32.create_mutex("SoloQ.Running")  # tools/SoloQ.iss asks for it before uninstalling
+        if getattr(sys, "frozen", False):
+            install.tell_windows(Path(sys.executable).parent)
         services = Services(paths)
         # The same port as last time keeps the browser's cache of covers and scripts useful.
         server = Server(preferred=services.settings.private("port"))

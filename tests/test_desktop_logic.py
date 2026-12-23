@@ -239,3 +239,38 @@ def test_the_window_opens_in_the_last_look():
     assert opening_look({"color": "#0a0f1c", "dark": False, "zoom": 120}) == Look("#0a0f1c", False, 120)
     for broken in (None, [], {}, {"color": "red", "dark": True, "zoom": 100}, {"color": "#0a0f1c", "dark": 1, "zoom": 100}, {"color": "#0a0f1c", "dark": True, "zoom": 500}):
         assert opening_look(broken) == STANDARD_LOOK
+
+
+def test_windows_lists_the_updated_version(tmp_path):
+    import winreg
+
+    from soloq import __version__
+    from soloq.desktop import install
+
+    entry = rf"Software\SoloQ-test-{os.getpid()}"
+
+    def version():
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, entry) as key:
+            return winreg.QueryValueEx(key, "DisplayVersion")[0]
+
+    install.tell_windows(tmp_path, entry)  # not installed: nothing happens
+    with winreg.CreateKey(winreg.HKEY_CURRENT_USER, entry) as key:
+        winreg.SetValueEx(key, "InstallLocation", 0, winreg.REG_SZ, f"{tmp_path}\\")
+        winreg.SetValueEx(key, "DisplayVersion", 0, winreg.REG_SZ, "0.1")
+    try:
+        install.tell_windows(tmp_path / "other", entry)
+        assert version() == "0.1"
+        install.tell_windows(tmp_path, entry)
+        assert version() == __version__
+    finally:
+        winreg.DeleteKey(winreg.HKEY_CURRENT_USER, entry)
+
+
+def test_the_installer_and_the_app_agree():
+    from pathlib import Path
+
+    from soloq.desktop import install
+
+    script = (Path(__file__).resolve().parent.parent / "tools" / "SoloQ.iss").read_text("utf-8-sig")
+    assert install._ENTRY.removesuffix("_is1") in script
+    assert "CheckForMutexes('SoloQ.Running')" in script

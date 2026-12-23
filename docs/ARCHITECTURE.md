@@ -290,6 +290,10 @@ Appearance
 - Built-in presets leave the PERSONAL options alone. Codes for friends never contain custom CSS.
 - Ctrl+Alt+0 resets the look, also when custom CSS has hidden everything.
 
+Installer
+- `tools/SoloQ.iss` installs to `%LOCALAPPDATA%\Programs\SoloQ`, where SoloQ can update itself. Updates replace files behind
+  its back, so uninstalling removes the whole app folder's contents by name, and `install.tell_windows` corrects the version.
+
 Updates
 - The new SoloQ.exe installs itself, started from where it was unpacked, and puts the old files back when anything fails.
 - Which repository to ask is written into the package by `tools/build.ps1`. Copies run from source don't update themselves.

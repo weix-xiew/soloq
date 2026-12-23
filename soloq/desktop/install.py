@@ -19,6 +19,7 @@ import subprocess
 import sys
 import time
 import uuid
+import winreg
 from ctypes import wintypes
 from pathlib import Path
 
@@ -32,6 +33,9 @@ _CLOSE_SECONDS = 60
 _PATIENCE = 12.0  # for files that are still in use
 _SYNCHRONIZE = 0x100000
 
+_APPS = r"Software\Microsoft\Windows\CurrentVersion\Uninstall"
+_ENTRY = "{7C1E6F0B-52D7-4B0E-9A53-5010A11C0001}_is1"  # AppId in tools/SoloQ.iss
+
 log = logging.getLogger("soloq.install")
 
 _kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
@@ -40,6 +44,17 @@ _kernel32.OpenProcess.restype = wintypes.HANDLE
 _kernel32.WaitForSingleObject.argtypes = [wintypes.HANDLE, wintypes.DWORD]
 _kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
 _kernel32.SetDllDirectoryW.argtypes = [wintypes.LPCWSTR]
+
+
+def tell_windows(folder: Path, entry: str = rf"{_APPS}\{_ENTRY}") -> None:
+    """After an update, show the new version in the list of installed apps. Copies from the zip aren't listed."""
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, entry, 0, winreg.KEY_READ | winreg.KEY_WRITE) as key:
+            place = Path(winreg.QueryValueEx(key, "InstallLocation")[0])
+            if place.resolve() == folder.resolve() and winreg.QueryValueEx(key, "DisplayVersion")[0] != __version__:
+                winreg.SetValueEx(key, "DisplayVersion", 0, winreg.REG_SZ, __version__)
+    except OSError:
+        pass  # not installed with the installer
 
 
 # -- in the old version ------------------------------------------------------

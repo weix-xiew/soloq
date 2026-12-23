@@ -1,9 +1,10 @@
-# Builds the interface and packages <Output>\SoloQ\SoloQ.exe. -Zip also makes the file that a GitHub release needs.
+# Builds the interface and packages <Output>\SoloQ\SoloQ.exe. -Zip and -Setup also make the files of a GitHub release.
 param(
     [string]$Output = (Join-Path (Split-Path $PSScriptRoot) 'dist'),
     # "owner/name": where the app looks for updates. Left out, it is taken from the git remote "origin".
     [string]$Repository = $env:GITHUB_REPOSITORY,
-    [switch]$Zip
+    [switch]$Zip,
+    [switch]$Setup
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
@@ -44,4 +45,17 @@ if ($Repository) { "Looks for updates in github.com/$Repository" } else { 'Witho
 if ($Zip) {
     & $python (Join-Path $PSScriptRoot 'pack.py') $app $Output
     if ($LASTEXITCODE) { throw 'Packing failed.' }
+}
+
+if ($Setup) {
+    $compiler = @(
+        (Get-Command ISCC -ErrorAction SilentlyContinue).Source
+        "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+        "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe"
+    ) | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
+    if (-not $compiler) { throw 'The installer needs Inno Setup 6: winget install JRSoftware.InnoSetup' }
+    $version = [regex]::Match([IO.File]::ReadAllText((Join-Path $root 'soloq\__init__.py')), '(?m)^__version__ = "([\d.]+)"').Groups[1].Value
+    & $compiler /Qp "/DVersion=$version" "/DSource=$app" "/DRoot=$root" "/O$Output" (Join-Path $PSScriptRoot 'SoloQ.iss')
+    if ($LASTEXITCODE) { throw 'Building the installer failed.' }
+    "Installer: $(Join-Path $Output 'SoloQ-Setup.exe')"
 }

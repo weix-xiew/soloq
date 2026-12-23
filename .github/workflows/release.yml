@@ -37,8 +37,10 @@ jobs:
           npm ci
           npm test
       - name: Build
-        run: ./tools/build.ps1 -Zip
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup --yes --no-progress }
+          ./tools/build.ps1 -Zip -Setup
       - name: Publish
         run: |
-          $files = Get-ChildItem dist -Filter 'SoloQ-*-win64.zip*' | ForEach-Object FullName
+          $files = Get-ChildItem dist -File -Filter 'SoloQ-*' | ForEach-Object FullName
           gh release create $env:GITHUB_REF_NAME $files --title "SoloQ $($env:GITHUB_REF_NAME.TrimStart('v'))" --generate-notes --verify-tag
