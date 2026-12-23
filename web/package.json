@@ -6,7 +6,7 @@
   "scripts": {
     "build": "vite build",
     "watch": "vite build --watch",
-    "test": "node --test tests/"
+    "test": "node --test \"tests/*.test.js\""
   },
   "devDependencies": {
     "@fontsource-variable/instrument-sans": "^5.3.1",
