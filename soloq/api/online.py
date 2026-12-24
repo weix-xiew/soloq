@@ -8,12 +8,14 @@ from starlette.routing import Route
 
 from ..services import links
 from . import check
+from .errors import ApiError
 from .http import Call, route
 
 if TYPE_CHECKING:
     from ..container import Services
 
 _TYPES = ("all", "songs", "artists", "albums", "playlists")
+_MAX_SONGS = 1000
 
 
 def routes(services: Services) -> list[Route]:
@@ -36,6 +38,20 @@ def routes(services: Services) -> list[Route]:
     def prepare(call: Call) -> None:
         services.streams.prepare(check.video_id(call.params["video_id"]))
 
+    def songs(call: Call) -> list[dict[str, Any]]:
+        ids = check.fields(call.body).get("ids")
+        if not isinstance(ids, list) or not 0 < len(ids) <= _MAX_SONGS:
+            raise ApiError("invalid", f"Ask for 1 to {_MAX_SONGS} songs.")
+        return yt.songs([check.video_id(id) for id in ids])
+
+    def lyrics(call: Call) -> dict[str, Any]:
+        title, artist = (" ".join(call.query.get(field, "").split())[: check.MAX_NAME] for field in ("title", "artist"))
+        try:
+            duration = float(call.query.get("duration", ""))
+        except ValueError:
+            duration = None
+        return services.lyrics.get(check.video_id(call.params["video_id"]), title, artist, duration)
+
     def color(call: Call) -> dict[str, str | None]:
         return {"color": services.covers.color(check.name(call.query.get("url", ""), "The address", limit=2000))}
 
@@ -47,6 +63,8 @@ def routes(services: Services) -> list[Route]:
         route("GET", "/api/yt/album/{yt_id}", page(yt.album)),
         route("GET", "/api/yt/playlist/{yt_id}", page(yt.playlist)),
         route("POST", "/api/yt/stream/{video_id}", prepare),
+        route("POST", "/api/yt/songs", songs),
+        route("GET", "/api/lyrics/{video_id}", lyrics),
         route("GET", "/api/yt/color", color),
         route("GET", "/api/recommendations", lambda call: services.recommendations.get()),
     ]

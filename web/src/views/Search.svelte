@@ -5,6 +5,7 @@
   import { library } from "../lib/library.svelte.js";
   import { player, playTracks, toggle } from "../lib/player.svelte.js";
   import { navigate, replace, router } from "../lib/router.svelte.js";
+  import { findShareCode, sharePath } from "../lib/share.js";
   import { openMenu, ui } from "../lib/ui.svelte.js";
   import Cover from "../components/Cover.svelte";
   import EmptyState from "../components/EmptyState.svelte";
@@ -119,6 +120,8 @@
     clearTimeout(suggestTimer);
     clearTimeout(commitTimer);
     const q = text.trim();
+    const code = findShareCode(q);
+    if (code) return navigate(sharePath(code));
     if (LINK.test(q)) return commit(q);
     commitTimer = setTimeout(() => go(q), 450);
     if (!q || !ui.online) return (suggestions = []);

@@ -1,7 +1,8 @@
 <script>
   import { draggable } from "../lib/drag.svelte.js";
   import { player } from "../lib/player.svelte.js";
-  import { albumHref, artUrl } from "../lib/songs.svelte.js";
+  import { artUrl } from "../lib/songs.svelte.js";
+  import { toggleLyrics } from "../lib/shortcuts.js";
   import { look } from "../lib/theme.svelte.js";
   import { openMenu, openNowPlaying, toggleQueue, ui } from "../lib/ui.svelte.js";
   import ArtistLinks from "./ArtistLinks.svelte";
@@ -17,7 +18,6 @@
   const track = $derived(player.current);
   const shown = (button) => look.theme.buttons.includes(button);
   const size = $derived(look.theme.density === "compact" ? 46 : look.theme.density === "roomy" ? 60 : 52);
-  const href = $derived(track && albumHref(track));
 </script>
 
 <footer aria-label="Player">
@@ -28,13 +28,13 @@
     {@attach draggable(() => (track && !track.online ? { type: "tracks", ids: [track.id], label: track.title } : null))}
   >
     {#if track}
-      <button class="art" aria-label="Open full screen" title="Open full screen" onclick={openNowPlaying}>
+      <button class={["art", { spin: look.theme.barCover === "record", still: !player.playing }]} aria-label="Open the song" title="Open the song" onclick={() => openNowPlaying()}>
         {#key artUrl(track, 120)}<Cover src={artUrl(track, 120)} size="{size}px" lazy={false} />{/key}
-        <span><Icon name="corners-out" size={17} /></span>
+        <span><Icon name="caret-up" size={18} /></span>
       </button>
       <div class="names">
         <div class="name clip">
-          {#if href}<a class="link" {href} title={track.title}>{track.title}</a>{:else}{track.title}{/if}
+          <button class="link clip" title="Open {track.title}" onclick={() => openNowPlaying()}>{track.title}</button>
         </div>
         <div class="clip quiet sub"><ArtistLinks {track} /></div>
       </div>
@@ -50,6 +50,9 @@
   </div>
 
   <div class="side">
+    {#if shown("lyrics")}
+      <button class="icon-btn" aria-label="Lyrics" title="Lyrics (T)" disabled={!track} onclick={toggleLyrics}><Icon name="microphone-stage" /></button>
+    {/if}
     {#if shown("queue")}
       <button class={["icon-btn", { on: ui.queueOpen }]} aria-pressed={ui.queueOpen} aria-label="Queue" title="Queue" onclick={toggleQueue}>
         <Icon name="queue" />
@@ -57,7 +60,7 @@
     {/if}
     {#if shown("volume")}<Volume />{/if}
     {#if shown("fullscreen")}
-      <button class="icon-btn" aria-label="Full screen" title="Full screen" disabled={!track} onclick={openNowPlaying}>
+      <button class="icon-btn" aria-label="Full screen" title="Full screen (F)" disabled={!track} onclick={() => openNowPlaying("screen")}>
         <Icon name="corners-out" />
       </button>
     {/if}
@@ -96,12 +99,48 @@
   .art:hover span:last-child {
     opacity: 1;
   }
+  .spin {
+    border-radius: 50%;
+    animation: spin 12s linear infinite;
+  }
+  .spin.still {
+    animation-play-state: paused;
+  }
+  .spin > :global(.cover) {
+    border-radius: 50% !important;
+  }
+  .spin::after {
+    content: "";
+    position: absolute;
+    inset: 41%;
+    border-radius: 50%;
+    background: var(--chrome);
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.4);
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+  :global([data-motion="reduced"]) .spin {
+    animation: none;
+  }
   .names {
     min-width: 0;
   }
   .name {
     font-weight: 580;
     font-size: 14px;
+  }
+  .name button {
+    display: block;
+    max-width: 100%;
+    text-align: left;
+  }
+  .name button:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    text-decoration-thickness: 1px;
   }
   .sub {
     font-size: 12.5px;

@@ -1,6 +1,19 @@
 <script>
   import { editTrack, library } from "../lib/library.svelte.js";
-  import { closeDialog, ui } from "../lib/ui.svelte.js";
+  import { MAX_SHARED, toShareCode, youtubeLimit, youtubeLink } from "../lib/share.js";
+  import { closeDialog, toast, ui } from "../lib/ui.svelte.js";
+
+  const DISCORD = 2000; // characters in one message
+
+  async function copy(text, message) {
+    try {
+      await navigator.clipboard.writeText(text);
+      closeDialog(true);
+      toast(message);
+    } catch {
+      toast("Windows didn't allow copying. Try again.", { kind: "error" });
+    }
+  }
 
   let element = $state();
   let text = $state("");
@@ -15,9 +28,10 @@
     ["R", "Repeat"],
     ["L", "Like the current song"],
     ["Q", "Queue"],
+    ["T", "Lyrics"],
     ["F", "Full screen"],
     ["Ctrl + K", "Search"],
-    ["Ctrl + V", "Open a copied YouTube link"],
+    ["Ctrl + V", "Open a copied link or playlist code"],
     ["Alt + ← / →", "Back or forward"],
     ["Ctrl + Alt + 0", "Back to the standard look"],
   ];
@@ -104,6 +118,31 @@
           <button type="button" class="btn" onclick={() => closeDialog(null)}>Cancel</button>
           <button class="btn primary" disabled={!fields.title.trim() || !fields.artist.trim()}>Save</button>
         </footer>
+      {:else if name === "share"}
+        {const code = $derived(toShareCode(props.name, props.videoIds))}
+        <h2 class="heading" id="dialog-title">Share “{props.name}”</h2>
+        <div class="way">
+          <div>
+            <h3>With SoloQ</h3>
+            <p class="quiet">
+              Your friend copies the code, presses Ctrl + V in SoloQ and can play or download all of it.
+              {#if props.videoIds.length > MAX_SHARED}Only the first {MAX_SHARED} songs fit in.{/if}
+              {#if code.length > DISCORD}Too long for one Discord message; send it there as a text file.{/if}
+            </p>
+          </div>
+          <button type="button" class="btn primary" onclick={() => copy(code, "Code copied. Send it to a friend.")}>Copy code</button>
+        </div>
+        <div class="way">
+          <div>
+            <h3>Without SoloQ</h3>
+            <p class="quiet">
+              A link that plays the songs on YouTube.
+              {#if props.videoIds.length > youtubeLimit}YouTube takes only the first {youtubeLimit} songs.{/if}
+            </p>
+          </div>
+          <button type="button" class="btn" onclick={() => copy(youtubeLink(props.videoIds), "Link copied")}>Copy link</button>
+        </div>
+        <footer><button class="btn plain">Close</button></footer>
       {:else if name === "shortcuts"}
         <h2 class="heading" id="dialog-title">Keyboard shortcuts</h2>
         <dl>
@@ -153,6 +192,17 @@
   }
   p {
     line-height: 1.5;
+  }
+  .way {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  h3 {
+    font-weight: 600;
   }
   label {
     display: grid;

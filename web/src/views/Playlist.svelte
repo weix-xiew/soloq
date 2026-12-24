@@ -10,7 +10,7 @@
   import PlaylistCover from "../components/PlaylistCover.svelte";
   import PlaylistSuggestions from "../components/PlaylistSuggestions.svelte";
   import TrackTable from "../components/TrackTable.svelte";
-  import { askRename, pickPlaylistCover, playlistMenu } from "../components/menus.js";
+  import { askRename, pickPlaylistCover, playlistMenu, sharePlaylist } from "../components/menus.js";
 
   const playlist = $derived(playlists.get(Number(router.params.id)));
   const tracks = $derived(playlist ? playlists.tracks(playlist.id) : []);
@@ -29,7 +29,9 @@
       {/snippet}
       {#snippet facts()}{plural(tracks.length, "song")}{tracks.length ? `, ${duration(seconds)}` : ""}{/snippet}
       {#snippet actions()}
-        <PlayActions ids={tracks.map((t) => t.id)} context="playlist:{playlist.id}" menu={() => playlistMenu(playlist)} />
+        <PlayActions ids={tracks.map((t) => t.id)} context="playlist:{playlist.id}" menu={() => playlistMenu(playlist)}>
+          <button class="btn" disabled={!tracks.length} onclick={() => sharePlaylist(playlist.name, tracks)}><Icon name="share-network" size={16} /> Share</button>
+        </PlayActions>
       {/snippet}
     </PageHeader>
     {#if tracks.length}

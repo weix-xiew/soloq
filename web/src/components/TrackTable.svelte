@@ -308,6 +308,10 @@
     border-radius: var(--r-m);
     transition: background var(--fast);
   }
+  :global([data-rows="lines"]) .row:not(.selected) {
+    border-radius: 0;
+    box-shadow: inset 0 -1px 0 var(--line-2);
+  }
   .row:hover {
     background: var(--hover);
   }

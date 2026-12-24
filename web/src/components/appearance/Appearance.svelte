@@ -3,11 +3,12 @@
   import { settings } from "../../lib/settings.svelte.js";
   import {
     addCode, change, copyCode, deletePreset, isStandard, look, removePicture, renamePreset, resetLook, savePreset, setPicture,
-    updatePreset, usePreset,
+    surpriseMe, updatePreset, usePreset,
   } from "../../lib/theme.svelte.js";
   import { withPreset } from "../../lib/theme/options.js";
   import { PRESETS } from "../../lib/theme/presets.js";
   import { askText, openMenu, toast } from "../../lib/ui.svelte.js";
+  import Icon from "../Icon.svelte";
   import Choice from "./Choice.svelte";
   import Colour from "./Colour.svelte";
   import Font from "./Font.svelte";
@@ -23,7 +24,7 @@
     recommended: "Recommended for you",
   };
   const COLUMN_NAMES = { cover: "Cover", album: "Album", added: "Date added", plays: "Plays", time: "Length" };
-  const BUTTON_NAMES = { shuffle: "Shuffle", repeat: "Repeat", like: "Like", queue: "Queue", volume: "Volume", fullscreen: "Full screen" };
+  const BUTTON_NAMES = { shuffle: "Shuffle", repeat: "Repeat", like: "Like", lyrics: "Lyrics", queue: "Queue", volume: "Volume", fullscreen: "Full screen" };
 
   const theme = $derived(look.theme);
   const set = (name) => (value) => change({ [name]: value });
@@ -65,6 +66,7 @@
   </div>
   <div class="actions">
     <button class="btn primary" onclick={saveAs}>Save this look</button>
+    <button class="btn" onclick={surpriseMe}><Icon name="sparkle" size={16} /> Surprise me</button>
     <button class="btn" onclick={() => copyCode(currentName)}>Copy code for a friend</button>
     <button class="btn" onclick={paste}>Paste a code</button>
     <button class="btn plain" disabled={isStandard()} onclick={resetLook}>Reset everything</button>
@@ -83,10 +85,14 @@
   <Range title="Tint of the surfaces" note="How much of the cover's colour the background takes on." value={theme.tinted} max={300} step={5} onselect={set("tinted")} />
   <Range title="Difference between surfaces" value={theme.depth} max={200} step={5} onselect={set("depth")} />
   <Range title="Glow" value={theme.glow} max={200} step={5} onselect={set("glow")} />
+  <Colour title="Second light" note="Another colour that shines in from the other side." word="auto" automatic="None" value={theme.accent2} current={theme.accent2 === "auto" ? look.colors.accent : theme.accent2} onselect={set("accent2")} />
+  <Range title="Thin lines" value={theme.borders} max={300} step={10} onselect={set("borders")} />
 </section>
 
 <section>
-  <h2 class="heading">Background picture</h2>
+  <h2 class="heading">Background</h2>
+  <Choice title="Pattern" options={[["none", "None"], ["dots", "Dots"], ["grid", "Grid"], ["lines", "Lines"], ["grain", "Grain"]]} value={theme.pattern} onselect={set("pattern")} />
+  {#if theme.pattern !== "none"}<Range title="Strength of the pattern" value={theme.patternStrength} min={5} onselect={set("patternStrength")} />{/if}
   <Choice
     title="Picture"
     options={[["none", "None"], ["cover", "Cover of the song"], ["picture", "My picture"]]}
@@ -123,9 +129,13 @@
   <h2 class="heading">Shapes and text</h2>
   <Range title="Rounded corners" value={theme.round} max={20} unit="px" onselect={set("round")} />
   <Choice title="Covers" options={[["rounded", "Rounded"], ["square", "Square"], ["circle", "Circle"]]} value={theme.covers} onselect={set("covers")} />
+  <Choice title="Buttons" options={[["soft", "Like the corners"], ["round", "Round"], ["square", "Square"]]} value={theme.controls} onselect={set("controls")} />
+  <Choice title="Cards" options={[["plain", "Plain"], ["framed", "Framed"], ["raised", "Raised"]]} value={theme.cardStyle} onselect={set("cardStyle")} />
+  <Range title="Thickness of sliders" value={theme.barSize} min={2} max={10} unit="px" onselect={set("barSize")} />
   <Font title="Font" value={theme.font} onselect={set("font")} />
   <Font title="Font of headings" value={theme.titleFont} same="Same as the text" onselect={set("titleFont")} />
   <Range title="Size of headings" value={theme.titleSize} min={70} max={140} onselect={set("titleSize")} />
+  <Range title="Weight of headings" value={theme.titleWeight} min={300} max={800} step={10} unit="" onselect={set("titleWeight")} />
   <Toggle title="Headings in capitals" value={theme.titleCase === "upper"} onselect={(on) => change({ titleCase: on ? "upper" : "none" })} />
   {#if settings.info?.desktop}
     <Range title="Size of everything" value={theme.zoom} min={80} max={130} step={5} live={false} onselect={set("zoom")} />
@@ -145,6 +155,7 @@
   <Order title="Menu" note="Settings always stays, so you can find your way back." names={NAV_NAMES} order={theme.nav} hidden={theme.navHidden} onorder={set("nav")} onhide={set("navHidden")} />
   <Choice title="Player" options={[["bottom", "Bottom"], ["top", "Top"]]} value={theme.player} onselect={set("player")} />
   <Toggle title="Floating player" value={theme.playerFloating} onselect={set("playerFloating")} />
+  <Toggle title="Cover in the player turns like a record" value={theme.barCover === "record"} onselect={(on) => change({ barCover: on ? "record" : "still" })} />
   <Several title="Buttons in the player" names={BUTTON_NAMES} value={theme.buttons} onselect={set("buttons")} />
 </section>
 
@@ -159,13 +170,21 @@
   </div>
   <Order title="Home" names={HOME_NAMES} order={theme.home} hidden={theme.homeHidden} onorder={set("home")} onhide={set("homeHidden")} />
   <Several title="Columns in song lists" names={COLUMN_NAMES} value={theme.columns} onselect={set("columns")} />
+  <Toggle title="Lines between songs" value={theme.rowLines} onselect={set("rowLines")} />
   <Toggle title="Singles among the albums" value={theme.singles} onselect={set("singles")} />
 </section>
 
 <section>
-  <h2 class="heading">Full screen</h2>
-  <Choice title="Style" options={[["classic", "Classic"], ["centred", "Centred"], ["record", "Record"]]} value={theme.nowPlaying} onselect={set("nowPlaying")} />
-  <Choice title="Background" options={[["cover", "Blurred cover"], ["colour", "Colour"], ["plain", "Plain"]]} value={theme.nowBackdrop} onselect={set("nowBackdrop")} />
+  <h2 class="heading">Page of the song</h2>
+  <p class="quiet">Click the song in the player to open it.</p>
+  <Choice title="Style" options={[["classic", "Classic"], ["centred", "Centred"], ["record", "Record"], ["poster", "Poster"]]} value={theme.nowPlaying} onselect={set("nowPlaying")} />
+  <Choice title="Background" options={[["cover", "Blurred cover"], ["colour", "Colour"], ["aurora", "Moving lights"], ["plain", "Plain"]]} value={theme.nowBackdrop} onselect={set("nowBackdrop")} />
+  <Toggle title="Lyrics" value={theme.lyrics} onselect={set("lyrics")} />
+  {#if theme.lyrics}
+    <Range title="Size of the lyrics" value={theme.lyricsSize} min={60} max={170} step={5} onselect={set("lyricsSize")} />
+    <Choice title="Lyrics start" options={[["left", "Left"], ["centre", "Centre"]]} value={theme.lyricsAlign} onselect={set("lyricsAlign")} />
+    <Range title="Visibility of the other lines" value={theme.lyricsFade} min={10} onselect={set("lyricsFade")} />
+  {/if}
 </section>
 
 <section>

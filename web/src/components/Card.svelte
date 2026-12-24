@@ -51,6 +51,16 @@
   article:hover {
     background: var(--hover);
   }
+  :global([data-cards="framed"]) article {
+    box-shadow: inset 0 0 0 1px var(--line-2);
+  }
+  :global([data-cards="raised"]) article {
+    background: rgb(from var(--ink) r g b / 0.045);
+    box-shadow: 0 6px 20px rgb(0 0 0 / calc(0.18 * var(--drop)));
+  }
+  :global([data-cards="raised"]) article:hover {
+    background: rgb(from var(--ink) r g b / 0.085);
+  }
   .art {
     position: relative;
     margin-bottom: 9px;
@@ -89,7 +99,7 @@
   .play {
     width: 36px;
     height: 36px;
-    border-radius: var(--r-x);
+    border-radius: var(--play-r);
     background: var(--accent);
     color: var(--on-accent);
     box-shadow: 0 6px 18px rgb(0 0 0 / calc(0.4 * var(--drop)));

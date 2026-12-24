@@ -1,5 +1,5 @@
 <script>
-  import { colors, fontStack } from "../../lib/theme/options.js";
+  import { colors, fontStack, secondGlow } from "../../lib/theme/options.js";
   import Icon from "../Icon.svelte";
 
   /** A small drawing of the app in the colours, shapes and layout of a theme. */
@@ -7,6 +7,8 @@
 
   const c = $derived(colors(theme));
   const art = $derived(theme.covers === "circle" ? "50%" : theme.covers === "square" ? "0" : `${Math.min(6, theme.round / 2)}px`);
+  const button = $derived(theme.controls === "round" ? "50%" : theme.controls === "square" ? "0" : round);
+  const second = $derived(secondGlow(theme, c.dark));
   const round = $derived(`${Math.min(8, theme.round / 1.6)}px`);
 </script>
 
@@ -21,14 +23,14 @@
       <span class="nav">
         {#each [0, 1, 2, 3] as i (i)}<i style:background={i ? c.text3 : c.accent} style:border-radius={round}></i>{/each}
       </span>
-      <span class="page" style:background="linear-gradient({theme.glow ? `color-mix(in oklab, ${c.glow} ${Math.min(100, theme.glow / 1.6)}%, ${c.stage})` : c.stage}, {c.stage} 75%)" style:border-radius={round}>
-        <b style:font-family={fontStack(theme.titleFont || theme.font)} style:color={c.text} style:text-transform={theme.titleCase === "upper" ? "uppercase" : null}>Aa</b>
+      <span class="page" style:background="{second ? `radial-gradient(90% 90% at 100% 0, ${second}, transparent), ` : ""}linear-gradient({theme.glow ? `color-mix(in oklab, ${c.glow} ${Math.min(100, theme.glow / 1.6)}%, ${c.stage})` : c.stage}, {c.stage} 75%)" style:border-radius={round}>
+        <b style:font-family={fontStack(theme.titleFont || theme.font)} style:color={c.text} style:font-weight={theme.titleWeight} style:text-transform={theme.titleCase === "upper" ? "uppercase" : null}>Aa</b>
         <span class="covers">
           {#each [c.accent, c.glow, c.raised] as colour, i (i)}<i style:background={colour} style:border-radius={art}></i>{/each}
         </span>
       </span>
       <span class="bar" style:background={theme.playerFloating ? c.raised : null} style:border-radius={round}>
-        <i style:background={c.text3}></i><i class="play" style:background={c.accent} style:border-radius={round}></i><i style:background={c.text3}></i>
+        <i style:background={c.text3}></i><i class="play" style:background={c.accent} style:border-radius={button}></i><i style:background={c.text3}></i>
       </span>
     </span>
     <span class="name clip">{name}{#if active}<Icon name="check" size={14} />{/if}</span>

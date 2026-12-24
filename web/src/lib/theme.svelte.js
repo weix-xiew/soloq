@@ -1,9 +1,9 @@
 import { api } from "./api.js";
 import { saveSettings, settings } from "./settings.svelte.js";
 import {
-  BUNDLED_FONT, colors, difference, fontStack, fromCode, normalize, PERSONAL, ROWS, sameTheme, toCode, withPreset,
+  BUNDLED_FONT, colors, difference, fontStack, fromCode, normalize, PERSONAL, ROWS, sameTheme, secondGlow, toCode, withPreset,
 } from "./theme/options.js";
-import { PRESETS } from "./theme/presets.js";
+import { PRESETS, surprise } from "./theme/presets.js";
 import { dismissToast, toast, toastError } from "./ui.svelte.js";
 
 const CACHE = "soloq-theme"; // a copy for the moment before the server has answered
@@ -91,6 +91,10 @@ function apply() {
     density: theme.density,
     motion: theme.motion,
     player: theme.player,
+    controls: theme.controls,
+    cards: theme.cardStyle,
+    pattern: theme.pattern,
+    rows: theme.rowLines ? "lines" : "plain",
   });
   set("--chrome", own ? palette.chrome : null);
   set("--stage", own ? `color-mix(in oklab, ${palette.stage}, var(--tint) ${theme.tinted * 0.04}%)` : null);
@@ -105,6 +109,11 @@ function apply() {
   set("--depth", theme.depth / 100);
   set("--glow-alpha", Math.min(1, theme.glow / 100));
   set("--glow-extra", Math.max(0, theme.glow / 100 - 1));
+  set("--glow-2", secondGlow(theme, palette.dark));
+  set("--borders", theme.borders / 100);
+  set("--pattern-alpha", theme.patternStrength / 100);
+  set("--bar-size", `${theme.barSize}px`);
+  set("--title-weight", theme.titleWeight);
   set("--wall-blur", `${theme.wallBlur}px`);
   set("--veil", `${theme.wallDim}%`);
   set("--r", `${theme.round}px`);
@@ -192,6 +201,11 @@ function replace(next, message) {
 export function usePreset(preset) {
   const own = mine.includes(preset);
   replace(own ? preset.theme : withPreset(theme, preset), `Look changed to ${preset.name}`);
+}
+
+/** A look nobody has seen before. Undo brings the old one back, and pressing again tries another. */
+export function surpriseMe() {
+  replace(withPreset(theme, { theme: surprise() }), "A new look. Save it if you like it.");
 }
 
 /** Everything back to how SoloQ came. Also the way out when custom CSS has hidden the interface. */

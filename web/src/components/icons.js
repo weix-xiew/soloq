@@ -42,6 +42,9 @@ import ArrowElbowDownRight from "@phosphor-icons/core/assets/regular/arrow-elbow
 import Disc from "@phosphor-icons/core/assets/regular/disc.svg?raw";
 import Minus from "@phosphor-icons/core/assets/regular/minus.svg?raw";
 import GlobeSimple from "@phosphor-icons/core/assets/regular/globe-simple.svg?raw";
+import MicrophoneStage from "@phosphor-icons/core/assets/regular/microphone-stage.svg?raw";
+import ShareNetwork from "@phosphor-icons/core/assets/regular/share-network.svg?raw";
+import Sparkle from "@phosphor-icons/core/assets/regular/sparkle.svg?raw";
 import HouseFill from "@phosphor-icons/core/assets/fill/house-fill.svg?raw";
 import MagnifyingGlassFill from "@phosphor-icons/core/assets/fill/magnifying-glass-fill.svg?raw";
 import VinylRecordFill from "@phosphor-icons/core/assets/fill/vinyl-record-fill.svg?raw";
@@ -99,6 +102,9 @@ export const regular = {
   "disc": body(Disc),
   "minus": body(Minus),
   "globe-simple": body(GlobeSimple),
+  "microphone-stage": body(MicrophoneStage),
+  "share-network": body(ShareNetwork),
+  "sparkle": body(Sparkle),
 };
 
 export const filled = {

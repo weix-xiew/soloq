@@ -345,7 +345,7 @@ export function cycleRepeat() {
   save();
 }
 
-function enqueue(add, ids, message) {
+function enqueue(add, ids, message, quiet = false) {
   const songs = ids.filter(playable);
   if (!songs.length) {
     if (ids.length) sayMissing(ids);
@@ -353,11 +353,11 @@ function enqueue(add, ids, message) {
   }
   if (queue.index < 0) start(add(queue, songs), { play: false });
   else change(add(queue, songs));
-  if (!ui.queueOpen) toast(message);
+  if (!ui.queueOpen && !quiet) toast(message);
 }
 
-export function playNext(ids) {
-  enqueue(queues.playNext, ids, "Playing next");
+export function playNext(ids, { quiet } = {}) {
+  enqueue(queues.playNext, ids, "Playing next", quiet);
 }
 
 export function addToQueue(ids) {

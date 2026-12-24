@@ -122,8 +122,8 @@
   .track {
     position: relative;
     width: 100%;
-    height: 4px;
-    border-radius: min(2px, var(--r));
+    height: var(--bar-size);
+    border-radius: min(var(--bar-size), var(--r));
     background: rgb(from var(--ink) r g b / 0.15);
   }
   i {
@@ -146,9 +146,10 @@
   b {
     position: absolute;
     top: 50%;
-    width: 12px;
-    height: 12px;
-    margin: -6px 0 0 -6px;
+    --knob: calc(var(--bar-size) + 8px);
+    width: var(--knob);
+    height: var(--knob);
+    margin: calc(var(--knob) / -2) 0 0 calc(var(--knob) / -2);
     border-radius: 50%;
     background: var(--text);
     box-shadow: 0 1px 4px rgb(0 0 0 / calc(0.5 * var(--drop)));

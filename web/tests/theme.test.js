@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { fakeServer } from "./setup.js";
 import { contrast } from "../src/lib/theme/color.js";
 import { colors, DEFAULT, difference, fromCode, NAV, normalize, sameTheme, toCode, withPreset } from "../src/lib/theme/options.js";
-import { PRESETS } from "../src/lib/theme/presets.js";
+import { PRESETS, surprise } from "../src/lib/theme/presets.js";
 
 const store = new Map();
 globalThis.localStorage = { getItem: (key) => store.get(key) ?? null, setItem: (key, value) => store.set(key, value) };
@@ -61,4 +61,21 @@ test("changes show at once, are saved once, and can be taken back", async () => 
   assert.equal(look.active, "soloq");
   await savePreset("Mine");
   assert.equal(calls.at(-1).body.themes[0].name, "Mine");
+});
+
+test("made up looks are valid and readable", () => {
+  let seed = 7;
+  const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 400; i += 1) {
+    const made = surprise(random);
+    const theme = normalize(made);
+    for (const [name, value] of Object.entries(made)) assert.deepEqual(theme[name], value, name);
+    for (const tint of ["#f0a05c", "#101010", "#ffffff", "#0033ff"]) {
+      const c = colors(theme, tint);
+      const pairs = { text: [c.text, c.stage, 7], text2: [c.text2, c.stage, 4.5], text3: [c.text3, c.stage, 3], accent: [c.accent, c.stage, 3], button: [c.onAccent, c.accent, 4.5] };
+      for (const [name, [a, b, least]] of Object.entries(pairs)) {
+        assert.ok(contrast(a, b) >= least, `${JSON.stringify(made)} ${tint} ${name}: ${contrast(a, b).toFixed(2)}`);
+      }
+    }
+  }
 });

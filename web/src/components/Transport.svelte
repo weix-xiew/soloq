@@ -75,7 +75,7 @@
     width: 36px;
     height: 36px;
     margin: 0 4px;
-    border-radius: var(--r-x);
+    border-radius: var(--play-r);
     background: var(--accent);
     color: var(--on-accent);
     transition:
@@ -85,7 +85,7 @@
   .large .play {
     width: 60px;
     height: 60px;
-    border-radius: calc(var(--r) * 2);
+    border-radius: var(--play-l);
   }
   .play:hover:not(:disabled) {
     filter: brightness(1.09);

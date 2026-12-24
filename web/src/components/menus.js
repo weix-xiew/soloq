@@ -1,13 +1,14 @@
 import { navigate } from "../lib/router.svelte.js";
 import { deleteTracks, library, like, redownload, reveal } from "../lib/library.svelte.js";
-import { addToQueue, playNext, playOnline, playTracks, removeFromQueue } from "../lib/player.svelte.js";
+import { addToQueue, next, player, playNext, playOnline, playTracks, removeFromQueue } from "../lib/player.svelte.js";
 import {
   addToPlaylist, createPlaylist, deletePlaylist, playlists, removeFromPlaylist, renamePlaylist, setPlaylistCover,
 } from "../lib/playlists.svelte.js";
 import { download } from "../lib/downloads.svelte.js";
 import { settings } from "../lib/settings.svelte.js";
 import { adopt, song } from "../lib/songs.svelte.js";
-import { askConfirm, askText, openDialog, toast } from "../lib/ui.svelte.js";
+import { askConfirm, askText, openDialog, openNowPlaying, toast } from "../lib/ui.svelte.js";
+import { change, look } from "../lib/theme.svelte.js";
 import { plural } from "../lib/format.js";
 
 const SEPARATOR = "separator";
@@ -63,6 +64,25 @@ function goToItems(track) {
   ];
 }
 
+/** Opens the page of a song with its lyrics. Another song starts now, and the queue goes on after it. */
+function showLyrics(id) {
+  if (player.current?.id !== id) {
+    if (player.current) {
+      playNext([id], { quiet: true });
+      next();
+    } else playTracks([id]);
+  }
+  if (!look.theme.lyrics) change({ lyrics: true });
+  openNowPlaying();
+}
+
+const lyricsItem = (id) => ({ label: player.current?.id === id ? "Show lyrics" : "Play with lyrics", icon: "microphone-stage", action: () => showLyrics(id) });
+
+/** `tracks` from the library. */
+export function sharePlaylist(name, tracks) {
+  openDialog("share", { name, videoIds: tracks.map((track) => track.videoId) });
+}
+
 export function trackMenu(ids, { playlistId = null } = {}) {
   const tracks = ids.map((id) => library.track(id)).filter(Boolean);
   const one = tracks.length === 1 ? tracks[0] : null;
@@ -70,6 +90,7 @@ export function trackMenu(ids, { playlistId = null } = {}) {
   return tidy([
     { label: "Play next", icon: "arrow-elbow-down-right", action: () => playNext(ids) },
     { label: "Add to queue", icon: "queue", action: () => addToQueue(ids) },
+    one && !one.missing && lyricsItem(one.id),
     SEPARATOR,
     addToPlaylistItem(ids),
     {
@@ -140,6 +161,8 @@ export function playlistMenu(playlist) {
     ids.length > 0 && { label: "Play next", icon: "arrow-elbow-down-right", action: () => playNext(ids) },
     ids.length > 0 && { label: "Add to queue", icon: "queue", action: () => addToQueue(ids) },
     SEPARATOR,
+    ids.length > 0 && { label: "Share", icon: "share-network", action: () => sharePlaylist(playlist.name, playlists.tracks(playlist.id)) },
+    SEPARATOR,
     { label: "Rename", icon: "pencil-simple", action: () => askRename(playlist) },
     { label: "Change cover", icon: "image", action: () => pickPlaylistCover(playlist.id) },
     playlist.cover && { label: "Remove cover", icon: "x", action: () => setPlaylistCover(playlist.id, null) },
@@ -205,6 +228,7 @@ export function onlineTrackMenu(track) {
     there && { label: "Play", icon: "play", action: () => playOnline([track], { shuffle: false }) },
     there && { label: "Play next", icon: "arrow-elbow-down-right", action: () => playNext([adopt(track)]) },
     there && { label: "Add to queue", icon: "queue", action: () => addToQueue([adopt(track)]) },
+    there && lyricsItem(adopt(track)),
     SEPARATOR,
     ...keepItems(track),
     SEPARATOR,

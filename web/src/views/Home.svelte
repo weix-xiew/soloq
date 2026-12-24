@@ -39,7 +39,7 @@
 {#snippet heroPart()}
   {#if hero}
     <header class="hero">
-      <button class="art" aria-label="Open full screen" onclick={openNowPlaying}>
+      <button class="art" aria-label="Open the song" onclick={() => openNowPlaying()}>
         {#key artUrl(hero)}<Cover src={artUrl(hero)} radius="var(--r-m)" lazy={false} />{/key}
       </button>
       <div class="text">

@@ -1,10 +1,11 @@
 import { like } from "./library.svelte.js";
 import { isYouTubeLink } from "./links.js";
+import { findShareCode, sharePath } from "./share.js";
 import {
   cycleRepeat, next, player, previous, setVolume, toggle, toggleMute, toggleShuffle,
 } from "./player.svelte.js";
 import { back, forward, navigate, router } from "./router.svelte.js";
-import { resetLook } from "./theme.svelte.js";
+import { change, look, resetLook } from "./theme.svelte.js";
 import { closeDialog, closeMenu, closeNowPlaying, openNowPlaying, toggleQueue, ui } from "./ui.svelte.js";
 
 const TEXT = "input:not([type=checkbox], [type=radio], [type=range], [type=button], [type=file]), textarea, select, [contenteditable]";
@@ -12,12 +13,20 @@ const PRESSABLE = "button, a, summary, input, [role=menuitem], [role=option], [r
 
 const isTyping = (target) => target instanceof Element && target.closest(TEXT) !== null;
 
+/** Shows the lyrics of the current song, or hides them again. */
+export function toggleLyrics() {
+  if (ui.nowPlaying) return change({ lyrics: !look.theme.lyrics });
+  if (!look.theme.lyrics) change({ lyrics: true });
+  openNowPlaying();
+}
+
 const KEYS = {
   m: toggleMute,
   s: toggleShuffle,
   r: cycleRepeat,
   q: toggleQueue,
-  f: () => (ui.nowPlaying ? closeNowPlaying() : player.current && openNowPlaying()),
+  f: () => (ui.nowPlaying === "screen" ? closeNowPlaying() : player.current && openNowPlaying("screen")),
+  t: () => player.current && toggleLyrics(),
   l: () => player.current && !player.current.online && like([player.current.id], !player.current.liked),
 };
 
@@ -92,9 +101,11 @@ export function installShortcuts() {
   function onpaste(event) {
     if (isTyping(event.target) || ui.dialog || ui.menu) return;
     const text = event.clipboardData?.getData("text/plain").trim();
-    if (!isYouTubeLink(text)) return;
+    const code = findShareCode(text);
+    if (!code && !isYouTubeLink(text)) return;
     event.preventDefault();
     closeNowPlaying();
+    if (code) return navigate(sharePath(code));
     navigate(`/search?q=${encodeURIComponent(text)}`);
   }
 

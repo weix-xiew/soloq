@@ -5,7 +5,7 @@ let toasts = $state.raw([]);
 let dialog = $state.raw(null);
 let move = $state.raw(null);
 let queueOpen = $state(false);
-let nowPlaying = $state(false);
+let nowPlaying = $state(false); // false | "window" | "screen"
 let online = $state(globalThis.navigator?.onLine !== false);
 
 export const ui = {
@@ -121,8 +121,9 @@ export function toggleQueue() {
   queueOpen = !queueOpen;
 }
 
-export function openNowPlaying() {
-  nowPlaying = true;
+/** The page of the current song, inside the window or on the whole screen. */
+export function openNowPlaying(size = "window") {
+  nowPlaying = size;
 }
 
 export function closeNowPlaying() {

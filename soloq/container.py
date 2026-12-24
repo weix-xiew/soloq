@@ -28,6 +28,7 @@ class Services:
         from .services.app_update import AppUpdate
         from .services.covers import Covers
         from .services.downloader import Downloader
+        from .services.lyrics import Lyrics
         from .services.maintenance import Maintenance
         from .services.recommend import Recommendations
         from .services.streams import Streams
@@ -41,6 +42,7 @@ class Services:
         self.history = History(self.db)
         self.events = EventHub()
         self.yt = YouTubeMusic()
+        self.lyrics = Lyrics(YouTubeMusic(), self.history)
         self.covers = Covers(paths.covers)
         self.streams = Streams(paths.cache)
         self.downloader = Downloader(

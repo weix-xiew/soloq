@@ -2,6 +2,7 @@
   import { api } from "../lib/api.js";
   import { download } from "../lib/downloads.svelte.js";
   import { navigate } from "../lib/router.svelte.js";
+  import { findShareCode, sharePath } from "../lib/share.js";
   import Icon from "./Icon.svelte";
 
   /** Paste a link: a song downloads at once, a playlist or album opens so you can choose. */
@@ -13,6 +14,8 @@
     event?.preventDefault();
     const url = value.trim();
     if (!url || busy) return;
+    const code = findShareCode(url);
+    if (code) return navigate(sharePath(code));
     busy = true;
     error = null;
     try {
@@ -29,7 +32,7 @@
 
   function paste(event) {
     const text = event.clipboardData.getData("text").trim();
-    if (!/^https?:\/\//i.test(text)) return;
+    if (!/^https?:\/\//i.test(text) && !findShareCode(text)) return;
     event.preventDefault();
     value = text;
     submit();
@@ -43,8 +46,8 @@
       class="field"
       bind:value
       onpaste={paste}
-      placeholder="Paste a YouTube or YouTube Music link"
-      aria-label="YouTube link"
+      placeholder="Paste a YouTube link or a friend's playlist code"
+      aria-label="YouTube link or playlist code"
       aria-invalid={Boolean(error)}
       spellcheck="false"
     />

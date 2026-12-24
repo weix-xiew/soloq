@@ -7,7 +7,7 @@ export const BUNDLED_FONT = "Instrument Sans";
 export const NAV = ["home", "search", "library", "liked", "downloads"];
 export const HOME = ["hero", "recent", "top", "artists", "added", "recommended"];
 export const COLUMNS = ["cover", "album", "added", "plays", "time"];
-export const BUTTONS = ["shuffle", "repeat", "like", "queue", "volume", "fullscreen"];
+export const BUTTONS = ["shuffle", "repeat", "like", "lyrics", "queue", "volume", "fullscreen"];
 
 /** The standard look. A saved theme only holds what differs from it. */
 export const DEFAULT = {
@@ -19,16 +19,24 @@ export const DEFAULT = {
   tinted: 100, // % of the accent's colour in the surfaces
   depth: 100, // % of the step between sidebar, page and menus
   glow: 100,
+  accent2: "auto", // auto | colour: a second light behind the pages
+  pattern: "none", // none | dots | grid | lines | grain
+  patternStrength: 40, // %
   wallpaper: "none", // none | cover | picture
   wallBlur: 40, // px
   wallDim: 70, // %
 
   round: 6, // px
   covers: "rounded", // rounded | square | circle
+  controls: "soft", // soft | round | square: buttons
+  borders: 100, // % of the thin lines
+  cardStyle: "plain", // plain | framed | raised
+  barSize: 4, // px, sliders and progress
   font: BUNDLED_FONT, // a font family
   titleFont: "", // the same as `font`
   titleSize: 100, // %
   titleCase: "none", // none | upper
+  titleWeight: 650,
   zoom: 100, // %
 
   density: "normal", // compact | normal | roomy
@@ -43,20 +51,26 @@ export const DEFAULT = {
   home: HOME,
   homeHidden: [],
   columns: ["cover", "album", "added", "time"],
+  rowLines: false,
   singles: false,
 
   player: "bottom", // bottom | top
   playerFloating: false,
+  barCover: "still", // still | record
   buttons: BUTTONS,
-  nowPlaying: "classic", // classic | centred | record
-  nowBackdrop: "cover", // cover | colour | plain
+  nowPlaying: "classic", // classic | centred | record | poster
+  nowBackdrop: "cover", // cover | colour | aurora | plain
+  lyrics: true, // on the page of the song
+  lyricsSize: 100, // %
+  lyricsAlign: "left", // left | centre
+  lyricsFade: 38, // % visibility of the lines that are not sung now
 
   motion: "full", // full | reduced | off
   css: "",
 };
 
 /** How someone uses the app rather than how it looks: a built-in preset leaves these alone. */
-export const PERSONAL = ["zoom", "sidebarPlaylists", "nav", "navHidden", "start", "home", "homeHidden", "singles", "css"];
+export const PERSONAL = ["zoom", "sidebarPlaylists", "nav", "navHidden", "start", "home", "homeHidden", "singles", "lyrics", "css"];
 
 /** Row heights and the covers in them, in pixels. VirtualList needs real numbers. */
 export const ROWS = {
@@ -91,15 +105,23 @@ const CHECKS = {
   tinted: number(0, 300),
   depth: number(0, 200),
   glow: number(0, 200),
+  accent2: colourOr("auto"),
+  pattern: oneOf("none", "dots", "grid", "lines", "grain"),
+  patternStrength: number(5, 100),
   wallpaper: oneOf("none", "cover", "picture"),
   wallBlur: number(0, 100),
   wallDim: number(20, 95),
   round: number(0, 20),
   covers: oneOf("rounded", "square", "circle"),
+  controls: oneOf("soft", "round", "square"),
+  borders: number(0, 300),
+  cardStyle: oneOf("plain", "framed", "raised"),
+  barSize: number(2, 10),
   font: (value) => cleanFont(value) || undefined,
   titleFont: cleanFont,
   titleSize: number(70, 140),
   titleCase: oneOf("none", "upper"),
+  titleWeight: number(300, 800),
   zoom: number(80, 130),
   density: oneOf("compact", "normal", "roomy"),
   cards: number(110, 260),
@@ -113,12 +135,18 @@ const CHECKS = {
   home: order(HOME),
   homeHidden: some(HOME),
   columns: some(COLUMNS),
+  rowLines: boolean,
   singles: boolean,
   player: oneOf("bottom", "top"),
   playerFloating: boolean,
+  barCover: oneOf("still", "record"),
   buttons: some(BUTTONS),
-  nowPlaying: oneOf("classic", "centred", "record"),
-  nowBackdrop: oneOf("cover", "colour", "plain"),
+  nowPlaying: oneOf("classic", "centred", "record", "poster"),
+  nowBackdrop: oneOf("cover", "colour", "aurora", "plain"),
+  lyrics: boolean,
+  lyricsSize: number(60, 170),
+  lyricsAlign: oneOf("left", "centre"),
+  lyricsFade: number(10, 100),
   motion: oneOf("full", "reduced", "off"),
   css: (value) => (typeof value === "string" ? value.slice(0, MAX_CSS) : undefined),
 };
@@ -226,6 +254,13 @@ export function colors(theme, tint = DEFAULT_TINT) {
     onAccent: contrast(accent, "#ffffff") > contrast(accent, paper) ? "#ffffff" : paper,
     glow: fromOklch(dark ? [0.43, Math.min(chroma, 0.17) * 0.78, hue] : [0.86, Math.min(chroma, 0.17) * 0.6, hue]),
   };
+}
+
+/** The second light as a colour that suits the background, or null for the single standard one. */
+export function secondGlow(theme, dark) {
+  if (theme.accent2 === "auto") return null;
+  const [, chroma, hue] = toOklch(theme.accent2);
+  return fromOklch(dark ? [0.43, Math.min(chroma, 0.17) * 0.85, hue] : [0.86, Math.min(chroma, 0.17) * 0.6, hue]);
 }
 
 // -- fonts ---------------------------------------------------------------------

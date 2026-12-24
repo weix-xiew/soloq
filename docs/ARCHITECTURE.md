@@ -154,6 +154,8 @@ Job `{id, videoId, title, artist, album, thumb, duration, status, progress, spee
 | GET /api/yt/playlist/{id} | | `{id, title, author, thumb, count, tracks}` (YouTube and YouTube Music) |
 | GET /api/yt/resolve | `url` | `{kind:"track", track, playlistId}` or `{kind:"playlist"\|"album"\|"artist", id}` |
 | POST /api/yt/stream/{videoId} | | `{}` once the song is ready to play, or the reason why it can't be played |
+| POST /api/yt/songs | `{ids}` video ids, at most 1000 | `[OnlineTrack]` for a shared playlist |
+| GET /api/lyrics/{videoId} | `title, artist, duration` | `{synced, lines: [[seconds\|null, text]], source}` |
 | GET /api/yt/color | `url` of an online cover | `{color}` |
 | GET /api/playlists/{id}/recommendations | `more=1` for others | `{tracks, basedOn}` |
 | GET /api/update, POST | `{action: "check"\|"download"\|"install"}` | `{state, current, latest, progress, error, installFailed, blocked}` |

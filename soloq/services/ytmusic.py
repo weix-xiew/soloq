@@ -29,6 +29,7 @@ _TTL_SECONDS = 600
 _MAX_CACHED = 256
 _TIMEOUT_SECONDS = 15
 _ARTIST_SONGS = 50
+_QUEUE = 100  # songs YouTube Music describes in one answer
 _SHAPES = {"songs": shapes.track, "artists": shapes.artist, "albums": shapes.album, "playlists": shapes.playlist}
 _ARTIST_MISSING = "This artist isn't on YouTube Music."
 _SPACED_DASH = re.compile(r"\s[-–—]\s")
@@ -86,6 +87,54 @@ class YouTubeMusic:
 
     def track(self, video_id: str) -> Json:
         return self._cached(("track", video_id), lambda: self._track(video_id))
+
+    def songs(self, video_ids: list[str]) -> list[Json]:
+        """Many songs at once, in the given order. Those that no longer exist come back as not available."""
+        ids = list(dict.fromkeys(video_ids))
+        with ThreadPoolExecutor(4) as pool:
+            parts = pool.map(self._queue, [ids[at : at + _QUEUE] for at in range(0, len(ids), _QUEUE)])
+            known = {track["videoId"]: track for part in parts for track in part}
+            # What YouTube Music doesn't count as music is missing from its answer, but can still be asked for alone.
+            known.update(pool.map(self._alone, [id for id in ids if id not in known]))
+        return [known[id] for id in ids]
+
+    def _queue(self, ids: list[str]) -> list[Json]:
+        from ytmusicapi.parsers.watch import parse_watch_playlist
+
+        try:
+            raw = self._ask(lambda client: client._send_request("music/get_queue", {"videoIds": ids}), missing="")
+        except OnlineError as error:
+            if error.code != "not_found":
+                raise
+        else:
+            found = self._ask(lambda _: parse_watch_playlist([row["content"] for row in raw["queueDatas"]]))
+            return [track for track in map(shapes.track, found) if track["videoId"] in ids]
+        if len(ids) == 1:
+            return []
+        half = len(ids) // 2  # a single unknown id spoils the whole answer
+        return self._queue(ids[:half]) + self._queue(ids[half:])
+
+    def _alone(self, id: str) -> tuple[str, Json]:
+        try:
+            return id, self.track(id)
+        except OnlineError as error:
+            if error.code != "not_found":
+                raise
+            return id, {**shapes.track({"videoId": id, "title": "Song no longer on YouTube"}), "available": False}
+
+    def lyrics(self, video_id: str) -> Json | None:
+        """See `Lyrics.get`. Not safe while another thread uses the same client."""
+        page = self._ask(lambda client: client.get_watch_playlist(videoId=video_id, limit=1), missing="").get("lyrics")
+        if not page:
+            return None
+        raw = self._ask(lambda client: client.get_lyrics(page, timestamps=True), missing="")
+        if not raw or not raw.get("lyrics"):
+            return None
+        source = (raw.get("source") or "").removeprefix("Source: ") or "YouTube Music"
+        if raw.get("hasTimestamps"):
+            lines = [[line.start_time / 1000, "" if line.text.strip() in ("♪", "") else line.text.strip()] for line in raw["lyrics"]]
+            return {"synced": True, "lines": lines, "source": source}
+        return {"synced": False, "lines": [[None, line.strip()] for line in raw["lyrics"].strip().splitlines()], "source": source}
 
     def radio(self, video_id: str, limit: int = 25) -> list[Json]:
         def load() -> list[Json]:

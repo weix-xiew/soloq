@@ -52,6 +52,15 @@
   --title-font: var(--font);
   --title-scale: 1;
   --title-case: none;
+  --title-weight: 650;
+
+  --glow-2: transparent;
+  --borders: 1;
+  --pattern-alpha: 0.4;
+  --bar-size: 4px;
+  --btn-r: var(--r-m); /* buttons */
+  --play-r: var(--r-x);
+  --play-l: calc(var(--r) * 2);
 
   font-family: var(--font);
   font-size: 13.5px;
@@ -104,8 +113,8 @@
 :root,
 .dark-scene {
   --accent-wash: oklch(from var(--accent) l c h / 0.13);
-  --line: rgb(from var(--ink) r g b / 0.075);
-  --line-2: rgb(from var(--ink) r g b / 0.14);
+  --line: rgb(from var(--ink) r g b / calc(0.075 * var(--borders)));
+  --line-2: rgb(from var(--ink) r g b / calc(0.08 + 0.06 * var(--borders)));
   --hover: rgb(from var(--ink) r g b / 0.055);
   --press: rgb(from var(--ink) r g b / 0.1);
 }
@@ -119,6 +128,16 @@
   --art-s: 50%;
   --art-m: 50%;
   --art-l: 50%;
+}
+:root[data-controls="round"] {
+  --btn-r: 999px;
+  --play-r: 50%;
+  --play-l: 50%;
+}
+:root[data-controls="square"] {
+  --btn-r: 0px;
+  --play-r: 0px;
+  --play-l: 0px;
 }
 :root[data-density="compact"] {
   --gutter: 22px;
@@ -248,7 +267,7 @@ button:disabled {
   font-size: calc(clamp(30px, 4.2cqi, 52px) * var(--title-scale));
   text-transform: var(--title-case);
   line-height: 1.04;
-  font-weight: 650;
+  font-weight: var(--title-weight);
   font-stretch: 80%;
   letter-spacing: -0.018em;
   text-wrap: balance;
@@ -259,7 +278,7 @@ button:disabled {
   font-size: calc(19px * var(--title-scale));
   text-transform: var(--title-case);
   line-height: 1.25;
-  font-weight: 620;
+  font-weight: calc(var(--title-weight) - 30);
   font-stretch: 90%;
   letter-spacing: -0.008em;
 }
@@ -284,8 +303,8 @@ a.link:hover {
   justify-content: center;
   gap: 7px;
   height: 32px;
-  padding: 0 13px;
-  border-radius: var(--r-m);
+  padding: 0 14px;
+  border-radius: var(--btn-r);
   font-weight: 560;
   white-space: nowrap;
   color: var(--text);
@@ -337,7 +356,7 @@ a.link:hover {
   width: 32px;
   height: 32px;
   flex: none;
-  border-radius: var(--r-m);
+  border-radius: var(--btn-r);
   color: var(--text-2);
   transition:
     color var(--fast),

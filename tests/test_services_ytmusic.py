@@ -334,3 +334,36 @@ def test_finding_audio(monkeypatch, tmp_path, runtime):
         with pytest.raises(OnlineError, match="isn't available"):
             find(refused, {})
     assert FakeYoutubeDL.asked == [False, True][: 1 + runtime]
+
+
+# -- shared playlists and lyrics -------------------------------------------
+
+
+def test_many_songs_at_once(monkeypatch):
+    a, b, gone = "a" * 11, "b" * 11, "x" * 11
+    asked = []
+
+    def queue(path, body):
+        asked.append(body["videoIds"])
+        if gone in body["videoIds"]:
+            return YTMusicServerError("Server returned HTTP 404: Not Found.")
+        return {"queueDatas": [{"content": id} for id in body["videoIds"] if id != b]}
+
+    monkeypatch.setattr("ytmusicapi.parsers.watch.parse_watch_playlist", lambda rows: [watch(id, id[0], "A") for id in rows])
+    client = {"_send_request": queue, "get_watch_playlist": lambda videoId, limit: {"tracks": [watch(b, "B – alone", "A")]} if videoId == b else GONE}
+    found = music(**client, get_song={}, search=[]).songs([b, gone, a, b])
+    assert [(track["videoId"], track["available"]) for track in found] == [(b, True), (gone, False), (a, True)]
+    assert asked[0] == [b, gone, a]
+    assert error_of(lambda: music(_send_request={"changed": 1}).songs([a])).code == "youtube"
+
+
+def test_lyrics():
+    line = lambda ms, words: type("Line", (), {"start_time": ms, "text": words})()  # noqa: E731
+    page = {"tracks": [], "lyrics": "MPLYt_1"}
+    timed = {"hasTimestamps": True, "lyrics": [line(1500, "one"), line(3000, "♪")], "source": "Source: Someone"}
+    assert music(get_watch_playlist=page, get_lyrics=timed).lyrics("a" * 11) == {
+        "synced": True, "lines": [[1.5, "one"], [3.0, ""]], "source": "Someone",
+    }  # fmt: skip
+    plain = {"hasTimestamps": False, "lyrics": "one\n\ntwo\n", "source": None}
+    assert music(get_watch_playlist=page, get_lyrics=plain).lyrics("a" * 11)["lines"] == [[None, "one"], [None, ""], [None, "two"]]
+    assert music(get_watch_playlist={"tracks": [], "lyrics": None}).lyrics("a" * 11) is None

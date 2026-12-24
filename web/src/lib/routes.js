@@ -10,6 +10,7 @@ const ROUTES = [
   ["ytArtist", "/yt/artist/:id"],
   ["ytAlbum", "/yt/album/:id"],
   ["ytPlaylist", "/yt/playlist/:id"],
+  ["shared", "/shared/:id"],
   ["settings", "/settings"],
 ].map(([name, pattern]) => ({ name, parts: pattern.split("/").filter(Boolean) }));
 

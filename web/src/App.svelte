@@ -45,6 +45,7 @@
     ytArtist: OnlineArtist,
     ytAlbum: OnlineCollection,
     ytPlaylist: OnlineCollection,
+    shared: OnlineCollection,
     settings: Settings,
   };
   const GREY_COVER = "#d8d1c6";
@@ -112,6 +113,7 @@
   <Sidebar />
   <div class="stage">
     <div class={["glow", { dim: scrolled }]} aria-hidden="true"></div>
+    <div class="pattern" aria-hidden="true"></div>
     <div class="content">
       <div class={["tools", { scrolled }]}>
         <button class="icon-btn" aria-label="Back" title="Back" disabled={!router.canBack} onclick={back}><Icon name="caret-left" /></button>
@@ -210,6 +212,7 @@
     z-index: -1;
     height: 440px;
     background:
+      radial-gradient(80% 130% at 92% -34%, var(--glow-2), transparent 70%),
       radial-gradient(90% 130% at 22% -30%, var(--glow), transparent 72%),
       linear-gradient(to bottom, oklch(from var(--glow) l c h / 0.42), transparent);
     transition: opacity 400ms;
@@ -217,6 +220,34 @@
   }
   .glow.dim {
     opacity: calc(0.45 * var(--glow-alpha));
+  }
+  .pattern {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: var(--pattern-alpha);
+    pointer-events: none;
+    --dot: rgb(from var(--ink) r g b / 0.2);
+    mask-image: linear-gradient(to bottom, #000, rgb(0 0 0 / 0.35));
+  }
+  :global([data-pattern="dots"]) .pattern {
+    display: block;
+    background: radial-gradient(var(--dot) 1.2px, transparent 1.6px) 0 0 / 20px 20px;
+  }
+  :global([data-pattern="grid"]) .pattern {
+    display: block;
+    background:
+      linear-gradient(var(--dot) 1px, transparent 1px) 0 0 / 36px 36px,
+      linear-gradient(to right, var(--dot) 1px, transparent 1px) 0 0 / 36px 36px;
+  }
+  :global([data-pattern="lines"]) .pattern {
+    display: block;
+    background: repeating-linear-gradient(-45deg, var(--dot) 0 1px, transparent 1px 11px);
+  }
+  :global([data-pattern="grain"]) .pattern {
+    display: block;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 -.2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
   }
   .content {
     position: relative;

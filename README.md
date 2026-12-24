@@ -1,6 +1,6 @@
 # SoloQ
 
-Hudobná appka pre Windows: vyhľadáš skladbu na YouTube Music a hneď si ju pustíš, alebo ju uložíš ako MP3 aj s metadátami a coverom a počúvaš bez internetu. Každý playlist má vlastné odporúčania. Farby rozhrania sa menia podľa coveru skladby, ktorá práve hrá, a celý vzhľad si upravíš v Settings.
+Hudobná appka pre Windows: vyhľadáš skladbu na YouTube Music a hneď si ju pustíš, alebo ju uložíš ako MP3 aj s metadátami a coverom a počúvaš bez internetu. Každý playlist má vlastné odporúčania a dá sa poslať kamarátovi. Klikni na skladbu v prehrávači a uvidíš jej text, ktorý ide spolu s hudbou. Farby rozhrania sa menia podľa coveru skladby, ktorá práve hrá, a celý vzhľad si upravíš v Settings.
 
 Bez účtu, bez reklám, bez telemetrie. Namiesto pribaleného prehliadača (Electron) používa WebView2, ktorý je súčasťou Windows 11.
 
@@ -45,9 +45,9 @@ Zo zdrojového kódu (Python 3.11 alebo novší, overené s 3.14):
 | Ctrl + ← / → | Predchádzajúca alebo ďalšia skladba |
 | Ctrl + ↑ / ↓ | Hlasitosť |
 | M, S, R, L | Stlmiť, náhodne, opakovať, obľúbiť |
-| Q, F | Front skladieb, celá obrazovka |
+| Q, T, F | Front skladieb, text skladby, celá obrazovka |
 | Ctrl + K | Vyhľadávanie |
-| Ctrl + V | Otvorí skopírovaný odkaz z YouTube |
+| Ctrl + V | Otvorí skopírovaný odkaz z YouTube alebo kód playlistu od kamaráta |
 | Alt + ← / → | Späť alebo dopredu |
 | Ctrl + Alt + 0 | Vráti pôvodný vzhľad |
 

@@ -251,3 +251,18 @@ def test_cover_color(client, services, monkeypatch):
     monkeypatch.undo()
     refused(client.get("/api/yt/color", params={"url": "https://example.com/x.jpg"}), "invalid", 400)
     assert services.covers.color(url), "remembered"
+
+
+def test_songs_of_a_shared_playlist(client, services):
+    services.yt.songs = lambda ids: [{"videoId": id} for id in ids]
+    assert client.post("/api/yt/songs", json={"ids": ["a" * 11]}).json() == [{"videoId": "a" * 11}]
+    for bad in ({}, {"ids": []}, {"ids": ["a"]}, {"ids": [5]}, {"ids": ["a" * 11] * 1001}):
+        refused(client.post("/api/yt/songs", json=bad), "invalid", 400)
+
+
+def test_lyrics(client, services):
+    services.lyrics = type("Fake", (), {"get": staticmethod(lambda *asked: {"asked": asked})})
+    path = f"/api/lyrics/{'a' * 11}"
+    assert client.get(path, params={"title": " A  b", "artist": "C", "duration": "3.5"}).json() == {"asked": ["a" * 11, "A b", "C", 3.5]}
+    assert client.get(path).json() == {"asked": ["a" * 11, "", "", None]}
+    refused(client.get("/api/lyrics/short"), "invalid", 400)
