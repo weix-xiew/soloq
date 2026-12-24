@@ -139,7 +139,10 @@ final class Ui {
         question = Question(title: "Delete “\(playlist.name)”?", text: "The songs stay in your library.", button: "Delete") { [self] in
             attempt { [self] in
                 try await store.delete(playlist)
-                paths[page]?.removeLast(min(1, paths[page]?.count ?? 0))
+                if var path = paths[page], !path.isEmpty { // reading and changing `paths` at the same time ends the app
+                    path.removeLast()
+                    paths[page] = path
+                }
             }
         }
     }

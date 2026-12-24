@@ -305,6 +305,7 @@ struct Backdrop: ViewModifier {
     func body(content: Content) -> some View {
         content
             .scrollContentBackground(.hidden)
+            .contentMargins(.bottom, 24, for: .scrollContent)
             .background {
                 ZStack(alignment: .top) {
                     prefs.theme.backgroundColor

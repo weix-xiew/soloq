@@ -69,6 +69,40 @@ final class CoreTests: XCTestCase {
         try await store.delete([track.id])
     }
 
+    /// Songs that aren't in the library: the first is fetched when it is played, the next one while it plays.
+    func testListeningWithoutDownloading() async throws {
+        let sound = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "joined", withExtension: "m4a"))
+        let cache = Disk.core.appending(path: "cache/listen")
+        let ids = ["onlinesong1", "onlinesong2"]
+        for id in ids { // as if they had been listened to before, so that YouTube isn't needed
+            let file = cache.appending(path: "\(id).m4a")
+            try? FileManager.default.removeItem(at: file)
+            try FileManager.default.copyItem(at: sound, to: file)
+        }
+        let store = Store(), player = Player(store, Prefs())
+        let songs = ids.map { OnlineTrack(videoId: $0, title: $0, artists: [.init(name: "Somebody", id: nil)], album: nil, duration: 5, thumb: nil, available: true) }
+        let tracks = store.tracks(store.adopt(songs))
+        XCTAssertNil(store.file(tracks[0]))
+        player.play(tracks, start: tracks[0], from: "Test")
+        XCTAssertTrue(player.waiting)
+        for _ in 0..<50 where player.waiting { try await Task.sleep(for: .milliseconds(100)) }
+        XCTAssertFalse(player.waiting)
+        XCTAssertNil(player.problem)
+        XCTAssertTrue(player.playing)
+        try await Task.sleep(for: .seconds(1.5))
+        XCTAssertGreaterThan(player.position, 0.5)
+        for _ in 0..<80 where player.current?.videoId == ids[0] { try await Task.sleep(for: .milliseconds(100)) }
+        XCTAssertEqual(player.current?.videoId, ids[1])
+        XCTAssertTrue(player.playing)
+        player.save()
+        let again = Store(), later = Player(again, Prefs()) // after a restart: the same song, paused, and nobody is asked
+        XCTAssertEqual(later.current?.videoId, ids[1])
+        XCTAssertFalse(later.playing)
+        player.pause()
+        player.clearUpcoming()
+        try? FileManager.default.removeItem(at: Disk.player)
+    }
+
     /// YouTube often refuses the computers of GitHub, so this only says what it answered. It must not be a crash of ours.
     func testYouTube() async throws {
         var began = Date()

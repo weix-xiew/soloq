@@ -181,6 +181,7 @@ final class TourTests: XCTestCase {
         app.buttons["Delete playlist"].tap()
         app.alerts.buttons["Delete"].tap()
         pause(2)
+        XCTAssertEqual(app.state, .runningForeground)
         XCTAssertFalse(row.exists)
     }
 
@@ -203,7 +204,15 @@ final class TourTests: XCTestCase {
         let song = app.buttons.matching(identifier: "track").firstMatch
         song.tap()
         let started = Date()
-        while app.buttons["mini-toggle"].label != "Pause" || app.activityIndicators.firstMatch.exists, -started.timeIntervalSinceNow < 30 { pause(0.5) }
+        while app.buttons["mini-toggle"].label != "Pause" || app.activityIndicators.firstMatch.exists, -started.timeIntervalSinceNow < 30 {
+            if app.alerts.buttons["OK"].exists {
+                print("YOUTUBE tour: refused to play")
+                shot("31-refused")
+                app.alerts.buttons["OK"].tap()
+                break
+            }
+            pause(0.5)
+        }
         print("YOUTUBE tour: playing after \(-started.timeIntervalSinceNow) s")
         shot("31-online-mini")
         app.otherElements["mini-player"].firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.35, dy: 0.5)).tap()
