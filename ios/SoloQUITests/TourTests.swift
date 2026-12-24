@@ -105,7 +105,7 @@ final class TourTests: XCTestCase {
         shot("14-light")
         app.tabBars.buttons["Library"].tap()
         app.buttons["Albums"].tap()
-        app.staticTexts["Winter Songs"].firstMatch.tap()
+        app.staticTexts["Piano Evening"].firstMatch.tap()
         XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 10))
         pause(1)
         shot("16-album")
