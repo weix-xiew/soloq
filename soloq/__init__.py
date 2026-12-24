@@ -1,6 +1,6 @@
 from pathlib import Path
 
-__version__ = "1.5.0"
+__version__ = "1.6.0"
 
 
 def _repository() -> str:
