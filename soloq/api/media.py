@@ -10,6 +10,7 @@ from starlette.responses import FileResponse, Response
 from starlette.routing import Route
 from starlette.types import Receive, Scope, Send
 
+from ..services import files
 from . import check
 from .errors import ApiError
 from .http import Call, route
@@ -49,7 +50,7 @@ def routes(services: Services) -> list[Route]:
             library.set_missing([(call.id, True)])
             services.events.publish("library", library.bundle([call.id]))
             raise ApiError("not_found", "The file of this song is missing. You can download it again.")
-        return AudioResponse(path, media_type="audio/mpeg", headers={"Cache-Control": "no-store"})
+        return AudioResponse(path, media_type=files.media_type(path), headers={"Cache-Control": "no-store"})
 
     def online(call: Call) -> Response:
         """A song that isn't downloaded, one piece at a time."""

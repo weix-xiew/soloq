@@ -148,9 +148,15 @@ def _is_live(info: dict[str, Any]) -> bool:
 
 
 def fetch_audio(
-    video_id: str, folder: Path, cache: Path, on_progress: Progress, should_stop: Callable[[], bool]
+    video_id: str,
+    folder: Path,
+    cache: Path,
+    on_progress: Progress,
+    should_stop: Callable[[], bool],
+    *,
+    m4a: bool = False,
 ) -> Fetched:
-    """Download the best audio stream as it is. A `.part` file left in `folder` is continued."""
+    """Download the best audio stream as it is, or the best one Apple's players know. A `.part` file is continued."""
     import yt_dlp
 
     class Halt(yt_dlp.utils.DownloadCancelled):
@@ -179,7 +185,8 @@ def fetch_audio(
     options = {
         **_options(cache),
         "logger": _Silent(checkpoint),
-        "format": "bestaudio/best",
+        "format": "bestaudio[ext=m4a][protocol=https]" if m4a else "bestaudio/best",
+        **({"fixup": "never"} if m4a else {}),  # that would need FFmpeg
         "noplaylist": True,
         # The format is part of the name, so a partial file never continues with another stream.
         "outtmpl": str(folder / "source.%(format_id)s.%(ext)s").replace("\\", "/"),

@@ -17,7 +17,7 @@ from .data.settings import Settings
 
 
 class Services:
-    def __init__(self, paths: Paths) -> None:
+    def __init__(self, paths: Paths, *, convert: bool = True) -> None:
         self.paths = paths
         self._log = _open_log(paths.log)
 
@@ -46,7 +46,7 @@ class Services:
         self.covers = Covers(paths.covers)
         self.streams = Streams(paths.cache)
         self.downloader = Downloader(
-            self.db, self.library, self.playlists, self.settings, self.yt, self.covers, self.events, paths
+            self.db, self.library, self.playlists, self.settings, self.yt, self.covers, self.events, paths, convert=convert
         )
         self.recommendations = Recommendations(self.history, self.library, self.playlists, self.yt, self.events)
         self.maintenance = Maintenance(self.library, self.settings, self.covers, self.events, self.downloader)

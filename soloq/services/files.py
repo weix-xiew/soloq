@@ -11,6 +11,10 @@ import uuid
 from pathlib import Path
 
 
+def media_type(path: Path) -> str:
+    return "audio/mp4" if path.suffix.lower() == ".m4a" else "audio/mpeg"
+
+
 def place(source: Path, folder: Path, name: str, suffix: str = ".mp3") -> Path:
     """Move a file into a folder without ever overwriting; returns where it ended up."""
     folder.mkdir(parents=True, exist_ok=True)

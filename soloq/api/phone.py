@@ -28,6 +28,7 @@ from starlette.routing import Route
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from .. import __version__
+from ..services import files
 from . import check
 from .errors import ApiError
 from .http import Call, error_response, route
@@ -205,7 +206,7 @@ def _phone_routes(services: Services, link: PhoneLink) -> list[Route]:
         path = library.path(call.id)
         if path is None or not path.is_file():
             raise ApiError("not_found", "The file of this song is missing on the computer.")
-        return FileResponse(path, media_type="audio/mpeg", headers={"Cache-Control": "no-store"})
+        return FileResponse(path, media_type=files.media_type(path), headers={"Cache-Control": "no-store"})
 
     def cover(call: Call) -> FileResponse:
         cover_id = call.params["cover_id"]

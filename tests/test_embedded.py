@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 import json
+import shutil
+from pathlib import Path
 
 import pytest
+from conftest import online
 
 from soloq import embedded
 
@@ -42,3 +45,22 @@ def test_events_arrive_in_order(core):
     head, _, data = embedded.next_event(b"").partition(b"\n")
     assert (json.loads(head), json.loads(data)) == ({"event": "first"}, {"a": "č\n"})
     assert embedded.next_event(b"") == b'{"event": "second"}\nnull'
+
+
+def test_library_survives_a_move(tmp_path):
+    before, after = tmp_path / "a", tmp_path / "somewhere else"
+    first = embedded.Core(before)
+    song = Path(first.services.settings["music_dir"]) / "Artist 1" / "Song 1.m4a"
+    song.parent.mkdir(parents=True)
+    song.write_bytes(b"sound")
+    track = first.services.library.add(online(1), path=song, size=5, quality="m4a", cover=None, color=None)
+    first.stop()
+    shutil.move(before, after)
+
+    second = embedded.Core(after)
+    try:
+        assert second.services.library.path(track) == after / "music" / "Artist 1" / "Song 1.m4a"
+        assert second.request("GET", f"/media/{track}") == (200, "audio/mp4", b"sound")
+        assert second.services.settings["music_dir"] == str(after / "music")
+    finally:
+        second.stop()

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import threading
 from collections.abc import Coroutine
 from pathlib import Path
@@ -22,7 +23,8 @@ from .core.paths import Paths
 
 class Core:
     def __init__(self, root: Path) -> None:
-        self.services = Services(Paths(root))
+        self.services = Services(Paths(root), convert=False)
+        self._settle(root)
         self._app = create_app(self.services, None, NoShell())
         self._loop = asyncio.new_event_loop()
         self._thread = threading.Thread(target=self._loop.run_forever, name="core", daemon=True)
@@ -31,6 +33,19 @@ class Core:
         self._wait(self._lifespan.__aenter__())
         self._events = self.services.events.stream()
         self.services.start()
+
+    def _settle(self, root: Path) -> None:
+        """iOS moves the folder of an app with every update, so the songs are found again from where it is now."""
+        settings, home = self.services.settings, str(root)
+        before = settings.private("home")
+        if before != home:
+            if before:
+                self.services.db.run(
+                    "UPDATE tracks SET path = ? || substr(path, ?) WHERE substr(path, 1, ?) = ?",
+                    (home, len(before) + 1, len(before) + 1, before + os.sep),
+                )
+            settings.update({"music_dir": str(root / "music")})
+            settings.set_private("home", home)
 
     def request(self, method: str, target: str, body: bytes = b"") -> tuple[int, str, bytes]:
         """Status, media type and body of the answer. The answer is collected whole: not for /api/events."""

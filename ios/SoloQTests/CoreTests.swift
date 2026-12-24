@@ -1,3 +1,4 @@
+import AVFoundation
 import XCTest
 @testable import SoloQ
 
@@ -25,6 +26,17 @@ final class CoreTests: XCTestCase {
     func testMistakesDoNotEndTheApp() {
         XCTAssertThrowsError(try PythonHost.call("nothing", with: Data()))
         XCTAssertThrowsError(try PythonHost.call("request", with: Data("nonsense".utf8)))
+    }
+
+    /// joined.m4a was cut the way YouTube does it and put together by soloq/services/mp4.py.
+    func testApplePlaysWhatTheCoreDownloads() throws {
+        let file = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "joined", withExtension: "m4a"))
+        let player = try AVAudioPlayer(contentsOf: file)
+        XCTAssertEqual(player.duration, 5, accuracy: 0.06)
+        player.currentTime = 4
+        XCTAssertTrue(player.play())
+        let sound = try AVAudioFile(forReading: file)
+        XCTAssertEqual(Double(sound.length) / sound.fileFormat.sampleRate, 5, accuracy: 0.06)
     }
 
     /// YouTube often refuses the computers of GitHub, so this only says what it answered. It must not be a crash of ours.

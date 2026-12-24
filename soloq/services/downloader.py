@@ -21,7 +21,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from mutagen.mp3 import MP3
+from mutagen import File as read_audio
 
 from ..core import text
 from ..core.events import EventHub
@@ -30,7 +30,7 @@ from ..data.db import Database, chunks, marks
 from ..data.library import DUPLICATE_TOLERANCE_SECONDS, Library
 from ..data.playlists import Playlists
 from ..data.settings import Settings
-from . import ffmpeg, files, shapes, tags, ytdlp
+from . import ffmpeg, files, mp4, shapes, tags, ytdlp
 from .covers import LARGE, Covers
 from .errors import OnlineError, Stopped
 from .ytmusic import YouTubeMusic
@@ -122,7 +122,10 @@ class Downloader:
         covers: Covers,
         events: EventHub,
         paths: Paths,
+        *,
+        convert: bool = True,
     ) -> None:
+        """Without `convert` songs stay as YouTube sends them (AAC in .m4a), which needs no FFmpeg."""
         self._db = db
         self._library = library
         self._playlists = playlists
@@ -131,6 +134,7 @@ class Downloader:
         self._covers = covers
         self._events = events
         self._paths = paths
+        self._convert = convert
         self._lock = threading.RLock()
         self._commit_lock = threading.Lock()
         self._running = False
@@ -424,7 +428,7 @@ class Downloader:
 
     def _pump(self) -> None:
         """Start the next queued jobs, up to the allowed number."""
-        if not self._running or ffmpeg.find() is None:  # the interface offers to fetch FFmpeg; `wake` follows
+        if not self._running or not self._can_work():  # the interface offers to fetch FFmpeg; `wake` follows
             return
         free = self._settings["parallel_downloads"] - len(self._runs)
         for job in list(self._jobs.values()):
@@ -437,6 +441,9 @@ class Downloader:
                 self._runs.add(run)
                 self._set(job, "resolving")
                 run.thread.start()
+
+    def _can_work(self) -> bool:
+        return not self._convert or ffmpeg.find() is not None
 
     # -- working on one job ----------------------------------------------
 
@@ -471,7 +478,7 @@ class Downloader:
                     raise Stopped from None
 
     def _process(self, job: _Job, run: _Run) -> None:
-        if ffmpeg.find() is None:
+        if not self._can_work():
             raise OnlineError("invalid", "FFmpeg is missing, so songs can't be converted to MP3. Get it in Settings and try again.")
         self._advance(job, run, "resolving")
         meta = self._resolve(job.meta)
@@ -486,17 +493,21 @@ class Downloader:
         fetched = self._fetched(job, run, folder)
 
         self._advance(job, run, "converting")
-        quality = self._settings["mp3_quality"]
-        mp3 = folder / "song.mp3"
-        ffmpeg.to_mp3(
-            fetched.path, mp3, quality, fetched.duration or meta["duration"],
-            lambda part: self._report(job, run, _DOWNLOADED + part * (_CONVERTED - _DOWNLOADED)),
-            run.stop.is_set,
-        )  # fmt: skip
+        if self._convert:
+            quality = self._settings["mp3_quality"]
+            song = folder / "song.mp3"
+            ffmpeg.to_mp3(
+                fetched.path, song, quality, fetched.duration or meta["duration"],
+                lambda part: self._report(job, run, _DOWNLOADED + part * (_CONVERTED - _DOWNLOADED)),
+                run.stop.is_set,
+            )  # fmt: skip
+        else:
+            quality, song = "m4a", folder / "song.m4a"
+            mp4.join(fetched.path, song)
         cover, color = self._cover(meta)
         picture = self._covers.path(cover) if cover else None
         tags.write(
-            mp3,
+            song,
             title=meta["title"],
             artists=[a["name"] for a in meta["artists"]],
             album=meta["album"]["name"] if meta["album"] else None,
@@ -505,8 +516,8 @@ class Downloader:
             video_id=meta["videoId"],
             cover=picture.read_bytes() if picture else None,
         )
-        meta = {**meta, "duration": round(MP3(mp3).info.length, 3)}
-        track_id = self._commit(job, run, meta, mp3, quality=quality, cover=cover, color=color)
+        meta = {**meta, "duration": round(read_audio(song).info.length, 3)}
+        track_id = self._commit(job, run, meta, song, quality=quality, cover=cover, color=color)
         if track_id is not None:
             try:
                 self._add_artist_images(run, track_id)
@@ -642,7 +653,7 @@ class Downloader:
         self, video_id: str, folder: Path, on_progress: ytdlp.Progress, should_stop: Callable[[], bool]
     ) -> ytdlp.Fetched:
         """The only step that talks to yt-dlp; tests replace it."""
-        return ytdlp.fetch_audio(video_id, folder, self._paths.cache, on_progress, should_stop)
+        return ytdlp.fetch_audio(video_id, folder, self._paths.cache, on_progress, should_stop, m4a=not self._convert)
 
     def _cover(self, meta: Json) -> tuple[str | None, str | None]:
         saved, color = meta.get("cover") or (None, None)
@@ -658,7 +669,7 @@ class Downloader:
         return self._covers.download(candidates) or (None, None)
 
     def _commit(
-        self, job: _Job, run: _Run, meta: Json, mp3: Path, *, quality: str, cover: str | None, color: str | None
+        self, job: _Job, run: _Run, meta: Json, song: Path, *, quality: str, cover: str | None, color: str | None
     ) -> int | None:
         """Move the file into place and add it to the library. From here on the job can't be interrupted."""
         with self._commit_lock:
@@ -669,7 +680,7 @@ class Downloader:
                 run.check()
                 run.committing = True
             folder = Path(self._settings["music_dir"]) / text.file_name(meta["artists"][0]["name"], "Unknown artist")
-            path = files.place(mp3, folder, text.file_name(meta["title"], "Unknown title"))
+            path = files.place(song, folder, text.file_name(meta["title"], "Unknown title"), song.suffix)
             try:
                 with self._db.transaction():
                     track_id = self._library.add(
