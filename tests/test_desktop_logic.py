@@ -285,3 +285,29 @@ def test_a_typed_letter_cannot_delete_the_library():
     assert "SuppressibleTaskDialogMsgBox" in question and "IDYES) = IDNO" in question
     labels = [line for line in script.splitlines() if ".DataKeep=" in line or ".DataDelete=" in line]
     assert len(labels) == 4 and not any("&" in label for label in labels)
+
+
+# -- taskbar buttons ---------------------------------------------------------
+
+
+def test_taskbar_buttons():
+    from soloq.desktop.thumbbar import specs
+
+    assert [spec.enabled for spec in specs(PlayerStatus())] == [False] * 4
+    playing = specs(PlayerStatus(True, "Song", "Artist", False))
+    assert [spec.action for spec in playing] == ["previous", "toggle", "next", "like"]
+    assert [spec.icon for spec in playing] == ["previous", "pause", "next", "like"]
+    assert all(spec.enabled for spec in playing)
+    paused = specs(PlayerStatus(False, "Song", "", True))
+    assert (paused[1].tip, paused[3].icon) == ("Play", "liked")
+    assert [spec.enabled for spec in specs(PlayerStatus(True, "Online", ""))] == [True, True, True, False]
+
+
+def test_taskbar_icons_differ_and_fit():
+    from soloq.desktop.thumbbar import draw
+
+    icons = [draw(name, 16, (255, 255, 255)) for name in ("previous", "play", "pause", "next", "like", "liked")]
+    assert len({icon.tobytes() for icon in icons}) == 6
+    for icon in icons:
+        left, top, right, bottom = icon.getchannel("A").getbbox()
+        assert right - left >= 9 and bottom - top >= 9

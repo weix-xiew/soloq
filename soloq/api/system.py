@@ -72,7 +72,8 @@ def routes(services: Services, shell: Shell) -> list[Route]:
     def player_status(call: Call) -> None:
         body = check.fields(call.body)
         title, artist = (str(body.get(field) or "")[: check.MAX_NAME] for field in ("title", "artist"))
-        shell.player_changed(PlayerStatus(check.boolean(body, "playing"), title, artist))
+        liked = None if body.get("liked") is None else check.boolean(body, "liked")
+        shell.player_changed(PlayerStatus(check.boolean(body, "playing"), title, artist, liked))
 
     return [
         route("GET", "/api/bootstrap", bootstrap),

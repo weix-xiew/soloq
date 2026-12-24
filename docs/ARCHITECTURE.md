@@ -9,7 +9,7 @@ soloq/
   data/      SQLite: db, settings, library, playlists, history
   services/  YouTube Music, yt-dlp downloads, FFmpeg, covers, tags, recommendations, updater
   api/       HTTP routes, session security, SSE
-  desktop/   window, tray, single instance
+  desktop/   window, tray, taskbar buttons, single instance
   container.py  builds and wires everything
 web/src/
   lib/         state and logic (no markup)
@@ -171,7 +171,7 @@ Job `{id, videoId, title, artist, album, thumb, duration, status, progress, spee
 | POST /api/system/engine | `{action: "check"\|"update"}` | engine |
 | POST /api/history/clear | | `{}` |
 | PUT /api/player | opaque JSON, returned by bootstrap as `player` | `{}` |
-| POST /api/player/status | `{playing, title, artist}` | `{}` for the tray and closing |
+| POST /api/player/status | `{playing, title, artist, liked?}` | `{}` for the tray, taskbar buttons and closing |
 | POST /api/window/fullscreen | `{on}` | `{}` |
 | GET /media/{id} | | MP3 with Range support |
 | GET /media/online/{videoId} | | audio straight from YouTube (WebM or MP4), always 206, at most 1 MB per answer |
@@ -197,7 +197,7 @@ Every change is broadcast, including the ones the UI asked for; applying them tw
 | `settings` | settings |
 | `recommendations` | same as the GET |
 | `update`, `tools` | same as their status |
-| `player` | `{action: "toggle"\|"next"\|"previous"}` from the tray |
+| `player` | `{action: "toggle"\|"next"\|"previous"\|"like"}` from the tray and the taskbar buttons |
 
 ## Frontend logic (`web/src/lib`)
 Svelte 5 runes in `.svelte.js` files. Big collections use `$state.raw` and are replaced, never mutated.

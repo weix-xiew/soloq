@@ -1,12 +1,17 @@
 import { api } from "./api.js";
 import { putJob, setDownloads } from "./downloads.svelte.js";
-import { library, putLibrary, removeTracks, setLibrary } from "./library.svelte.js";
-import { next, previous, startPlayer, toggle } from "./player.svelte.js";
+import { library, like, putLibrary, removeTracks, setLibrary } from "./library.svelte.js";
+import { next, player, previous, startPlayer, toggle } from "./player.svelte.js";
 import { dropPlaylist, putPlaylist, setPlaylists, sortPlaylists } from "./playlists.svelte.js";
 import { putRecommendations } from "./recommendations.svelte.js";
 import { putInfo, putSettings } from "./settings.svelte.js";
 import { putTools, putUpdate } from "./updates.svelte.js";
 import { setMove, watchConnection } from "./ui.svelte.js";
+
+function likeCurrent() {
+  const track = player.current;
+  if (track && !track.online) like([track.id], !track.liked);
+}
 
 const HANDLERS = {
   library: putLibrary,
@@ -21,7 +26,7 @@ const HANDLERS = {
   recommendations: putRecommendations,
   update: putUpdate,
   tools: putTools,
-  player: ({ action }) => ({ toggle, next, previous })[action]?.(),
+  player: ({ action }) => ({ toggle, next, previous, like: likeCurrent })[action]?.(),
 };
 
 let waiting = null; // events that arrive while a snapshot is being loaded

@@ -463,9 +463,10 @@ export function startPlayer(saved) {
     const artist = $derived(current?.artist ?? "");
     const album = $derived(current?.album?.name ?? library.album(current?.albumId)?.title ?? "");
     const art = $derived(artUrl(current));
+    const liked = $derived(current && !current.online ? Boolean(current.liked) : null);
     $effect(() => showTrack(title && { title, artist, album, art }));
     $effect(() => {
-      const status = { playing, title, artist };
+      const status = { playing, title, artist, liked };
       // Skipping through songs quickly reports only where it stopped.
       const timer = setTimeout(() => api.post("/api/player/status", status).catch(() => {}), 200);
       return () => clearTimeout(timer);

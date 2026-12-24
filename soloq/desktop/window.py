@@ -18,6 +18,7 @@ from ..core.paths import ASSETS_DIR, Paths
 from ..data.settings import Settings
 from . import win32
 from .placement import DEFAULT_SIZE, hides_on_close, is_maximized, opening_look, opening_rect
+from .thumbbar import ThumbBar
 from .tray import Tray
 
 _MIN_SIZE = (960, 620)
@@ -53,10 +54,15 @@ class Window:
         self._retries = 20
         self._failure: str | None = None
         self._window: webview.Window | None = None
+
+        def on_player(action: str) -> None:
+            events.publish("player", {"action": action})
+
+        self._thumbbar = ThumbBar(on_player)
         self._tray = Tray(
             ASSETS_DIR / "icon.png",
             on_show=self.show,
-            on_player=lambda action: events.publish("player", {"action": action}),
+            on_player=on_player,
             on_quit=self.quit,
         )
 
@@ -146,12 +152,14 @@ class Window:
     def player_changed(self, status: PlayerStatus) -> None:
         self._status = status
         self._tray.update(status)
+        self._on_ui(lambda: self._thumbbar.update(status))
 
     # -- window events, on the UI thread -----------------------------------
 
     def _before_show(self) -> None:
         form = self._window.native
         form.is_dark_theme = lambda: self._look.dark  # pywebview would follow the theme of Windows
+        self._thumbbar.attach(self._hwnd)
         self._tint()
         self._zoom()
         self._place()

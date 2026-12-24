@@ -211,7 +211,7 @@ test("media keys and status", async () => {
   assert.equal(player.position, 40);
   await later(250);
   assert.deepEqual(calls.filter((call) => call.path === "/api/player/status").map((call) => call.body), [
-    { playing: false, title: "Song 2", artist: "Someone" },
+    { playing: false, title: "Song 2", artist: "Someone", liked: false },
   ]);
   putLibrary({ tracks: [track(2, { title: "New title" })] });
   assert.equal(player.current.title, "New title");

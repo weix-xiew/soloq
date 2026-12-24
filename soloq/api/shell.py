@@ -14,6 +14,7 @@ class PlayerStatus:
     playing: bool = False
     title: str = ""
     artist: str = ""
+    liked: bool | None = None  # None: not in the library, so it can't be liked
 
 
 @dataclass(frozen=True, slots=True)

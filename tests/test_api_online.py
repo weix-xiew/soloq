@@ -199,6 +199,9 @@ def test_player_state_is_kept(client):
 def test_player_status(client, shell):
     assert client.post("/api/player/status", json={"playing": True, "title": "T", "artist": None}).json() == {}
     assert shell.status == PlayerStatus(True, "T", "")
+    client.post("/api/player/status", json={"playing": True, "title": "T", "liked": True})
+    assert shell.status == PlayerStatus(True, "T", "", True)
+    refused(client.post("/api/player/status", json={"playing": True, "liked": "yes"}), "invalid", 400)
     refused(client.post("/api/player/status", json={"title": "T"}), "invalid", 400)
 
 
