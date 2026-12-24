@@ -15,11 +15,12 @@ class History:
     def __init__(self, db: Database) -> None:
         self._db = db
 
-    def record(self, track_id: int) -> bool:
-        now = int(time.time())
+    def record(self, track_id: int, at: int | None = None) -> bool:
+        """One listen, now or at the given time."""
+        now = at or int(time.time())
         with self._db.transaction():
             updated = self._db.run(
-                "UPDATE tracks SET play_count = play_count + 1, last_played = ? WHERE id = ?", (now, track_id)
+                "UPDATE tracks SET play_count = play_count + 1, last_played = MAX(COALESCE(last_played, 0), ?) WHERE id = ?", (now, track_id)
             )
             if updated.rowcount:
                 self._db.run("INSERT INTO plays(track_id, played_at) VALUES(?, ?)", (track_id, now))

@@ -1,0 +1,105 @@
+# Builds the iPhone app and goes through it in a simulator. release.yml uses it as well.
+name: iPhone app
+on:
+  workflow_dispatch:
+  workflow_call:
+  push:
+    branches: [main, ios]
+    paths: ["ios/**", "soloq/api/phone.py", "web/src/lib/qr.js", ".github/workflows/ios.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build without a signature (Sideloadly or AltStore add the user's own)
+        run: |
+          set -o pipefail
+          version=$(sed -n 's/^__version__ = "\(.*\)"/\1/p' soloq/__init__.py)
+          xcodebuild -project ios/SoloQ.xcodeproj -scheme SoloQ -configuration Release -destination generic/platform=iOS \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO MARKETING_VERSION="$version" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" build \
+            2>&1 | tee build.log | grep -E "error:|warning:|BUILD" || { tail -50 build.log; exit 1; }
+          mkdir -p out/Payload
+          cp -R build/Build/Products/Release-iphoneos/SoloQ.app out/Payload/
+          (cd out && zip -qry SoloQ.ipa Payload && rm -r Payload)
+          ls -l out
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ipa
+          path: out/SoloQ.ipa
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: build-log
+          path: build.log
+
+  test:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+      - name: Start a computer to copy from
+        run: |
+          mkdir -p shots pc
+          python -m pip install --quiet starlette uvicorn Pillow requests imageio-ffmpeg
+          export FFMPEG=$(python -c "import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())")
+          nohup python ios/ci/pc.py pc > pc.log 2>&1 &
+      - name: Read the QR code with Apple's reader
+        run: |
+          python ios/ci/check_qr.py
+      - name: Test
+        run: |
+          set -o pipefail
+          for i in $(seq 90); do [ -s pc/link.txt ] && break; sleep 1; done
+          cat pc.log
+          device=$(xcrun simctl list devices available -j | python -c "import json,sys; print([d['udid'] for r, ds in sorted(json.load(sys.stdin)['devices'].items()) if 'iOS' in r for d in ds if d['name'] == 'iPhone 17 Pro'][-1])")
+          TEST_RUNNER_SOLOQ_PAIR="$(cat pc/link.txt)" TEST_RUNNER_SHOTS="$PWD/shots" \
+            xcodebuild -project ios/SoloQ.xcodeproj -scheme SoloQ -destination "id=$device" -derivedDataPath build \
+            -parallel-testing-enabled NO test 2>&1 | tee test.log | grep -E "error:|warning: .*swift|Test Case|Test Suite|TEST|BUILD" || { tail -80 test.log; exit 1; }
+      - name: The heart has reached the computer
+        run: |
+          sleep 2
+          cat pc/state.json
+          python -c "import json; assert next(t for t in json.load(open('pc/state.json')) if t['title'] == 'Jingle Bells')['liked']"
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: tour
+          path: |
+            shots
+            test.log
+            pc.log
+            pc/state.json
+
+  # While the app is being made: the results as a branch, where they can be read without signing in to GitHub.
+  report:
+    if: always() && github.ref == 'refs/heads/ios' && github.event_name != 'workflow_call'
+    needs: [build, test]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          path: report
+      - run: |
+          echo "build ${{ needs.build.result }}, test ${{ needs.test.result }}, ${{ github.sha }}" | tee report/result.txt
+          cd report
+          git init -q -b ios-build
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --all --force
+          git commit -qm "Results of ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ios-build

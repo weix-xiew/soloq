@@ -9,13 +9,14 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from starlette.applications import Starlette
+from starlette.concurrency import run_in_threadpool
 from starlette.exceptions import HTTPException
 from starlette.middleware import Middleware
 from starlette.requests import Request
 from starlette.responses import Response
 
 from ..core.paths import STATIC_DIR
-from . import appearance, downloads, events, library, media, online, playlists, static, system, updates
+from . import appearance, downloads, events, library, media, online, phone, playlists, static, system, updates
 from .http import error_response
 from .security import Session, SessionGuard
 from .shell import Shell
@@ -25,10 +26,16 @@ if TYPE_CHECKING:
 
 
 def create_app(services: Services, session: Session, shell: Shell, static_dir: Path = STATIC_DIR) -> Starlette:
+    link = phone.PhoneLink(services)
+
     @asynccontextmanager
     async def lifespan(app: Starlette) -> AsyncIterator[None]:
         services.events.attach(asyncio.get_running_loop())
-        yield
+        await run_in_threadpool(link.start)
+        try:
+            yield
+        finally:
+            await run_in_threadpool(link.stop)
 
     async def on_error(request: Request, error: Exception) -> Response:
         return error_response(error)
@@ -44,6 +51,7 @@ def create_app(services: Services, session: Session, shell: Shell, static_dir: P
             *downloads.routes(services),
             *media.routes(services),
             *updates.routes(services),
+            *phone.routes(link),
             *static.routes(static_dir),
         ],
         middleware=[Middleware(SessionGuard, session=session)],

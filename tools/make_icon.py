@@ -1,4 +1,4 @@
-"""Draw the SoloQ mark into soloq/assets. Run: python tools/make_icon.py"""
+"""Draw the SoloQ mark into soloq/assets and the iPhone app. Run: python tools/make_icon.py"""
 
 from __future__ import annotations
 
@@ -9,7 +9,9 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-ASSETS = Path(__file__).resolve().parent.parent / "soloq" / "assets"
+ROOT = Path(__file__).resolve().parent.parent
+ASSETS = ROOT / "soloq" / "assets"
+PHONE_ICON = ROOT / "ios" / "SoloQ" / "Assets.xcassets" / "AppIcon.appiconset" / "icon.png"
 SIZES = (16, 20, 24, 32, 40, 48, 64, 128, 256)
 
 BACKGROUND = "#14110d"
@@ -74,6 +76,11 @@ def main() -> None:
     ASSETS.mkdir(parents=True, exist_ok=True)
     write_ico(ASSETS / "icon.ico", [draw(size) for size in SIZES])
     draw(512).save(ASSETS / "icon.png", optimize=True)
+    # iOS rounds the corners itself and wants no transparency.
+    full = Image.new("RGB", (1024, 1024), BACKGROUND)
+    mark = draw(1024)
+    full.paste(mark, mask=mark)
+    full.save(PHONE_ICON, optimize=True)
 
 
 if __name__ == "__main__":

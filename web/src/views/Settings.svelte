@@ -8,6 +8,7 @@
   import { updates } from "../lib/updates.svelte.js";
   import Appearance from "../components/appearance/Appearance.svelte";
   import HelperNotice from "../components/HelperNotice.svelte";
+  import PhoneSettings from "../components/PhoneSettings.svelte";
   import Slider from "../components/Slider.svelte";
   import Tabs from "../components/Tabs.svelte";
   import UpdateSettings from "../components/UpdateSettings.svelte";
@@ -232,6 +233,11 @@
       </div>
       <button class="btn" onclick={clearHistory}>Clear history</button>
     </div>
+  </section>
+
+  <section>
+    <h2 class="heading">iPhone</h2>
+    <PhoneSettings />
   </section>
 
   <section>
