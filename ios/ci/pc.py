@@ -35,6 +35,7 @@ from soloq.services.covers import Covers
 
 RATE = 44100
 SECONDS = 60
+TIMES = 5  # every melody is repeated, so that no song ends while a slow machine is still looking at it
 NOTES = {name: 261.63 * 2 ** (step / 12) for name, step in zip("C c D d E F f G g A a B".split(), range(12), strict=True)}
 
 # title, artist, album, two colours, beat in seconds, melody as "note beats"
@@ -113,7 +114,7 @@ class KnownLyrics:
         lines = LYRICS.get(title)
         if not lines:
             return {"synced": False, "exact": None, "lines": [], "source": None}
-        step = 3.2
+        step, lines = 3.2, [*lines, ""] * TIMES
         return {"synced": True, "exact": False, "lines": [[1 + i * step, line, None, None] for i, line in enumerate(lines)], "source": "public domain"}
 
 
@@ -128,11 +129,11 @@ def main() -> None:
     ids = []
     for number, (title, artist, album, first, second, beat, melody) in enumerate(SONGS):
         path = root / f"{number}.mp3"
-        command = [os.environ.get("FFMPEG", "ffmpeg"), "-loglevel", "error", "-y", "-i", "-", "-b:a", "192k", str(path)]
+        command = [os.environ.get("FFMPEG", "ffmpeg"), "-loglevel", "error", "-y", "-i", "-", "-af", f"aloop={TIMES - 1}:{SECONDS * RATE}", "-b:a", "192k", str(path)]
         subprocess.run(command, input=sound(beat, melody), check=True)
         picture, color = services.covers.save(cover(first, second, number))
         meta = {
-            "videoId": f"soloqdemo{number:02d}", "title": title, "artists": [{"name": artist, "id": None}], "duration": SECONDS,
+            "videoId": f"soloqdemo{number:02d}", "title": title, "artists": [{"name": artist, "id": None}], "duration": SECONDS * TIMES,
             "album": {"name": album, "id": None} if album else None, "year": 1857 + number, "trackNo": number + 1,
         }  # fmt: skip
         ids.append(services.library.add(meta, path=path, size=path.stat().st_size, quality="192", cover=picture, color=color))
