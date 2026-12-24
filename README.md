@@ -18,6 +18,21 @@ Prehrávanie z YouTube funguje hneď. Na sťahovanie do MP3 treba FFmpeg; ak ho 
 
 Nové verzie si SoloQ stiahne sám a nainštaluje pri ďalšom spustení alebo po kliknutí na **Update**. Vypneš to v Settings, About.
 
+## iPhone
+
+SoloQ má aj samostatnú appku pre iPhone (iOS 17 a novší). Skladby, playlisty, covery a texty si skopíruje z počítača cez domácu Wi-Fi a potom hrá všade, aj bez internetu a so zamknutou obrazovkou. Sama z YouTube nič nesťahuje.
+
+**Inštalácia z Windowsu.** V App Store nie je, preto ju do telefónu nahráš cez [Sideloadly](https://sideloadly.io):
+
+1. V časti **Releases** stiahni `SoloQ.ipa`.
+2. Nainštaluj Sideloadly, pripoj iPhone káblom a v telefóne potvrď, že počítaču dôveruješ.
+3. Do Sideloadly pretiahni `SoloQ.ipa`, prihlás sa svojím Apple ID a klikni na **Start**. Pokojne si na to vytvor druhé Apple ID.
+4. V iPhone povoľ **Nastavenia, Súkromie a bezpečnosť, Režim vývojára** a po reštarte v časti **Všeobecné, VPN a správa zariadenia** potvrď dôveru svojmu Apple ID.
+
+S bezplatným Apple ID appka funguje 7 dní, potom ju treba tým istým postupom nahrať znova. Hudba v nej pri tom zostane, ak ju neodinštaluješ. Naraz môžeš mať tri takto nahrané appky.
+
+**Pripojenie.** V SoloQ na počítači otvor Settings, iPhone, zapni **Copy music to an iPhone** a kód naskenuj v appke. Keď sa Windows opýta na prístup k sieti, povoľ ho. iPhone sa zas opýta na lokálnu sieť. Novú hudbu si appka dotiahne pri otvorení, keď je počítač nablízku, a srdiečka z iPhonu pošle späť.
+
 ## Spustenie zo zdrojového kódu
 
 Zo zdrojového kódu (Python 3.11 alebo novší, overené s 3.14):
@@ -64,6 +79,7 @@ soloq/      Python: databáza, služby, HTTP API, okno
 web/        Svelte: rozhranie a prehrávač
 tests/      testy backendu
 web/tests/  testy frontendu
+ios/        Swift: appka pre iPhone, zostavuje ju GitHub (.github/workflows/ios.yml)
 docs/ARCHITECTURE.md  rozhrania medzi časťami
 ```
 

@@ -78,7 +78,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 24px;
-    padding: 6px 0 18px;
+    padding: 16px 0 20px;
   }
   .pair > div {
     flex: 1 1 280px;

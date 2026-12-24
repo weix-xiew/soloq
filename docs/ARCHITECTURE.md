@@ -201,6 +201,26 @@ Every change is broadcast, including the ones the UI asked for; applying them tw
 | `update`, `tools` | same as their status |
 | `player` | `{action: "toggle"\|"next"\|"previous"\|"like"}` from the tray and the taskbar buttons |
 
+## iPhone
+`GET /api/phone` and `POST /api/phone {action: "on"|"off"|"renew"}` answer `{on, error, link, seen: {name, at}|null}`, which is also the
+`phone` event. While it is on, a second server (`api/phone.py`) listens on the network. It knows only the addresses below, and every
+request has to carry `X-SoloQ-Sign`: HMAC-SHA256 with the key from the QR code over `METHOD\npath?query\nsha256(body)`, in hex. The key
+never travels. Traffic isn't encrypted: someone on the same Wi-Fi could see the music that is being copied, but can't ask for more.
+
+| Method and path | Result |
+|---|---|
+| GET /phone/hello | `{library, name, version, hosts, port}`; `library` tells one computer's ids from another's |
+| GET /phone/library | the same with `tracks` (without missing ones), `albums`, `artists`, `playlists` |
+| GET /phone/tracks/{id}, /phone/covers/{id} | the file |
+| GET /phone/lyrics/{id} | as `/api/lyrics`, by track id |
+| POST /phone/changes | `{batch, likes: {id: bool}, plays: [[id, unixSeconds]]}`; a repeated `batch` doesn't count plays again |
+
+The link in the code is `soloq://pair?h=<addresses, name.local last>&p=<port>&k=<key>&n=<computer>`.
+
+The app (`ios/`, SwiftUI, iOS 17+, no dependencies) keeps everything in Application Support: `library.json`, `music/`, `covers/`, `lyrics/`.
+`PlayQueue.swift`, `Timing.swift` and `Rays` follow `queue.js`, `lyrics.js` and `spectrum.js`; change both. There is no Mac here, so
+`.github/workflows/ios.yml` builds the app and `SoloQUITests` walks through it against `ios/ci/pc.py`, a real server with made up songs.
+
 ## Frontend logic (`web/src/lib`)
 Svelte 5 runes in `.svelte.js` files. Big collections use `$state.raw` and are replaced, never mutated.
 Exports are objects with getters (reactive when read in markup) and plain functions.

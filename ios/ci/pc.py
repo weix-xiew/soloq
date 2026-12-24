@@ -24,7 +24,7 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from soloq.api.phone import PhoneLink
+from soloq.api import phone
 from soloq.core.events import EventHub
 from soloq.data.db import Database
 from soloq.data.history import History
@@ -142,10 +142,11 @@ def main() -> None:
     for id in ids[2:6]:
         services.history.record(id)
 
-    link = PhoneLink(services)
+    phone.EVERYWHERE = "127.0.0.1"  # the simulator runs on the same computer
+    phone.addresses = lambda: ["127.0.0.1"]
+    link = phone.PhoneLink(services)
     link.turn_on()
-    hosts = link.status()["link"].split("h=")[1].split("&")[0]
-    (root / "link.txt").write_text(link.status()["link"].replace(hosts, "127.0.0.1", 1))
+    (root / "link.txt").write_text(link.status()["link"])
     print("Ready", flush=True)
     while True:
         tracks = [{key: t[key] for key in ("title", "liked", "plays")} for t in services.library.tracks()]

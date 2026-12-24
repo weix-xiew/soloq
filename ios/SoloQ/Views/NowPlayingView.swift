@@ -344,7 +344,7 @@ struct QueueView: View {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
             }
         }
-        .foregroundStyle(prefs.theme.textColor)
+        .foregroundStyle(prefs.theme.textColor, prefs.theme.textColor.opacity(0.66))
         .presentationDragIndicator(.visible)
     }
 

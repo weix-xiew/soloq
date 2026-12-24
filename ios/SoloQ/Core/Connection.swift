@@ -1,5 +1,8 @@
 import CryptoKit
 import Foundation
+import os
+
+let log = Logger(subsystem: "SoloQ", category: "copying")
 
 /// How to reach SoloQ on the computer; comes from the QR code.
 struct Connection: Codable, Equatable {
@@ -87,6 +90,7 @@ struct Computer {
                 }
             }
             var refusal: Error?
+            var reasons: [String] = []
             for await result in group {
                 switch result {
                 case .success(let computer):
@@ -94,8 +98,10 @@ struct Computer {
                     return Result<Computer, Error>.success(computer)
                 case .failure(let error):
                     if case LinkError.refused = error { refusal = error }
+                    reasons.append((error as NSError).localizedDescription + " (\((error as NSError).code))")
                 }
             }
+            log.error("No address answered: \(reasons.joined(separator: ", "), privacy: .public)")
             return .failure(refusal ?? LinkError.unreachable(connection.name))
         }
         return try answer.get()

@@ -71,6 +71,7 @@ final class Sync {
             store.finished()
             stage = quiet && added == 0 ? .idle : .done(added: added, missing: missing)
         } catch {
+            log.error("Copying ended: \(String(describing: error), privacy: .public)")
             if Task.isCancelled { return } // whoever cancelled has already set the stage
             stage = quiet && stage == .idle ? .idle : .failed(message(error, connection.name))
         }

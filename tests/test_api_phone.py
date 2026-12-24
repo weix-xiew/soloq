@@ -28,6 +28,12 @@ class Phone:
         return self.http.request(method, path, content=data, headers=signed)
 
 
+@pytest.fixture(autouse=True)
+def only_here(monkeypatch):
+    """Listening on the network would make Windows ask the person at the computer."""
+    monkeypatch.setattr(phone, "EVERYWHERE", "127.0.0.1")
+
+
 @pytest.fixture
 def link(services):
     link = PhoneLink(services)

@@ -15,9 +15,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  app:
     runs-on: macos-26
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
       - name: Build without a signature (Sideloadly or AltStore add the user's own)
@@ -35,17 +35,6 @@ jobs:
         with:
           name: ipa
           path: out/SoloQ.ipa
-      - uses: actions/upload-artifact@v5
-        if: always()
-        with:
-          name: build-log
-          path: build.log
-
-  test:
-    runs-on: macos-26
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
           python-version: "3.14"
@@ -63,10 +52,13 @@ jobs:
           set -o pipefail
           for i in $(seq 90); do [ -s pc/link.txt ] && break; sleep 1; done
           cat pc.log
+          curl -sS -m 5 -o /dev/null -w "The computer answers %{http_code} without a signature\n" http://127.0.0.1:48620/phone/hello
           device=$(xcrun simctl list devices available -j | python -c "import json,sys; print([d['udid'] for r, ds in sorted(json.load(sys.stdin)['devices'].items()) if 'iOS' in r for d in ds if d['name'] == 'iPhone 17 Pro'][-1])")
           TEST_RUNNER_SOLOQ_PAIR="$(cat pc/link.txt)" TEST_RUNNER_SHOTS="$PWD/shots" \
             xcodebuild -project ios/SoloQ.xcodeproj -scheme SoloQ -destination "id=$device" -derivedDataPath build \
-            -parallel-testing-enabled NO test 2>&1 | tee test.log | grep -E "error:|warning: .*swift|Test Case|Test Suite|TEST|BUILD" || { tail -80 test.log; exit 1; }
+            -parallel-testing-enabled NO test 2>&1 | tee test.log | grep -E "error:|warning: .*swift|Test Case|Test Suite|TEST|BUILD" || {
+              xcrun simctl spawn "$device" log show --last 10m --predicate 'process == "SoloQ" AND (subsystem == "SoloQ" OR messageType == error)' --style compact | tail -150 > app.log
+              tail -80 test.log; exit 1; }
       - name: The heart has reached the computer
         run: |
           sleep 2
@@ -80,12 +72,14 @@ jobs:
             shots
             test.log
             pc.log
+            app.log
+            build.log
             pc/state.json
 
   # While the app is being made: the results as a branch, where they can be read without signing in to GitHub.
   report:
     if: always() && github.ref == 'refs/heads/ios' && github.event_name != 'workflow_call'
-    needs: [build, test]
+    needs: app
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -95,7 +89,7 @@ jobs:
         with:
           path: report
       - run: |
-          echo "build ${{ needs.build.result }}, test ${{ needs.test.result }}, ${{ github.sha }}" | tee report/result.txt
+          echo "${{ needs.app.result }}, ${{ github.sha }}" | tee report/result.txt
           cd report
           git init -q -b ios-build
           git config user.name "github-actions[bot]"
