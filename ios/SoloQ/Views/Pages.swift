@@ -71,7 +71,7 @@ struct HomeView: View {
                                 VStack(alignment: .leading, spacing: 3) {
                                     CoverView(id: track.cover, color: track.color, side: 142, radius: 12).padding(.bottom, 4)
                                     Text(track.title).font(.subheadline.weight(.medium)).lineLimit(1)
-                                    Text(track.artist).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                                    Text(track.artist).font(.caption).quiet().lineLimit(1)
                                 }
                                 .frame(width: 142, alignment: .leading)
                             }
@@ -128,11 +128,11 @@ struct SyncBanner: View {
                 HStack {
                     Text(title).font(.subheadline.weight(.semibold))
                     Spacer()
-                    Text("\(done) of \(total)").font(.subheadline.monospacedDigit()).foregroundStyle(.secondary)
+                    Text("\(done) of \(total)").font(.subheadline.monospacedDigit()).quiet()
                     Button("Stop") { sync.cancel() }.font(.subheadline.bold())
                 }
                 ProgressView(value: Double(done), total: Double(max(1, total)))
-                Text(hint).font(.caption).foregroundStyle(.secondary)
+                Text(hint).font(.caption).quiet()
             }
         }
     }
@@ -197,7 +197,7 @@ struct LibraryView: View {
                 cover()
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title).font(.body.weight(.medium)).lineLimit(1)
-                    Text(detail).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
+                    Text(detail).font(.subheadline).quiet().lineLimit(1)
                 }
             }
         }
@@ -227,8 +227,8 @@ struct CollectionPage<Cover: View>: View {
                 cover.frame(width: 220, height: 220).shadow(color: .black.opacity(0.35), radius: 24, y: 12)
                 VStack(spacing: 4) {
                     Text(title).font(.title.bold()).multilineTextAlignment(.center)
-                    if let subtitle { Text(subtitle).font(.headline).foregroundStyle(.secondary) }
-                    Text(summary(tracks)).font(.subheadline).foregroundStyle(.secondary)
+                    if let subtitle { Text(subtitle).font(.headline).quiet() }
+                    Text(summary(tracks)).font(.subheadline).quiet()
                 }
                 PlayButtons(tracks: tracks, context: title)
             }

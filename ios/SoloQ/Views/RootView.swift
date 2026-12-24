@@ -30,7 +30,7 @@ struct RootView: View {
             }
         }
         .tint(accent)
-        .foregroundStyle(prefs.theme.textColor, prefs.theme.textColor.opacity(0.66))
+        .foregroundStyle(prefs.theme.textColor)
         .background(prefs.theme.backgroundColor.ignoresSafeArea())
         .animation(.smooth(duration: 0.6), value: accent)
         .alert("Can't play", isPresented: .init(get: { player.problem != nil }, set: { if !$0 { player.problem = nil } })) {
@@ -72,7 +72,7 @@ struct MiniPlayer: View {
                 CoverView(id: track.cover, color: track.color, side: 44, radius: 8)
                 VStack(alignment: .leading, spacing: 1) {
                     Text(track.title).font(.subheadline.weight(.semibold)).lineLimit(1)
-                    Text(track.artist).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                    Text(track.artist).font(.caption).quiet().lineLimit(1)
                 }
                 Spacer(minLength: 0)
                 Button(action: player.toggle) {

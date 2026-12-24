@@ -70,7 +70,7 @@ struct NowPlayingView: View {
             Button(action: close) { Image(systemName: "chevron.down").font(.title3.weight(.semibold)).frame(width: 44, height: 44) }
                 .accessibilityLabel("Close").accessibilityIdentifier("close-player")
             Spacer()
-            Text(player.context).font(.subheadline.weight(.semibold)).foregroundStyle(.secondary).lineLimit(1)
+            Text(player.context).font(.subheadline.weight(.semibold)).quiet().lineLimit(1)
             Spacer()
             Menu {
                 TrackMenu(track: track)
@@ -102,7 +102,7 @@ struct NowPlayingView: View {
             HStack(spacing: 14) {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(track.title).font(.title2.bold()).lineLimit(1).accessibilityIdentifier("song-title")
-                    Text(track.artist).font(.body).foregroundStyle(.secondary).lineLimit(1)
+                    Text(track.artist).font(.body).quiet().lineLimit(1)
                 }
                 Spacer(minLength: 0)
                 let liked = store.isLiked(track.id)
@@ -137,7 +137,7 @@ struct NowPlayingView: View {
     private func transport(_ accent: Color) -> some View {
         HStack {
             Button(action: player.toggleShuffle) {
-                Image(systemName: "shuffle").font(.title3).foregroundStyle(player.shuffled ? AnyShapeStyle(accent) : AnyShapeStyle(.secondary)).frame(width: 44, height: 60)
+                Image(systemName: "shuffle").font(.title3).foregroundStyle(player.shuffled ? AnyShapeStyle(accent) : AnyShapeStyle(prefs.theme.textColor.opacity(0.6))).frame(width: 44, height: 60)
             }
             .accessibilityLabel("Shuffle").accessibilityAddTraits(player.shuffled ? .isSelected : [])
             Spacer()
@@ -157,7 +157,7 @@ struct NowPlayingView: View {
             Spacer()
             Button(action: player.cycleRepeat) {
                 Image(systemName: player.repeating == .one ? "repeat.1" : "repeat").font(.title3)
-                    .foregroundStyle(player.repeating == .off ? AnyShapeStyle(.secondary) : AnyShapeStyle(accent)).frame(width: 44, height: 60)
+                    .foregroundStyle(player.repeating == .off ? AnyShapeStyle(prefs.theme.textColor.opacity(0.6)) : AnyShapeStyle(accent)).frame(width: 44, height: 60)
             }
             .accessibilityLabel("Repeat").accessibilityValue(player.repeating.rawValue)
         }
@@ -174,7 +174,7 @@ struct Disc: View {
 
     var body: some View {
         GeometryReader { box in
-            let side = min(box.size.width, box.size.height) * (prefs.rays ? 0.86 : 1)
+            let side = min(box.size.width, box.size.height) * (prefs.rays ? 0.8 : 1)
             ZStack {
                 if prefs.rays { Rays(round: prefs.round, color: accent).frame(width: side * 1.6, height: side * 1.6) }
                 TimelineView(.animation(paused: !player.playing || !turns)) { _ in
@@ -290,7 +290,7 @@ struct Scrubber: View {
                     Spacer()
                     Text("-\(max(0, duration - at).clock)")
                 }
-                .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                .font(.caption.monospacedDigit()).quiet()
             }
         }
         .animation(.snappy(duration: 0.2), value: held == nil)
@@ -330,7 +330,7 @@ struct QueueView: View {
                     }
                     .onMove { player.move($0, to: $1) }
                     .onDelete { offsets in player.remove(offsets.map { player.upcoming[$0] }) }
-                    if player.upcoming.isEmpty { Text("Nothing. Long-press a song to add it.").foregroundStyle(.secondary) }
+                    if player.upcoming.isEmpty { Text("Nothing. Long-press a song to add it.").quiet() }
                 }
                 .listRowBackground(Color.clear)
             }
@@ -344,7 +344,7 @@ struct QueueView: View {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
             }
         }
-        .foregroundStyle(prefs.theme.textColor, prefs.theme.textColor.opacity(0.66))
+        .foregroundStyle(prefs.theme.textColor)
         .presentationDragIndicator(.visible)
     }
 
@@ -353,7 +353,7 @@ struct QueueView: View {
             CoverView(id: track.cover, color: track.color, side: 42, radius: 6)
             VStack(alignment: .leading, spacing: 1) {
                 Text(track.title).lineLimit(1)
-                Text(track.artist).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                Text(track.artist).font(.caption).quiet().lineLimit(1)
             }
             Spacer(minLength: 0)
         }

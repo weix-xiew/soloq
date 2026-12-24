@@ -21,7 +21,7 @@ struct LyricsView: View {
                 ScrollView(showsIndicators: false) {
                     VStack(alignment: .leading, spacing: prefs.lyricsSize.points * 0.75) {
                         if timing.lines.isEmpty { plain } else { ForEach(timing.lines) { line($0) } }
-                        if let source = lyrics.source { Text("Lyrics from \(source)").font(.caption).foregroundStyle(.secondary).padding(.top, 12) }
+                        if let source = lyrics.source { Text("Lyrics from \(source)").font(.caption).quiet().padding(.top, 12) }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 28)

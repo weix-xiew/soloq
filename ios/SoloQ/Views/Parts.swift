@@ -121,14 +121,14 @@ struct TrackRow: View {
         let accent = prefs.accent(track.color)
         HStack(spacing: 12) {
             if let number {
-                Text("\(number)").font(.callout.monospacedDigit()).foregroundStyle(.secondary).frame(width: 26)
+                Text("\(number)").font(.callout.monospacedDigit()).quiet().frame(width: 26)
             } else {
                 CoverView(id: track.cover, color: track.color, side: 48, radius: 7)
             }
             VStack(alignment: .leading, spacing: 2) {
                 Text(track.title).font(.body.weight(current ? .semibold : .regular)).lineLimit(1)
                     .foregroundStyle(current ? AnyShapeStyle(accent) : AnyShapeStyle(.primary))
-                Text(track.artist).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
+                Text(track.artist).font(.subheadline).quiet().lineLimit(1)
             }
             Spacer(minLength: 4)
             if current {
@@ -137,7 +137,7 @@ struct TrackRow: View {
             } else if store.isLiked(track.id) {
                 Image(systemName: "heart.fill").font(.caption).foregroundStyle(accent).accessibilityLabel("Liked")
             }
-            Text(track.duration.clock).font(.footnote.monospacedDigit()).foregroundStyle(.secondary)
+            Text(track.duration.clock).font(.footnote.monospacedDigit()).quiet()
         }
         .contentShape(Rectangle())
         .onTapGesture(perform: play)
@@ -230,7 +230,14 @@ struct Backdrop: ViewModifier {
     }
 }
 
+/// Less important text. The system's own secondary colour is hard to read on coloured backgrounds.
+private struct Quiet: ViewModifier {
+    @Environment(Prefs.self) private var prefs
+    func body(content: Content) -> some View { content.foregroundStyle(prefs.theme.textColor.opacity(0.68)) }
+}
+
 extension View {
+    func quiet() -> some View { modifier(Quiet()) }
     func backdrop(_ color: String? = nil) -> some View { modifier(Backdrop(color: color)) }
 }
 

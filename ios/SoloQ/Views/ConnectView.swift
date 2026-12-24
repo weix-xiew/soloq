@@ -14,7 +14,7 @@ struct ConnectView: View {
                 VStack(spacing: 8) {
                     Text("Your music, on your iPhone").font(.title.bold())
                     Text("SoloQ copies the library from your computer. After that it plays anywhere, also without internet.")
-                        .foregroundStyle(.secondary)
+                        .quiet()
                 }
                 .multilineTextAlignment(.center)
                 VStack(alignment: .leading, spacing: 18) {
@@ -52,7 +52,7 @@ struct PairPaste: View {
 
     var body: some View {
         HStack(spacing: 10) {
-            Text("Or paste the link").foregroundStyle(.secondary)
+            Text("Or paste the link").quiet()
             PasteButton(payloadType: String.self) { texts in
                 Task { @MainActor in wrong = !sync.pair(texts.first ?? "") }
             }

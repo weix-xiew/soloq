@@ -117,7 +117,7 @@ class PhoneLink:
         """What the phone keeps to find this computer again."""
         return {
             "library": self._values.get("library"),
-            "name": socket.gethostname(),
+            "name": socket.gethostname().removesuffix(".local"),
             "version": __version__,
             "hosts": addresses(),
             "port": self._values.get("port"),

@@ -15,15 +15,15 @@ struct SettingsView: View {
         List {
             Section {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(store.connection?.name ?? "").font(.headline)
-                    Text(status).font(.subheadline).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                    Text(store.connection?.name ?? "").font(.headline).lineLimit(1)
+                    Text(status).font(.subheadline).quiet().fixedSize(horizontal: false, vertical: true)
                 }
                 if sync.running {
-                    Button("Stop copying") { sync.cancel() }
+                    Button("Stop copying") { sync.cancel() }.foregroundStyle(.tint)
                 } else {
-                    Button("Copy new music now") { sync.start() }.accessibilityIdentifier("sync-now")
+                    Button("Copy new music now") { sync.start() }.foregroundStyle(.tint).accessibilityIdentifier("sync-now")
                 }
-                Button("Scan a new code") { scanning = true }
+                Button("Scan a new code") { scanning = true }.foregroundStyle(.tint)
             } header: {
                 Text("Computer")
             } footer: {
@@ -65,8 +65,8 @@ struct SettingsView: View {
             Section {
                 LabeledContent("Music on this iPhone", value: "\(store.tracks.count.songs()), \(Int64(store.bytes).formatted(.byteCount(style: .file)))")
                 LabeledContent("Free space", value: Disk.freeBytes.formatted(.byteCount(style: .file)))
-                Button("Remove the music from this iPhone", role: .destructive) { asking = .music }.disabled(store.tracks.isEmpty)
-                Button("Disconnect from the computer", role: .destructive) { asking = .computer }
+                Button("Remove the music from this iPhone", role: .destructive) { asking = .music }.foregroundStyle(.red).disabled(store.tracks.isEmpty)
+                Button("Disconnect from the computer", role: .destructive) { asking = .computer }.foregroundStyle(.red)
             } header: {
                 Text("Storage")
             } footer: {

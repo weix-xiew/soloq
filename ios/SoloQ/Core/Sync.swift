@@ -42,6 +42,7 @@ final class Sync {
     func start(quiet: Bool = false, patience: TimeInterval = 0) {
         guard let connection = store.connection else { return }
         task?.cancel()
+        if !quiet { stage = .connecting } // at once, so that `startIfDue` leaves this one alone
         task = Task { await run(connection, quiet: quiet, patience: patience) }
     }
 
@@ -57,7 +58,6 @@ final class Sync {
     }
 
     private func run(_ connection: Connection, quiet: Bool, patience: TimeInterval) async {
-        if !quiet { stage = .connecting }
         UIApplication.shared.isIdleTimerDisabled = true // copying stops when the screen locks
         let more = UIApplication.shared.beginBackgroundTask()
         defer {
