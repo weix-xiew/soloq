@@ -20,7 +20,9 @@ Nové verzie si SoloQ stiahne sám a nainštaluje pri ďalšom spustení alebo p
 
 ## iPhone
 
-SoloQ má aj samostatnú appku pre iPhone (iOS 17 a novší). Skladby, playlisty, covery a texty si skopíruje z počítača cez domácu Wi-Fi a potom hrá všade, aj bez internetu a so zamknutou obrazovkou. Sama z YouTube nič nesťahuje.
+SoloQ má aj samostatnú appku pre iPhone (iOS 17 a novší). Počítač na používanie nepotrebuje: sama hľadá na YouTube Music, prehráva bez sťahovania, sťahuje skladby, albumy a playlisty aj z vložených odkazov, odporúča podľa toho, čo počúvaš, a ukazuje texty v rytme skladby. Stiahnutá hudba hrá bez internetu a so zamknutou obrazovkou. Beží v nej to isté jadro ako vo Windowse.
+
+Dlhšie sťahovanie beží, kým je appka otvorená alebo kým hrá hudba. Tiché appky na pozadí iOS po chvíli zastaví, SoloQ potom pokračuje po otvorení.
 
 **Inštalácia z Windowsu.** V App Store nie je, preto ju do telefónu nahráš cez [Sideloadly](https://sideloadly.io):
 
@@ -31,7 +33,7 @@ SoloQ má aj samostatnú appku pre iPhone (iOS 17 a novší). Skladby, playlisty
 
 S bezplatným Apple ID appka funguje 7 dní, potom ju treba tým istým postupom nahrať znova. Hudba v nej pri tom zostane, ak ju neodinštaluješ. Naraz môžeš mať tri takto nahrané appky.
 
-**Pripojenie.** V SoloQ na počítači otvor Settings, iPhone, zapni **Copy music to an iPhone** a kód naskenuj v appke. Keď sa Windows opýta na prístup k sieti, povoľ ho. iPhone sa zas opýta na lokálnu sieť. Novú hudbu si appka dotiahne pri otvorení, keď je počítač nablízku, a srdiečka z iPhonu pošle späť.
+**Hudba z počítača (nepovinné).** Ak máš SoloQ aj vo Windowse, vie si z neho appka skopírovať skladby, playlisty, covery a texty cez domácu Wi-Fi. Na počítači otvor Settings, iPhone, zapni **Copy music to an iPhone** a kód naskenuj v appke v časti Settings, **Copy music from a computer**. Keď sa Windows opýta na prístup k sieti, povoľ ho. iPhone sa zas opýta na lokálnu sieť. Čo si v telefóne zmazal alebo upravil, to kopírovanie neprepíše. Srdiečka a počty prehratí sa prenášajú oboma smermi.
 
 ## Spustenie zo zdrojového kódu
 

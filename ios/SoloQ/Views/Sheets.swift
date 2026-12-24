@@ -187,7 +187,7 @@ struct ArrangeSheet: View {
 
     @ViewBuilder
     private var cover: some View {
-        if let image = picture.flatMap(UIImage.init) {
+        if let image = picture.flatMap({ UIImage(data: $0) }) {
             Image(uiImage: image).resizable().scaledToFill().frame(width: 92, height: 92).clipShape(RoundedRectangle(cornerRadius: 12 * prefs.corners, style: .continuous))
         } else {
             PlaylistCover(playlist: plain ? Playlist(id: playlist.id, name: playlist.name, trackIds: playlist.trackIds) : playlist, side: 92, radius: 12)

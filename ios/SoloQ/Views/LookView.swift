@@ -92,7 +92,7 @@ struct LookView: View {
     /// A copy of the current look under a new name.
     private var fresh: Look {
         var look = prefs.theme, number = 1
-        repeat { look.id = number == 1 ? "My look" : "My look \(number)"; number += 1 } while prefs.looks.contains { $0.id == look.id }
+        repeat { look.id = number == 1 ? "My look" : "My look \(number)"; number += 1 } while prefs.looks.contains(where: { $0.id == look.id })
         return look
     }
 

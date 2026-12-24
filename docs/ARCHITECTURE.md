@@ -217,9 +217,38 @@ never travels. Traffic isn't encrypted: someone on the same Wi-Fi could see the 
 
 The link in the code is `soloq://pair?h=<addresses, name.local last>&p=<port>&k=<key>&n=<computer>`.
 
-The app (`ios/`, SwiftUI, iOS 17+, no dependencies) keeps everything in Application Support: `library.json`, `music/`, `covers/`, `lyrics/`.
-`PlayQueue.swift`, `Timing.swift` and `Rays` follow `queue.js`, `lyrics.js` and `spectrum.js`; change both. There is no Mac here, so
-`.github/workflows/ios.yml` builds the app and `SoloQUITests` walks through it against `ios/ci/pc.py`, a real server with made up songs.
+### The app
+`ios/`, SwiftUI, iOS 17+. It stands on its own: Python and the whole `soloq` package run inside it (`soloq/embedded.py`, called through
+`Python/PythonHost.m`) and answer the same HTTP API as above, in memory and without a session. `Core/Engine.swift` sends the requests and
+listens for the events; `Core/Store.swift` holds what the pages show and saves it to `state.json`, so that the app opens and plays
+before Python has started. The core's own folder is `Application Support/SoloQ/core`.
+
+What is different from the computer:
+- There is no FFmpeg, so songs stay AAC: `services/mp4.py` joins YouTube's pieces to an `.m4a` without touching the sound.
+- iOS moves the app's folder with every update. `Core._settle` corrects the paths; Swift only remembers them below `core/`.
+- The app plays files itself (`AVAudioPlayer`). A song that isn't in the library is fetched whole first, which takes 1 to 4 s; the next
+  one in the queue is fetched while the current one plays. Such songs have ids below zero, and stand for the library's track once it is there.
+- iOS suspends silent apps. `Background` in `SoloQApp.swift` pauses the queue in time and resumes it when the app is back.
+
+Only the app has these (`api/handheld.py`):
+
+| Method and path | Body | Result |
+|---|---|---|
+| GET /api/local/paths | | `{id: path}` of all songs that are there |
+| POST /api/local/listen/{videoId} | | `{file}`: the song from YouTube; the last 40 are kept in the cache |
+| POST /api/local/plan | the answer to `/phone/library`, `again?` | `{songs, covers}` that still have to be fetched |
+| POST /api/local/cover | `{id, file}` | `{}` |
+| POST /api/local/song | `{track, album, artists, file}` | `{id}`; the file is moved into the library |
+| POST /api/local/playlists | as plan | `{}` |
+| GET, POST /api/local/lyrics | `{videoId, lyrics}` | video ids with lyrics; `{}` |
+
+Copying brings what is new. A song or playlist that was deleted or edited on the phone isn't brought back or overwritten, unless `again`.
+Ids differ between the two, so likes and plays are matched by video id. Until 1.6 the app was only a copy: `OldLibrary` in
+`Core/Intake.swift` hands its files over to the core at the first start.
+
+`PlayQueue.swift`, `Timing.swift`, `ShareCode.swift` and `Rays` follow `queue.js`, `lyrics.js`, `share.js` and `spectrum.js`; change both.
+There is no Mac here, so `.github/workflows/ios.yml` builds the app and `SoloQUITests` walks through it against `ios/ci/pc.py`, a real
+server with made up songs.
 
 ## Frontend logic (`web/src/lib`)
 Svelte 5 runes in `.svelte.js` files. Big collections use `$state.raw` and are replaced, never mutated.
