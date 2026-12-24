@@ -9,3 +9,6 @@ dist/
 soloq/static/
 *.log
 .env
+ios/Python.xcframework/
+ios/app_packages.*/
+ios/*.tar.gz

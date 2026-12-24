@@ -25,7 +25,10 @@ if TYPE_CHECKING:
     from ..container import Services
 
 
-def create_app(services: Services, session: Session, shell: Shell, static_dir: Path = STATIC_DIR) -> Starlette:
+def create_app(
+    services: Services, session: Session | None, shell: Shell, static_dir: Path = STATIC_DIR
+) -> Starlette:
+    """Without a session anyone may ask: only for `embedded`, where no other program can."""
     link = phone.PhoneLink(services)
 
     @asynccontextmanager
@@ -54,7 +57,7 @@ def create_app(services: Services, session: Session, shell: Shell, static_dir: P
             *phone.routes(link),
             *static.routes(static_dir),
         ],
-        middleware=[Middleware(SessionGuard, session=session)],
+        middleware=[Middleware(SessionGuard, session=session)] if session else [],
         exception_handlers={HTTPException: on_error},
         lifespan=lifespan,
     )

@@ -5,7 +5,7 @@ on:
   workflow_call:
   push:
     branches: [main, ios]
-    paths: ["ios/**", "soloq/api/phone.py", "web/src/lib/qr.js", ".github/workflows/ios.yml"]
+    paths: ["ios/**", "soloq/embedded.py", "soloq/api/phone.py", "web/src/lib/qr.js", ".github/workflows/ios.yml"]
 
 permissions:
   contents: read
@@ -20,6 +20,11 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+      - name: Get Python for iOS
+        run: bash ios/python/get.sh
       - name: Build without a signature (Sideloadly or AltStore add the user's own)
         run: |
           set -o pipefail
@@ -31,13 +36,11 @@ jobs:
           cp -R build/Build/Products/Release-iphoneos/SoloQ.app out/Payload/
           (cd out && zip -qry SoloQ.ipa Payload && rm -r Payload)
           ls -l out
+          du -sh build/Build/Products/Release-iphoneos/SoloQ.app/* | sort -h | tail -8 | tee -a build.log
       - uses: actions/upload-artifact@v5
         with:
           name: ipa
           path: out/SoloQ.ipa
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.14"
       - name: Start a computer to copy from
         run: |
           mkdir -p shots pc
@@ -56,7 +59,7 @@ jobs:
           device=$(xcrun simctl list devices available -j | python -c "import json,sys; print([d['udid'] for r, ds in sorted(json.load(sys.stdin)['devices'].items()) if 'iOS' in r for d in ds if d['name'] == 'iPhone 17 Pro'][-1])")
           TEST_RUNNER_SOLOQ_PAIR="$(cat pc/link.txt)" TEST_RUNNER_SHOTS="$PWD/shots" \
             xcodebuild -project ios/SoloQ.xcodeproj -scheme SoloQ -destination "id=$device" -derivedDataPath build \
-            -parallel-testing-enabled NO test 2>&1 | tee test.log | grep -E "error:|warning: .*swift|Test Case|Test Suite|TEST|BUILD" || {
+            -parallel-testing-enabled NO test 2>&1 | tee test.log | grep -E "error:|YOUTUBE|warning: .*swift|Test Case|Test Suite|TEST|BUILD" || {
               xcrun simctl spawn "$device" log show --last 10m --predicate 'process == "SoloQ" AND (subsystem == "SoloQ" OR messageType == error)' --style compact | tail -150 > app.log
               tail -80 test.log; exit 1; }
       - name: The heart has reached the computer
