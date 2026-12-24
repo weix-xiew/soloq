@@ -1,0 +1,1336 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild -project ios/SoloQ.xcodeproj -scheme SoloQ -configuration Release -destination generic/platform=iOS -derivedDataPath build CODE_SIGNING_ALLOWED=NO MARKETING_VERSION=1.6.0 CURRENT_PROJECT_VERSION=18 build
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+    CURRENT_PROJECT_VERSION = 18
+    MARKETING_VERSION = 1.6.0
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'SoloQ' in project 'SoloQ' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -x objective-c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/soloq/soloq/ios/SoloQ/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 9d73833806cd44b32bdfad144f716b82
+Build description path: /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/XCBuildData/9d73833806cd44b32bdfad144f716b82.xcbuilddata
+CreateBuildDirectory /Users/runner/work/soloq/soloq/build/Build/Products
+    cd /Users/runner/work/soloq/soloq/ios/SoloQ.xcodeproj
+    builtin-create-build-directory /Users/runner/work/soloq/soloq/build/Build/Products
+
+CreateBuildDirectory /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex
+    cd /Users/runner/work/soloq/soloq/ios/SoloQ.xcodeproj
+    builtin-create-build-directory /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex
+
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk /Users/runner/work/soloq/soloq/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache
+    cd /Users/runner/work/soloq/soloq/ios/SoloQ.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -o /Users/runner/work/soloq/soloq/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache
+
+CreateBuildDirectory /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos
+    cd /Users/runner/work/soloq/soloq/ios/SoloQ.xcodeproj
+    builtin-create-build-directory /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos
+
+WriteAuxiliaryFile /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ-6fd61b0115abe80364a3c42290fc2494-VFS-iphoneos/all-product-headers.yaml
+    cd /Users/runner/work/soloq/soloq/ios/SoloQ.xcodeproj
+    write-file /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ-6fd61b0115abe80364a3c42290fc2494-VFS-iphoneos/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/soloq/soloq/ios/SoloQ.xcodeproj
+    builtin-create-build-directory /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/runner/work/soloq/soloq/ios/SoloQ.xcodeproj
+    builtin-create-build-directory /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos
+    cd /Users/runner/work/soloq/soloq/ios/SoloQ.xcodeproj
+    builtin-create-build-directory /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos
+
+ProcessXCFramework /Users/runner/work/soloq/soloq/ios/Python.xcframework /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/Python.framework ios
+    cd /Users/runner/work/soloq/soloq/ios/SoloQ.xcodeproj
+    builtin-process-xcframework --xcframework /Users/runner/work/soloq/soloq/ios/Python.xcframework --platform ios --target-path /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos
+
+WriteAuxiliaryFile /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/SoloQ.hmap (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    write-file /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/SoloQ.hmap
+
+WriteAuxiliaryFile /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/SoloQ.DependencyStaticMetadataFileList (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    write-file /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/SoloQ.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/SoloQ.DependencyMetadataFileList (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    write-file /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/SoloQ.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/SoloQ-project-headers.hmap (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    write-file /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/SoloQ-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/SoloQ-own-target-headers.hmap (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    write-file /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/SoloQ-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/SoloQ-generated-files.hmap (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    write-file /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/SoloQ-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/SoloQ-all-target-headers.hmap (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    write-file /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/SoloQ-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/SoloQ-all-non-framework-target-headers.hmap (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    write-file /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/SoloQ-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Script-A000000000000000000000D4.sh (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    write-file /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Script-A000000000000000000000D4.sh
+
+WriteAuxiliaryFile /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    write-file /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp
+-fobjc-arc -fmodules -gmodules '-fmodules-cache-path=/Users/runner/work/soloq/soloq/build/ModuleCache.noindex' -fpascal-strings -Os '-DOBJC_OLD_DISPATCH_PROTOTYPES=1' -g '-fvisibility=hidden' -iquote /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/SoloQ-generated-files.hmap -I/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/SoloQ-own-target-headers.hmap -I/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/SoloQ-all-target-headers.hmap -iquote /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/SoloQ-project-headers.hmap -I/Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/include -I/Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/Python.framework/Headers -I/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/DerivedSources-normal/arm64 -I/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/DerivedSources/arm64 -I/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/DerivedSources -F/Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos -F/Users/runner/work/soloq/soloq/ios
+
+WriteAuxiliaryFile /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ_const_extract_protocols.json (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    write-file /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ.SwiftFileList (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    write-file /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ.SwiftConstValuesFileList (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    write-file /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ.LinkFileList (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    write-file /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ-OutputFileMap.json (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    write-file /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ-OutputFileMap.json
+
+MkDir /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app/Frameworks (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    /bin/mkdir -p /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app/Frameworks
+
+MkDir /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    /bin/mkdir -p /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app
+
+MkDir /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/assetcatalog_output/unthinned (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    /bin/mkdir -p /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/assetcatalog_output/unthinned
+
+MkDir /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/assetcatalog_output/thinned (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    /bin/mkdir -p /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/assetcatalog_output/thinned
+
+GenerateAssetSymbols /Users/runner/work/soloq/soloq/ios/SoloQ/Assets.xcassets (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/soloq/soloq/ios/SoloQ/Assets.xcassets --compile /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/assetcatalog_generated_info.plist --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --minimum-deployment-target 17.0 --platform iphoneos --bundle-identifier io.github.weix-xiew.soloq --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CompileAssetCatalogVariant thinned /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app /Users/runner/work/soloq/soloq/ios/SoloQ/Assets.xcassets (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/soloq/soloq/ios/SoloQ/Assets.xcassets --compile /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --minimum-deployment-target 17.0 --platform iphoneos
+/* com.apple.actool.compilation-results */
+/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver SoloQ normal arm64 com.apple.xcode.tools.swift.compiler (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SoloQ -O -whole-module-optimization @/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios17.0 -g -module-cache-path /Users/runner/work/soloq/soloq/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos -F /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos -F /Users/runner/work/soloq/soloq/ios -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/soloq/soloq/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/soloq/soloq/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/soloq/soloq/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/SoloQ-generated-files.hmap -Xcc -I/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/SoloQ-own-target-headers.hmap -Xcc -I/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/SoloQ-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/SoloQ-project-headers.hmap -Xcc -I/Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/Python.framework/Headers -Xcc -I/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ-Swift.h -import-objc-header /Users/runner/work/soloq/soloq/ios/SoloQ/Python/Bridge.h -working-directory /Users/runner/work/soloq/soloq/ios -no-emit-module-separately-wmo
+
+SwiftDriver\ Compilation SoloQ normal arm64 com.apple.xcode.tools.swift.compiler (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SoloQ -O -whole-module-optimization @/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios17.0 -g -module-cache-path /Users/runner/work/soloq/soloq/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos -F /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos -F /Users/runner/work/soloq/soloq/ios -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/soloq/soloq/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/soloq/soloq/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/soloq/soloq/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/SoloQ-generated-files.hmap -Xcc -I/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/SoloQ-own-target-headers.hmap -Xcc -I/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/SoloQ-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/SoloQ-project-headers.hmap -Xcc -I/Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/Python.framework/Headers -Xcc -I/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ-Swift.h -import-objc-header /Users/runner/work/soloq/soloq/ios/SoloQ/Python/Bridge.h -working-directory /Users/runner/work/soloq/soloq/ios -no-emit-module-separately-wmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/_Builtin_float-7UJ1UZEL1T7NOS61348KTQNI6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/SwiftShims-CLF3LO5CKGZM4QUES4ZZYSF4N.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/_AvailabilityInternal-E2QAWH67FRAY9EG5GEI6HPJU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/_Builtin_stdarg-2W8WGPF7X83LKQKBF2D80ZU46.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/ptrauth-6V7ZJE2NG8K73U2S19JL4R03S.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/DeveloperToolsSupport-2M40XXG4023Y05DCT98KDM3MX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/_SwiftConcurrencyShims-EYLJGHIDDDNY8N70TCNQV2IA4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/ptrcheck-982MZ9VWA4GHAOUDM6YAN95CP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/_Builtin_stddef-CBED0SWV1R5RXZZ8WEQ3LEOET.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/_Builtin_stdbool-DNDTIIRKEV69L1NUUX64ZE73R.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/_DarwinFoundation1-3PFYH7WKPGLU4EEB675XTP51Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/ExtensionFoundation-98Q1PMNJWF99N0X1GW33WSF0K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/_Builtin_limits-1N9CIEQZ8V1B16MS6CASSKVVX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/_DarwinFoundation2-85IIEQBLH2IXB914TMQ3E3A4F.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/_Builtin_stdint-DILM3RF9NCO6N4XZ5574AFPTI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/_Builtin_tgmath-DWC7XCIBW7K11R86Y46O4X996.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/sys_types-2G0J1W7PL70BUHR61Y7W9IIG8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/_Builtin_stdatomic-E629FIZ15YCRP72AMQHVW20FG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/_Builtin_intrinsics-8QF1AKXUMZ334ACX86O7AVB4W.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/_DarwinFoundation3-1EX5MCJQWI3BFQVM1XTMK26UQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/simd-30S5ICFH69IVAWYY1R4UJ16RN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/_Builtin_inttypes-4XMRE3NKLAX5Y5S5U061VKCJK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/Darwin-67KTW7T4NRCAXRV2YZYTWA9IX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/ObjectiveC-6ARLS6TLRYEJGWFXZ12T41GJU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/MachO-738NUAMC1WSQHCTCVFD7AWLBV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/os_object-D3RQPCJLRXDF2UYG7VLIMKTV1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/Spatial-639OLF5F26B4CXFUMG6S4GXX7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/os_workgroup-1XD4PLRHV5TY0ZE5NYXR7ZHOT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/Dispatch-1XZAZEL0UYH7AU2EZZGI82JXM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/CoreFoundation-C8U7OTR1YZTREWBROJHSXRGIH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/XPC-45RQRFM6FPVP2UXZQ1S06I94Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/dnssd-2PB5ANXEVALS54HMODPITWZQT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/os-5BPNNH1SIKY1I2ASHPU8H2BCF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/Security-7CT51ZV4O37S4U09R2KHTNPBY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/CoreAudioTypes-605DXI7SNOWNGB1T29MEA2IZI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/CoreGraphics-8DIGOJOH7ZDBW3N36BKF1JSUF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/CFNetwork-CYCPUDJXOE31VZH9A2CHP2KCM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/CoreAudio-A9B0GX4GAERINM6ZR630D3VIF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/Foundation-A6OZRM9YSJUI74VYZES0N77DI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/ImageIO-9OYRV8HI9VPCAJ3GQV0NX3Y3K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/CoreText-CMI4SIM9T39TA5YFH4BVGR4GQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/DataDetection-DCAJKPCIFW7KVYBZZLBD0GCRV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/_LocationEssentials-EFZ5U2C9EX1FAQC9LG9R3U4JT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/CoreMIDI-7GTX011AI1E1GI5VM93XQ4276.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/UserNotifications-EOF7RR4C8MHZC16T9LCBPQZWZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/UIUtilities-23KY01Y1EE55H3KG1X1MU4P4B.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/UniformTypeIdentifiers-CLM1V4MM1EPUA56BQFF83A2IY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/IOSurface-44PLNMU0WDX35WIIUQEX1TT9O.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/CoreLocation-1MTO1GZXIK091EOMO5SNYO2XG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/LocalAuthentication-APYH27K3EOIGDL1EZ2J6011RV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/CoreData-DJAXWW3YYSTIN2ZLRKONXV2J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/Metal-2ARLSZI6IXCX65YUUQHS026Z9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/Accessibility-5P7NP5TT39YNW34NIUJU75PAO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/AudioToolbox-6N2YG9FNKGP5AGXM8SOK8V8BM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/OSLog-8DRPPNHYYSDB6REKJUDMPJN09.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/MediaAccessibility-4HDTCOIOQ8CUARS4VMYQYZJXG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/OpenGLES-E6GXD7A9E4J6W85XKOH2QO2ZY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/FileProvider-F3GEVP67AW3CIYJJOC3VQHK6O.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/Network-DO64KCIV7VGKOW4S1IYX0ZWSD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/CoreVideo-9HK2GODFF77HH8SGRQUR0DEA4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/CoreTransferable-1DGH4T6BK01KFIZN2P1NSK9OG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/CoreImage-8EBRXDJ182DVEGO3O9I9Q1TDZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/Accelerate-30PGV7NGS3OUTHD4RT1OAMWS4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/QuartzCore-BCR6I2VS529W7S4TQO0EPAVG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/AVRouting-6LQ2N8K9FCJNIXXW72RQLIMVF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/SwiftUICore-1IEK5KAF8G1H3S9X6LWLKZ7NA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/Symbols-91PC0PCUZ792SXWMKA7YO64N2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/CoreMedia-3ZAQPNQ00PATPVDUV5GSOO0E2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/UIKit-6JGTRKSHQRYECYGALGDM0A3U3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/AVFAudio-BKUNMZSYH3RL3MN78NK7AJIIH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/MediaToolbox-B6IENZYZ7HRZ9VCGS5X8UWCY6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/AVFoundation-7QM1TM4WPSPDYA958HRUTIVJF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/Photos-9WMD5NLUBI7M70GFFEAY5NLDE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/AVKit-CJ9PXZE75YHK5SA6KLAOYGVD6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/SwiftUI-6H8JU8GFXSZX6H4DTN8FYB3D0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/PhotosUI-4QVPTDT16SPPUJEXYJ24OW89P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/MediaPlayer-1WVWR5LYXQLB9MWZ7RVK88UQE.pcm
+
+SwiftGeneratePch normal arm64 Compiling\ bridging\ header (in target 'SoloQ' from project 'SoloQ')
+
+SwiftDriverJobDiscovery normal arm64 Compiling bridging header (in target 'SoloQ' from project 'SoloQ')
+
+SwiftCompile normal arm64 Compiling\ Connection.swift,\ Disk.swift,\ Engine.swift,\ Intake.swift,\ Models.swift,\ Prefs.swift,\ ShareCode.swift,\ Store.swift,\ Sync.swift,\ Ui.swift,\ Player.swift,\ PlayQueue.swift,\ Spectrum.swift,\ Timing.swift,\ ConnectView.swift,\ Downloads.swift,\ LookView.swift,\ LyricsView.swift,\ NowPlayingView.swift,\ Online.swift,\ Pages.swift,\ Parts.swift,\ RootView.swift,\ SettingsView.swift,\ Sheets.swift,\ SoloQApp.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/soloq/soloq/ios/SoloQ/Core/Connection.swift /Users/runner/work/soloq/soloq/ios/SoloQ/Core/Disk.swift /Users/runner/work/soloq/soloq/ios/SoloQ/Core/Engine.swift /Users/runner/work/soloq/soloq/ios/SoloQ/Core/Intake.swift /Users/runner/work/soloq/soloq/ios/SoloQ/Core/Models.swift /Users/runner/work/soloq/soloq/ios/SoloQ/Core/Prefs.swift /Users/runner/work/soloq/soloq/ios/SoloQ/Core/ShareCode.swift /Users/runner/work/soloq/soloq/ios/SoloQ/Core/Store.swift /Users/runner/work/soloq/soloq/ios/SoloQ/Core/Sync.swift /Users/runner/work/soloq/soloq/ios/SoloQ/Core/Ui.swift /Users/runner/work/soloq/soloq/ios/SoloQ/Play/Player.swift /Users/runner/work/soloq/soloq/ios/SoloQ/Play/PlayQueue.swift /Users/runner/work/soloq/soloq/ios/SoloQ/Play/Spectrum.swift /Users/runner/work/soloq/soloq/ios/SoloQ/Play/Timing.swift /Users/runner/work/soloq/soloq/ios/SoloQ/Views/ConnectView.swift /Users/runner/work/soloq/soloq/ios/SoloQ/Views/Downloads.swift /Users/runner/work/soloq/soloq/ios/SoloQ/Views/LookView.swift /Users/runner/work/soloq/soloq/ios/SoloQ/Views/LyricsView.swift /Users/runner/work/soloq/soloq/ios/SoloQ/Views/NowPlayingView.swift /Users/runner/work/soloq/soloq/ios/SoloQ/Views/Online.swift /Users/runner/work/soloq/soloq/ios/SoloQ/Views/Pages.swift /Users/runner/work/soloq/soloq/ios/SoloQ/Views/Parts.swift /Users/runner/work/soloq/soloq/ios/SoloQ/Views/RootView.swift /Users/runner/work/soloq/soloq/ios/SoloQ/Views/SettingsView.swift /Users/runner/work/soloq/soloq/ios/SoloQ/Views/Sheets.swift /Users/runner/work/soloq/soloq/ios/SoloQ/SoloQApp.swift /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/DerivedSources/GeneratedAssetSymbols.swift /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Darwin.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreData.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/XPC.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreVideo.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CryptoKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_AVKit_SwiftUI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation1.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/ObjectiveC.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Spatial.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/UniformTypeIdentifiers.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreGraphics.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Network.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Swift.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/QuartzCore.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/System.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/LightweightCodeRequirements.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/SwiftUICore.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Accessibility.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/DataDetection.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Distributed.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/os.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/OSLog.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreLocation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreFoundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreMIDI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/AVKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/DeveloperToolsSupport.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Symbols.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/MediaPlayer.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/simd.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation2.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/LocalAuthentication.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Photos.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_StringProcessing.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Foundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/AudioToolbox.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/UIKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation3.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/FileProvider.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreTransferable.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/PhotosUI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_PhotosUI_SwiftUI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreAudio.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/MediaAccessibility.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreMedia.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/TipKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/AVFAudio.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/AVFoundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreImage.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Metal.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Dispatch.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/SwiftUI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreText.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Combine.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Accelerate.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/ExtensionFoundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Observation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_Concurrency.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_Builtin_float.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Synchronization.swiftmodule/arm64e-apple-ios.swiftmodule /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/_Builtin_stdatomic-E629FIZ15YCRP72AMQHVW20FG.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/_Builtin_stdint-DILM3RF9NCO6N4XZ5574AFPTI.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/_Builtin_intrinsics-8QF1AKXUMZ334ACX86O7AVB4W.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/FileProvider-F3GEVP67AW3CIYJJOC3VQHK6O.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/DataDetection-DCAJKPCIFW7KVYBZZLBD0GCRV.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/ptrcheck-982MZ9VWA4GHAOUDM6YAN95CP.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/AudioToolbox-6N2YG9FNKGP5AGXM8SOK8V8BM.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/os-5BPNNH1SIKY1I2ASHPU8H2BCF.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/simd-30S5ICFH69IVAWYY1R4UJ16RN.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/CoreFoundation-C8U7OTR1YZTREWBROJHSXRGIH.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/sys_types-2G0J1W7PL70BUHR61Y7W9IIG8.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/LocalAuthentication-APYH27K3EOIGDL1EZ2J6011RV.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/_Builtin_stdbool-DNDTIIRKEV69L1NUUX64ZE73R.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/CoreMIDI-7GTX011AI1E1GI5VM93XQ4276.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/DeveloperToolsSupport-2M40XXG4023Y05DCT98KDM3MX.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/MachO-738NUAMC1WSQHCTCVFD7AWLBV.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/Network-DO64KCIV7VGKOW4S1IYX0ZWSD.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/AVFoundation-7QM1TM4WPSPDYA958HRUTIVJF.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/_Builtin_stdarg-2W8WGPF7X83LKQKBF2D80ZU46.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/Accessibility-5P7NP5TT39YNW34NIUJU75PAO.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/CoreText-CMI4SIM9T39TA5YFH4BVGR4GQ.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/_Builtin_stddef-CBED0SWV1R5RXZZ8WEQ3LEOET.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/SwiftShims-CLF3LO5CKGZM4QUES4ZZYSF4N.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/SwiftUICore-1IEK5KAF8G1H3S9X6LWLKZ7NA.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/UniformTypeIdentifiers-CLM1V4MM1EPUA56BQFF83A2IY.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/_DarwinFoundation3-1EX5MCJQWI3BFQVM1XTMK26UQ.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/dnssd-2PB5ANXEVALS54HMODPITWZQT.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/MediaToolbox-B6IENZYZ7HRZ9VCGS5X8UWCY6.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/OpenGLES-E6GXD7A9E4J6W85XKOH2QO2ZY.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/_Builtin_float-7UJ1UZEL1T7NOS61348KTQNI6.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/Metal-2ARLSZI6IXCX65YUUQHS026Z9.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/CoreAudioTypes-605DXI7SNOWNGB1T29MEA2IZI.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/ImageIO-9OYRV8HI9VPCAJ3GQV0NX3Y3K.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/_DarwinFoundation2-85IIEQBLH2IXB914TMQ3E3A4F.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/AVFAudio-BKUNMZSYH3RL3MN78NK7AJIIH.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/Symbols-91PC0PCUZ792SXWMKA7YO64N2.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/XPC-45RQRFM6FPVP2UXZQ1S06I94Z.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/_DarwinFoundation1-3PFYH7WKPGLU4EEB675XTP51Z.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/_AvailabilityInternal-E2QAWH67FRAY9EG5GEI6HPJU.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/Dispatch-1XZAZEL0UYH7AU2EZZGI82JXM.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/CoreVideo-9HK2GODFF77HH8SGRQUR0DEA4.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/ObjectiveC-6ARLS6TLRYEJGWFXZ12T41GJU.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/MediaPlayer-1WVWR5LYXQLB9MWZ7RVK88UQE.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/Photos-9WMD5NLUBI7M70GFFEAY5NLDE.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/SwiftUI-6H8JU8GFXSZX6H4DTN8FYB3D0.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/PhotosUI-4QVPTDT16SPPUJEXYJ24OW89P.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/CoreLocation-1MTO1GZXIK091EOMO5SNYO2XG.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/IOSurface-44PLNMU0WDX35WIIUQEX1TT9O.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/Darwin-67KTW7T4NRCAXRV2YZYTWA9IX.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/OSLog-8DRPPNHYYSDB6REKJUDMPJN09.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/Security-7CT51ZV4O37S4U09R2KHTNPBY.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/ExtensionFoundation-98Q1PMNJWF99N0X1GW33WSF0K.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/UIKit-6JGTRKSHQRYECYGALGDM0A3U3.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/CoreGraphics-8DIGOJOH7ZDBW3N36BKF1JSUF.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/CFNetwork-CYCPUDJXOE31VZH9A2CHP2KCM.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/os_object-D3RQPCJLRXDF2UYG7VLIMKTV1.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/QuartzCore-BCR6I2VS529W7S4TQO0EPAVG.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/_LocationEssentials-EFZ5U2C9EX1FAQC9LG9R3U4JT.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/Spatial-639OLF5F26B4CXFUMG6S4GXX7.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/MediaAccessibility-4HDTCOIOQ8CUARS4VMYQYZJXG.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/ptrauth-6V7ZJE2NG8K73U2S19JL4R03S.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/CoreAudio-A9B0GX4GAERINM6ZR630D3VIF.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/UIUtilities-23KY01Y1EE55H3KG1X1MU4P4B.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/CoreImage-8EBRXDJ182DVEGO3O9I9Q1TDZ.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/Foundation-A6OZRM9YSJUI74VYZES0N77DI.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/_SwiftConcurrencyShims-EYLJGHIDDDNY8N70TCNQV2IA4.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/AVKit-CJ9PXZE75YHK5SA6KLAOYGVD6.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/_Builtin_limits-1N9CIEQZ8V1B16MS6CASSKVVX.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/_Builtin_inttypes-4XMRE3NKLAX5Y5S5U061VKCJK.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/_Builtin_tgmath-DWC7XCIBW7K11R86Y46O4X996.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/CoreTransferable-1DGH4T6BK01KFIZN2P1NSK9OG.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/CoreMedia-3ZAQPNQ00PATPVDUV5GSOO0E2.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/AVRouting-6LQ2N8K9FCJNIXXW72RQLIMVF.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/CoreData-DJAXWW3YYSTIN2ZLRKONXV2J.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/Accelerate-30PGV7NGS3OUTHD4RT1OAMWS4.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/UserNotifications-EOF7RR4C8MHZC16T9LCBPQZWZ.pcm /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/os_workgroup-1XD4PLRHV5TY0ZE5NYXR7ZHOT.pcm /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ-dependencies-1.json /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ-primary-Bridging-header.pch (in target 'SoloQ' from project 'SoloQ')
+
+CompileSwift normal arm64 (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    
+/Users/runner/work/soloq/soloq/ios/SoloQ/Core/Intake.swift:131:1: warning: conformance to 'Sendable' must occur in the same source file as struct 'Computer'; use '@unchecked Sendable' for retroactive conformance; this is an error in the Swift 6 language mode
+extension Computer: Origin {
+^
+
+SwiftDriverJobDiscovery normal arm64 Compiling Connection.swift, Disk.swift, Engine.swift, Intake.swift, Models.swift, Prefs.swift, ShareCode.swift, Store.swift, Sync.swift, Ui.swift, Player.swift, PlayQueue.swift, Spectrum.swift, Timing.swift, ConnectView.swift, Downloads.swift, LookView.swift, LyricsView.swift, NowPlayingView.swift, Online.swift, Pages.swift, Parts.swift, RootView.swift, SettingsView.swift, Sheets.swift, SoloQApp.swift, GeneratedAssetSymbols.swift (in target 'SoloQ' from project 'SoloQ')
+
+SwiftDriver\ Compilation\ Requirements SoloQ normal arm64 com.apple.xcode.tools.swift.compiler (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SoloQ -O -whole-module-optimization @/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios17.0 -g -module-cache-path /Users/runner/work/soloq/soloq/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos -F /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos -F /Users/runner/work/soloq/soloq/ios -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/soloq/soloq/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/soloq/soloq/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/soloq/soloq/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/soloq/soloq/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/SoloQ-generated-files.hmap -Xcc -I/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/SoloQ-own-target-headers.hmap -Xcc -I/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/SoloQ-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/SoloQ-project-headers.hmap -Xcc -I/Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/Python.framework/Headers -Xcc -I/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ-Swift.h -import-objc-header /Users/runner/work/soloq/soloq/ios/SoloQ/Python/Bridge.h -working-directory /Users/runner/work/soloq/soloq/ios -no-emit-module-separately-wmo
+
+SwiftMergeGeneratedHeaders /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/DerivedSources/SoloQ-Swift.h /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ-Swift.h (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ-Swift.h -o /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/DerivedSources/SoloQ-Swift.h
+
+Copy /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.swiftmodule/arm64-apple-ios.swiftmodule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ.swiftmodule (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ.swiftmodule /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.swiftmodule/arm64-apple-ios.swiftmodule
+
+Copy /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.swiftmodule/arm64-apple-ios.swiftdoc /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ.swiftdoc (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ.swiftdoc /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.swiftmodule/arm64-apple-ios.swiftdoc
+
+Copy /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.swiftmodule/arm64-apple-ios.abi.json /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ.abi.json (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ.abi.json /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.swiftmodule/arm64-apple-ios.abi.json
+
+Copy /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ.swiftsourceinfo (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ.swiftsourceinfo /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo
+
+ScanDependencies /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/PythonHost.o /Users/runner/work/soloq/soloq/ios/SoloQ/Python/PythonHost.m normal arm64 objective-c com.apple.compilers.llvm.clang.1_0.compiler (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    
+    Using response file: /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp
+    
+    builtin-ScanDependencies -o /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/PythonHost.o.scan -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x objective-c -ivfsstatcache /Users/runner/work/soloq/soloq/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -target arm64-apple-ios17.0 -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/Users/runner/work/soloq/soloq/build/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Wno-return-type -Wno-implicit-atomic-properties -Wno-objc-interface-ivars -Wno-arc-repeated-use-of-weak -Wno-missing-braces -Wparentheses -Wswitch -Wno-unused-function -Wno-unused-label -Wno-unused-parameter -Wno-unused-variable -Wunused-value -Wno-empty-body -Wno-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wno-constant-conversion -Wno-int-conversion -Wno-bool-conversion -Wno-enum-conversion -Wno-float-conversion -Wno-non-literal-null-conversion -Wno-objc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-selector -Wno-strict-selector-match -Wno-undeclared-selector -Wno-deprecated-implementations -Wno-implicit-fallthrough -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -fstrict-aliasing -Wprotocol -Wdeprecated-declarations -Wno-sign-conversion -Wno-infinite-recursion -Wno-comma -Wno-block-capture-autoreleasing -Wno-strict-prototypes -Wno-semicolon-before-method-body @/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp -MMD -MT dependencies -MF /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/PythonHost.d --serialize-diagnostics /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/PythonHost.dia -c /Users/runner/work/soloq/soloq/ios/SoloQ/Python/PythonHost.m -o /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/PythonHost.o
+
+PrecompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdbool-1PX4RJPBKHWLS5A4HWYJFYUDG.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdbool-1PX4RJPBKHWLS5A4HWYJFYUDG.scan
+
+PrecompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/ptrauth-7JLGP600CEE5UC3SR74RXK13X.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/ptrauth-7JLGP600CEE5UC3SR74RXK13X.scan
+
+PrecompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdarg-3WNR3TAOCKRWW4HOICNK2W4ME.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdarg-3WNR3TAOCKRWW4HOICNK2W4ME.scan
+
+PrecompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/ptrcheck-181HTCK54KZI3R03XF08KK1UI.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/ptrcheck-181HTCK54KZI3R03XF08KK1UI.scan
+
+PrecompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_float-2FW5QCM7NEDXPGOKVM4B0XR93.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_float-2FW5QCM7NEDXPGOKVM4B0XR93.scan
+
+PrecompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stddef-DAEX44P48XBD0MZWAU75WJK0G.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stddef-DAEX44P48XBD0MZWAU75WJK0G.scan
+
+PrecompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_AvailabilityInternal-22PHD2VNBZNGS3KXBNF6MX39J.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_AvailabilityInternal-22PHD2VNBZNGS3KXBNF6MX39J.scan
+
+PrecompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation1-7EMUNJH98701DJDADD3D6YGLW.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation1-7EMUNJH98701DJDADD3D6YGLW.scan
+
+PrecompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_limits-B3RLE9JNDFFL3WP8QX5SVGTL9.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_limits-B3RLE9JNDFFL3WP8QX5SVGTL9.scan
+
+PrecompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation2-5WQ64DEA7Y6KBDX9AKSY5IM9F.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation2-5WQ64DEA7Y6KBDX9AKSY5IM9F.scan
+
+PrecompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdint-BEBTROGNXLGDJZTIXVVOUVLQ2.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdint-BEBTROGNXLGDJZTIXVVOUVLQ2.scan
+
+PrecompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation3-7LM4H6QZA3A1219B4735CZI5L.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation3-7LM4H6QZA3A1219B4735CZI5L.scan
+
+PrecompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_inttypes-C69AZE6M6SI8RC9XTXOD93BL4.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_inttypes-C69AZE6M6SI8RC9XTXOD93BL4.scan
+
+PrecompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/Darwin-CM67T69Z9RO96BU1C6X2JV19U.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/Darwin-CM67T69Z9RO96BU1C6X2JV19U.scan
+
+PrecompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/Python-A9G83K2695W105MFFLS0VUBD5.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/Python-A9G83K2695W105MFFLS0VUBD5.scan
+
+PrecompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/ObjectiveC-E4HBJ4Y365BCC603DD8WH2AJ7.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/ObjectiveC-E4HBJ4Y365BCC603DD8WH2AJ7.scan
+
+PrecompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/os_object-9UTCZ0QOD93NTISHDLDS7K94L.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/os_object-9UTCZ0QOD93NTISHDLDS7K94L.scan
+
+PrecompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/os_workgroup-CZX4ZDLXQ65P9TTI2AA2DEML1.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/os_workgroup-CZX4ZDLXQ65P9TTI2AA2DEML1.scan
+
+PrecompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/Dispatch-1YFEZEYXFV9L0E78ECRKZFREG.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/Dispatch-1YFEZEYXFV9L0E78ECRKZFREG.scan
+
+PrecompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/XPC-ELTB7AT8RNWCCAETFVC0E6FRH.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/XPC-ELTB7AT8RNWCCAETFVC0E6FRH.scan
+
+PrecompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreFoundation-5QNWREQGYSSIUBR1VIS83NRXH.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreFoundation-5QNWREQGYSSIUBR1VIS83NRXH.scan
+
+PrecompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/Security-DKXINGN6NQ0IN1EJOKVS1ZBMQ.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/Security-DKXINGN6NQ0IN1EJOKVS1ZBMQ.scan
+
+PrecompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/CFNetwork-CRB4I77KLYAKKHJBQG3DAALM8.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/CFNetwork-CRB4I77KLYAKKHJBQG3DAALM8.scan
+
+PrecompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/Foundation-9REG7WK7T811JURA1JUC572Y1.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/Foundation-9REG7WK7T811JURA1JUC572Y1.scan
+
+CompileC /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/PythonHost.o /Users/runner/work/soloq/soloq/ios/SoloQ/Python/PythonHost.m normal arm64 objective-c com.apple.compilers.llvm.clang.1_0.compiler (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    
+    Using response file: /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp
+    
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x objective-c -ivfsstatcache /Users/runner/work/soloq/soloq/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -target arm64-apple-ios17.0 -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/Users/runner/work/soloq/soloq/build/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Wno-return-type -Wno-implicit-atomic-properties -Wno-objc-interface-ivars -Wno-arc-repeated-use-of-weak -Wno-missing-braces -Wparentheses -Wswitch -Wno-unused-function -Wno-unused-label -Wno-unused-parameter -Wno-unused-variable -Wunused-value -Wno-empty-body -Wno-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wno-constant-conversion -Wno-int-conversion -Wno-bool-conversion -Wno-enum-conversion -Wno-float-conversion -Wno-non-literal-null-conversion -Wno-objc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-selector -Wno-strict-selector-match -Wno-undeclared-selector -Wno-deprecated-implementations -Wno-implicit-fallthrough -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -fstrict-aliasing -Wprotocol -Wdeprecated-declarations -Wno-sign-conversion -Wno-infinite-recursion -Wno-comma -Wno-block-capture-autoreleasing -Wno-strict-prototypes -Wno-semicolon-before-method-body @/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp -MMD -MT dependencies -MF /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/PythonHost.d --serialize-diagnostics /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/PythonHost.dia -c /Users/runner/work/soloq/soloq/ios/SoloQ/Python/PythonHost.m -o /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/PythonHost.o
+
+Ld /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app/SoloQ normal (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -Os -L/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -L/Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos -F/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -F/Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos -F/Users/runner/work/soloq/soloq/ios -filelist /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ_lto.o -Xlinker -dependency_info -Xlinker /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ_dependency_info.dat -fobjc-arc -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ.swiftmodule @/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ-linker-args.resp -framework Python -o /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app/SoloQ
+
+LinkAssetCatalog /Users/runner/work/soloq/soloq/ios/SoloQ/Assets.xcassets (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    builtin-linkAssetCatalog --thinned /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app --plist-output /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app/AppIcon76x76@2x~ipad.png (in target 'SoloQ' from project 'SoloQ')
+note: Emplaced /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app/AppIcon60x60@2x.png (in target 'SoloQ' from project 'SoloQ')
+note: Emplaced /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app/Assets.car (in target 'SoloQ' from project 'SoloQ')
+
+PhaseScriptExecution Python /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Script-A000000000000000000000D4.sh (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    export ACTION\=build
+    export AD_HOC_CODE_SIGNING_ALLOWED\=NO
+    export AGGREGATE_TRACKED_DOMAINS\=YES
+    export ALLOW_BUILD_REQUEST_OVERRIDES\=NO
+    export ALLOW_TARGET_PLATFORM_SPECIALIZATION\=NO
+    export ALTERNATE_GROUP\=staff
+    export ALTERNATE_MODE\=u+w,go-w,a+rX
+    export ALTERNATE_OWNER\=runner
+    export ALTERNATIVE_DISTRIBUTION_WEB\=NO
+    export ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES\=NO
+    export ALWAYS_SEARCH_USER_PATHS\=NO
+    export ALWAYS_USE_SEPARATE_HEADERMAPS\=NO
+    export ANDROID_DEPLOYMENT_TARGET\=21.0
+    export APPLICATION_EXTENSION_API_ONLY\=NO
+    export APPLY_RULES_IN_COPY_FILES\=NO
+    export APPLY_RULES_IN_COPY_HEADERS\=NO
+    export APP_SHORTCUTS_ENABLE_FLEXIBLE_MATCHING\=YES
+    export ARCHS\=arm64
+    export ARCHS_BASE\=arm64
+    export ARCHS_STANDARD\=arm64
+    export ARCHS_STANDARD_32_64_BIT\=armv7\ arm64
+    export ARCHS_STANDARD_32_BIT\=armv7
+    export ARCHS_STANDARD_64_BIT\=arm64
+    export ARCHS_STANDARD_INCLUDING_64_BIT\=arm64
+    export ARCHS_UNIVERSAL_IPHONE_OS\=armv7\ arm64
+    export ASSETCATALOG_COMPILER_APPICON_NAME\=AppIcon
+    export AUTOMATICALLY_MERGE_DEPENDENCIES\=NO
+    export AUTOMATION_APPLE_EVENTS\=NO
+    export AVAILABLE_PLATFORMS\=android\ appletvos\ appletvsimulator\ driverkit\ freebsd\ iphoneos\ iphonesimulator\ linux\ macosx\ none\ openbsd\ qnx\ watchos\ watchsimulator\ webassembly\ xros\ xrsimulator
+    export BUILD_ACTIVE_RESOURCES_ONLY\=NO
+    export BUILD_COMPONENTS\=headers\ build
+    export BUILD_DIR\=/Users/runner/work/soloq/soloq/build/Build/Products
+    export BUILD_LIBRARY_FOR_DISTRIBUTION\=NO
+    export BUILD_ONLY_KNOWN_LOCALIZATIONS\=NO
+    export BUILD_ROOT\=/Users/runner/work/soloq/soloq/build/Build/Products
+    export BUILD_STYLE\=
+    export BUILD_VARIANTS\=normal
+    export BUILT_PRODUCTS_DIR\=/Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos
+    export BUNDLE_CONTENTS_FOLDER_PATH_deep\=Contents/
+    export BUNDLE_EXECUTABLE_FOLDER_NAME_deep\=MacOS
+    export BUNDLE_EXTENSIONS_FOLDER_PATH\=Extensions
+    export BUNDLE_FORMAT\=shallow
+    export BUNDLE_FRAMEWORKS_FOLDER_PATH\=Frameworks
+    export BUNDLE_PLUGINS_FOLDER_PATH\=PlugIns
+    export BUNDLE_PRIVATE_HEADERS_FOLDER_PATH\=PrivateHeaders
+    export BUNDLE_PUBLIC_HEADERS_FOLDER_PATH\=Headers
+    export CACHE_ROOT\=/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/com.apple.DeveloperTools/26.6-17F113/Xcode
+    export CCHROOT\=/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/com.apple.DeveloperTools/26.6-17F113/Xcode
+    export CHMOD\=/bin/chmod
+    export CHOWN\=chown
+    export CLANG_CACHE_FINE_GRAINED_OUTPUTS\=YES
+    export CLANG_ENABLE_EXPLICIT_MODULES\=YES
+    export CLANG_ENABLE_MODULES\=YES
+    export CLANG_ENABLE_OBJC_ARC\=YES
+    export CLANG_MODULES_BUILD_SESSION_FILE\=/Users/runner/work/soloq/soloq/build/ModuleCache.noindex/Session.modulevalidation
+    export CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER\=NO
+    export CLASS_FILE_DIR\=/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/JavaClasses
+    export CLEAN_PRECOMPS\=YES
+    export CLONE_HEADERS\=NO
+    export CODESIGNING_FOLDER_PATH\=/Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app
+    export CODE_SIGNING_ALLOWED\=NO
+    export CODE_SIGNING_REQUIRED\=YES
+    export CODE_SIGN_CONTEXT_CLASS\=XCiPhoneOSCodeSignContext
+    export CODE_SIGN_IDENTITY\=Apple\ Development
+    export CODE_SIGN_INJECT_BASE_ENTITLEMENTS\=YES
+    export CODE_SIGN_STYLE\=Automatic
+    export COLOR_DIAGNOSTICS\=NO
+    export COMBINE_HIDPI_IMAGES\=NO
+    export COMPILATION_CACHE_CAS_PATH\=/Users/runner/work/soloq/soloq/build/CompilationCache.noindex
+    export COMPILATION_CACHE_KEEP_CAS_DIRECTORY\=YES
+    export COMPILER_INDEX_STORE_ENABLE\=Default
+    export COMPOSITE_SDK_DIRS\=/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/CompositeSDKs
+    export COMPRESS_PNG_FILES\=YES
+    export CONFIGURATION\=Release
+    export CONFIGURATION_BUILD_DIR\=/Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos
+    export CONFIGURATION_TEMP_DIR\=/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos
+    export CONTENTS_FOLDER_PATH\=SoloQ.app
+    export CONTENTS_FOLDER_PATH_SHALLOW_BUNDLE_NO\=SoloQ.app/Contents
+    export CONTENTS_FOLDER_PATH_SHALLOW_BUNDLE_YES\=SoloQ.app
+    export COPYING_PRESERVES_HFS_DATA\=NO
+    export COPY_HEADERS_RUN_UNIFDEF\=NO
+    export COPY_PHASE_STRIP\=NO
+    export CORRESPONDING_SIMULATOR_PLATFORM_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform
+    export CORRESPONDING_SIMULATOR_PLATFORM_NAME\=iphonesimulator
+    export CORRESPONDING_SIMULATOR_SDK_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk
+    export CORRESPONDING_SIMULATOR_SDK_NAME\=iphonesimulator26.5
+    export CP\=/bin/cp
+    export CREATE_INFOPLIST_SECTION_IN_BINARY\=NO
+    export CURRENT_ARCH\=undefined_arch
+    export CURRENT_PROJECT_VERSION\=18
+    export CURRENT_VARIANT\=normal
+    export DEAD_CODE_STRIPPING\=YES
+    export DEBUGGING_SYMBOLS\=YES
+    export DEBUG_INFORMATION_FORMAT\=dwarf
+    export DEBUG_INFORMATION_VERSION\=compiler-default
+    export DEFAULT_COMPILER\=com.apple.compilers.llvm.clang.1_0
+    export DEFAULT_DEXT_INSTALL_PATH\=/System/Library/DriverExtensions
+    export DEFAULT_KEXT_INSTALL_PATH\=/System/Library/Extensions
+    export DEFINES_MODULE\=NO
+    export DEPLOYMENT_LOCATION\=NO
+    export DEPLOYMENT_POSTPROCESSING\=NO
+    export DEPLOYMENT_TARGET_SETTING_NAME\=IPHONEOS_DEPLOYMENT_TARGET
+    export DEPLOYMENT_TARGET_SUGGESTED_VALUES\=12.0\ 12.1\ 12.2\ 12.3\ 12.4\ 13.0\ 13.1\ 13.2\ 13.3\ 13.4\ 13.5\ 13.6\ 14.0\ 14.1\ 14.2\ 14.3\ 14.4\ 14.5\ 14.6\ 14.7\ 15.0\ 15.1\ 15.2\ 15.3\ 15.4\ 15.5\ 15.6\ 16.0\ 16.1\ 16.2\ 16.3\ 16.4\ 16.5\ 16.6\ 17.0\ 17.1\ 17.2\ 17.3\ 17.4\ 17.5\ 17.6\ 18.0\ 18.1\ 18.2\ 18.3\ 18.4\ 18.5\ 18.6\ 26.0\ 26.2\ 26.3\ 26.4\ 26.5
+    export DERIVED_FILES_DIR\=/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/DerivedSources
+    export DERIVED_FILE_DIR\=/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/DerivedSources
+    export DERIVED_SOURCES_DIR\=/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/DerivedSources
+    export DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER\=NO
+    export DEVELOPER_APPLICATIONS_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Applications
+    export DEVELOPER_BIN_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/usr/bin
+    export DEVELOPER_DIR\=/Applications/Xcode_26.6.app/Contents/Developer
+    export DEVELOPER_FRAMEWORKS_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Library/Frameworks
+    export DEVELOPER_FRAMEWORKS_DIR_QUOTED\=/Applications/Xcode_26.6.app/Contents/Developer/Library/Frameworks
+    export DEVELOPER_LIBRARY_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Library
+    export DEVELOPER_SDK_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs
+    export DEVELOPER_TOOLS_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Tools
+    export DEVELOPER_USR_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/usr
+    export DEVELOPMENT_LANGUAGE\=en
+    export DIAGNOSE_MISSING_TARGET_DEPENDENCIES\=YES
+    export DIFF\=/usr/bin/diff
+    export DOCUMENTATION_FOLDER_PATH\=SoloQ.app/en.lproj/Documentation
+    export DONT_GENERATE_INFOPLIST_FILE\=NO
+    export DSTROOT\=/tmp/SoloQ.dst
+    export DT_TOOLCHAIN_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain
+    export DUMP_DEPENDENCIES\=NO
+    export DUMP_DEPENDENCIES_OUTPUT_PATH\=/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/SoloQ-BuildDependencyInfo.json
+    export DWARF_DSYM_FILE_NAME\=SoloQ.app.dSYM
+    export DWARF_DSYM_FILE_SHOULD_ACCOMPANY_PRODUCT\=NO
+    export DWARF_DSYM_FOLDER_PATH\=/Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos
+    export DYNAMIC_LIBRARY_EXTENSION\=dylib
+    export EAGER_COMPILATION_ALLOW_SCRIPTS\=NO
+    export EAGER_LINKING\=NO
+    export EFFECTIVE_PLATFORM_NAME\=-iphoneos
+    export EFFECTIVE_SWIFT_VERSION\=5
+    export EMBEDDED_CONTENT_CONTAINS_SWIFT\=NO
+    export EMBEDDED_PROFILE_NAME\=embedded.mobileprovision
+    export EMBED_ASSET_PACKS_IN_PRODUCT_BUNDLE\=NO
+    export ENABLE_APP_SANDBOX\=NO
+    export ENABLE_CODE_COVERAGE\=YES
+    export ENABLE_COHORT_ARCHS\=NO
+    export ENABLE_CPLUSPLUS_BOUNDS_SAFE_BUFFERS\=NO
+    export ENABLE_C_BOUNDS_SAFETY\=NO
+    export ENABLE_DEBUG_DYLIB\=NO
+    export ENABLE_DEFAULT_HEADER_SEARCH_PATHS\=YES
+    export ENABLE_DEFAULT_SEARCH_PATHS\=YES
+    export ENABLE_ENHANCED_SECURITY\=NO
+    export ENABLE_HARDENED_RUNTIME\=NO
+    export ENABLE_HEADER_DEPENDENCIES\=YES
+    export ENABLE_INCOMING_NETWORK_CONNECTIONS\=NO
+    export ENABLE_ON_DEMAND_RESOURCES\=YES
+    export ENABLE_OUTGOING_NETWORK_CONNECTIONS\=NO
+    export ENABLE_POINTER_AUTHENTICATION\=NO
+    export ENABLE_PREVIEWS\=NO
+    export ENABLE_RESOURCE_ACCESS_AUDIO_INPUT\=NO
+    export ENABLE_RESOURCE_ACCESS_BLUETOOTH\=NO
+    export ENABLE_RESOURCE_ACCESS_CALENDARS\=NO
+    export ENABLE_RESOURCE_ACCESS_CAMERA\=NO
+    export ENABLE_RESOURCE_ACCESS_CONTACTS\=NO
+    export ENABLE_RESOURCE_ACCESS_LOCATION\=NO
+    export ENABLE_RESOURCE_ACCESS_PHOTO_LIBRARY\=NO
+    export ENABLE_RESOURCE_ACCESS_PRINTING\=NO
+    export ENABLE_RESOURCE_ACCESS_USB\=NO
+    export ENABLE_SDK_IMPORTS\=NO
+    export ENABLE_SECURITY_COMPILER_WARNINGS\=NO
+    export ENABLE_TESTABILITY\=NO
+    export ENABLE_TESTING_SEARCH_PATHS\=NO
+    export ENABLE_USER_SCRIPT_SANDBOXING\=NO
+    export ENABLE_XOJIT_PREVIEWS\=NO
+    export ENFORCE_VALID_ARCHS\=YES
+    export ENTITLEMENTS_ALLOWED\=YES
+    export ENTITLEMENTS_DESTINATION\=Signature
+    export ENTITLEMENTS_REQUIRED\=NO
+    export EXCLUDED_INSTALLSRC_SUBDIRECTORY_PATTERNS\=.DS_Store\ .svn\ .git\ .hg\ CVS
+    export EXCLUDED_RECURSIVE_SEARCH_PATH_SUBDIRECTORIES\=\*.nib\ \*.lproj\ \*.framework\ \*.gch\ \*.xcode\*\ \*.xcassets\ \*.icon\ \(\*\)\ .DS_Store\ CVS\ .svn\ .git\ .hg\ \*.pbproj\ \*.pbxproj
+    export EXECUTABLES_FOLDER_PATH\=SoloQ.app/Executables
+    export EXECUTABLE_FOLDER_PATH\=SoloQ.app
+    export EXECUTABLE_FOLDER_PATH_SHALLOW_BUNDLE_NO\=SoloQ.app/MacOS
+    export EXECUTABLE_FOLDER_PATH_SHALLOW_BUNDLE_YES\=SoloQ.app
+    export EXECUTABLE_NAME\=SoloQ
+    export EXECUTABLE_PATH\=SoloQ.app/SoloQ
+    export EXTENSIONS_FOLDER_PATH\=SoloQ.app/Extensions
+    export FILE_LIST\=/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects/LinkFileList
+    export FIXED_FILES_DIR\=/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/FixedFiles
+    export FRAMEWORKS_FOLDER_PATH\=SoloQ.app/Frameworks
+    export FRAMEWORK_FLAG_PREFIX\=-framework
+    export FRAMEWORK_SEARCH_PATHS\=/Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos\ \ /Users/runner/work/soloq/soloq/ios
+    export FRAMEWORK_VERSION\=A
+    export FULL_PRODUCT_NAME\=SoloQ.app
+    export FUSE_BUILD_PHASES\=YES
+    export FUSE_BUILD_SCRIPT_PHASES\=NO
+    export GCC3_VERSION\=3.3
+    export GCC_DYNAMIC_NO_PIC\=NO
+    export GCC_INLINES_ARE_PRIVATE_EXTERN\=YES
+    export GCC_PFE_FILE_C_DIALECTS\=c\ objective-c\ c++\ objective-c++
+    export GCC_SYMBOLS_PRIVATE_EXTERN\=YES
+    export GCC_THUMB_SUPPORT\=YES
+    export GCC_TREAT_WARNINGS_AS_ERRORS\=NO
+    export GCC_VERSION\=com.apple.compilers.llvm.clang.1_0
+    export GCC_VERSION_IDENTIFIER\=com_apple_compilers_llvm_clang_1_0
+    export GCC_WARN_64_TO_32_BIT_CONVERSION\=NO
+    export GENERATED_MODULEMAP_DIR\=/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/GeneratedModuleMaps-iphoneos
+    export GENERATE_INFOPLIST_FILE\=YES
+    export GENERATE_INTERMEDIATE_TEXT_BASED_STUBS\=YES
+    export GENERATE_PKGINFO_FILE\=YES
+    export GENERATE_PRELINK_OBJECT_FILE\=NO
+    export GENERATE_PROFILING_CODE\=NO
+    export GENERATE_TEXT_BASED_STUBS\=NO
+    export GID\=20
+    export GROUP\=staff
+    export HEADERMAP_INCLUDES_FLAT_ENTRIES_FOR_TARGET_BEING_BUILT\=YES
+    export HEADERMAP_INCLUDES_FRAMEWORK_ENTRIES_FOR_ALL_PRODUCT_TYPES\=YES
+    export HEADERMAP_INCLUDES_FRAMEWORK_ENTRIES_FOR_TARGETS_NOT_BEING_BUILT\=YES
+    export HEADERMAP_INCLUDES_NONPUBLIC_NONPRIVATE_HEADERS\=YES
+    export HEADERMAP_INCLUDES_PROJECT_HEADERS\=YES
+    export HEADERMAP_USES_FRAMEWORK_PREFIX_ENTRIES\=YES
+    export HEADERMAP_USES_VFS\=NO
+    export HEADER_SEARCH_PATHS\=/Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/include\ \"/Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/Python.framework/Headers\"
+    export HOME\=/Users/runner
+    export HOST_ARCH\=arm64
+    export HOST_PLATFORM\=macosx
+    export ICONV\=/usr/bin/iconv
+    export IMPLICIT_DEPENDENCY_DOMAIN\=default
+    export INDEX_STORE_COMPRESS\=NO
+    export INDEX_STORE_ONLY_PROJECT_FILES\=NO
+    export INFOPLIST_ENABLE_CFBUNDLEICONS_MERGE\=YES
+    export INFOPLIST_EXPAND_BUILD_SETTINGS\=YES
+    export INFOPLIST_FILE\=Info.plist
+    export INFOPLIST_KEY_CFBundleDisplayName\=SoloQ
+    export INFOPLIST_KEY_LSApplicationCategoryType\=public.app-category.music
+    export INFOPLIST_KEY_UIApplicationSceneManifest_Generation\=YES
+    export INFOPLIST_KEY_UILaunchScreen_Generation\=YES
+    export INFOPLIST_KEY_UISupportedInterfaceOrientations\=UIInterfaceOrientationPortrait
+    export INFOPLIST_OUTPUT_FORMAT\=binary
+    export INFOPLIST_PATH\=SoloQ.app/Info.plist
+    export INFOPLIST_PREPROCESS\=NO
+    export INFOSTRINGS_PATH\=SoloQ.app/en.lproj/InfoPlist.strings
+    export INLINE_PRIVATE_FRAMEWORKS\=NO
+    export INSTALLAPI_IGNORE_SKIP_INSTALL\=YES
+    export INSTALLHDRS_COPY_PHASE\=NO
+    export INSTALLHDRS_SCRIPT_PHASE\=NO
+    export INSTALL_DIR\=/tmp/SoloQ.dst/Applications
+    export INSTALL_GROUP\=staff
+    export INSTALL_MODE_FLAG\=u+w,go-w,a+rX
+    export INSTALL_OWNER\=runner
+    export INSTALL_PATH\=/Applications
+    export INSTALL_ROOT\=/tmp/SoloQ.dst
+    export IPHONEOS_DEPLOYMENT_TARGET\=17.0
+    export IS_UNOPTIMIZED_BUILD\=NO
+    export JAVAC_DEFAULT_FLAGS\=-J-Xms64m\ -J-XX:NewSize\=4M\ -J-Dfile.encoding\=UTF8
+    export JAVA_APP_STUB\=/System/Library/Frameworks/JavaVM.framework/Resources/MacOS/JavaApplicationStub
+    export JAVA_ARCHIVE_CLASSES\=YES
+    export JAVA_ARCHIVE_TYPE\=JAR
+    export JAVA_COMPILER\=/usr/bin/javac
+    export JAVA_FOLDER_PATH\=SoloQ.app/Java
+    export JAVA_FRAMEWORK_RESOURCES_DIRS\=Resources
+    export JAVA_JAR_FLAGS\=cv
+    export JAVA_SOURCE_SUBDIR\=.
+    export JAVA_USE_DEPENDENCIES\=YES
+    export JAVA_ZIP_FLAGS\=-urg
+    export JIKES_DEFAULT_FLAGS\=+E\ +OLDCSO
+    export KASAN_CFLAGS_CLASSIC\=-DKASAN\=1\ -DKASAN_CLASSIC\=1\ -fsanitize\=address\ -mllvm\ -asan-globals-live-support\ -mllvm\ -asan-force-dynamic-shadow
+    export KASAN_CFLAGS_TBI\=-DKASAN\=1\ -DKASAN_TBI\=1\ -fsanitize\=kernel-hwaddress\ -mllvm\ -hwasan-recover\=0\ -mllvm\ -hwasan-instrument-atomics\=0\ -mllvm\ -hwasan-instrument-stack\=1\ -mllvm\ -hwasan-generate-tags-with-calls\=1\ -mllvm\ -hwasan-instrument-with-calls\=1\ -mllvm\ -hwasan-use-short-granules\=0\ -mllvm\ -hwasan-memory-access-callback-prefix\=__asan_
+    export KASAN_DEFAULT_CFLAGS\=-DKASAN\=1\ -DKASAN_CLASSIC\=1\ -fsanitize\=address\ -mllvm\ -asan-globals-live-support\ -mllvm\ -asan-force-dynamic-shadow
+    export KEEP_PRIVATE_EXTERNS\=NO
+    export LD_DEPENDENCY_INFO_FILE\=/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/undefined_arch/SoloQ_dependency_info.dat
+    export LD_EXPORT_SYMBOLS\=YES
+    export LD_GENERATE_MAP_FILE\=NO
+    export LD_MAP_FILE_PATH\=/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/SoloQ-LinkMap-normal-undefined_arch.txt
+    export LD_NO_PIE\=NO
+    export LD_QUOTE_LINKER_ARGUMENTS_FOR_COMPILER_DRIVER\=YES
+    export LD_RUNPATH_SEARCH_PATHS\=\ @executable_path/Frameworks
+    export LD_RUNPATH_SEARCH_PATHS_YES\=@loader_path/../Frameworks
+    export LD_SHARED_CACHE_ELIGIBLE\=Automatic
+    export LD_WARN_DUPLICATE_LIBRARIES\=NO
+    export LD_WARN_UNUSED_DYLIBS\=NO
+    export LEGACY_DEVELOPER_DIR\=/Applications/Xcode_26.6.app/Contents/PlugIns/Xcode3Core.ideplugin/Contents/SharedSupport/Developer
+    export LEX\=lex
+    export LIBRARY_DEXT_INSTALL_PATH\=/Library/DriverExtensions
+    export LIBRARY_FLAG_NOSPACE\=YES
+    export LIBRARY_FLAG_PREFIX\=-l
+    export LIBRARY_KEXT_INSTALL_PATH\=/Library/Extensions
+    export LIBRARY_SEARCH_PATHS\=/Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos\ 
+    export LINKER_DISPLAYS_MANGLED_NAMES\=NO
+    export LINK_FILE_LIST_normal_arm64\=/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ.LinkFileList
+    export LINK_OBJC_RUNTIME\=YES
+    export LINK_WITH_STANDARD_LIBRARIES\=YES
+    export LLVM_TARGET_TRIPLE_OS_VERSION\=ios17.0
+    export LLVM_TARGET_TRIPLE_VENDOR\=apple
+    export LM_AUX_CONST_METADATA_LIST_PATH_normal_arm64\=/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ.SwiftConstValuesFileList
+    export LOCALIZATION_EXPORT_SUPPORTED\=YES
+    export LOCALIZATION_PREFERS_STRING_CATALOGS\=NO
+    export LOCALIZED_RESOURCES_FOLDER_PATH\=SoloQ.app/en.lproj
+    export LOCALIZED_STRING_CODE_COMMENTS\=NO
+    export LOCALIZED_STRING_MACRO_NAMES\=NSLocalizedString\ CFCopyLocalizedString
+    export LOCALIZED_STRING_SWIFTUI_SUPPORT\=YES
+    export LOCAL_ADMIN_APPS_DIR\=/Applications/Utilities
+    export LOCAL_APPS_DIR\=/Applications
+    export LOCAL_DEVELOPER_DIR\=/Library/Developer
+    export LOCAL_LIBRARY_DIR\=/Library
+    export LOCROOT\=/Users/runner/work/soloq/soloq/ios
+    export LOCSYMROOT\=/Users/runner/work/soloq/soloq/ios
+    export MACH_O_TYPE\=mh_execute
+    export MAC_OS_X_PRODUCT_BUILD_VERSION\=25G342
+    export MAC_OS_X_VERSION_ACTUAL\=260703
+    export MAC_OS_X_VERSION_MAJOR\=260000
+    export MAC_OS_X_VERSION_MINOR\=260700
+    export MAKE_MERGEABLE\=NO
+    export MARKETING_VERSION\=1.6.0
+    export MERGEABLE_LIBRARY\=NO
+    export MERGED_BINARY_TYPE\=none
+    export MERGE_LINKED_LIBRARIES\=NO
+    export METAL_LIBRARY_FILE_BASE\=default
+    export METAL_LIBRARY_OUTPUT_DIR\=/Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app
+    export MODULES_FOLDER_PATH\=SoloQ.app/Modules
+    export MODULE_CACHE_DIR\=/Users/runner/work/soloq/soloq/build/ModuleCache.noindex
+    export NATIVE_ARCH\=arm64
+    export NATIVE_ARCH_32_BIT\=arm
+    export NATIVE_ARCH_64_BIT\=arm64
+    export NATIVE_ARCH_ACTUAL\=arm64
+    export NO_COMMON\=YES
+    export OBJECT_FILE_DIR\=/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects
+    export OBJECT_FILE_DIR_normal\=/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal
+    export OBJROOT\=/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex
+    export ONLY_ACTIVE_ARCH\=NO
+    export OS\=MACOS
+    export OSAC\=/usr/bin/osacompile
+    export PACKAGE_TYPE\=com.apple.package-type.wrapper.application
+    export PASCAL_STRINGS\=YES
+    export PATH\=/Applications/Xcode_26.6.app/Contents/SharedFrameworks/SwiftBuild.framework/Versions/A/PlugIns/SWBBuildService.bundle/Contents/PlugIns/SWBUniversalPlatformPlugin.bundle/Contents/Frameworks/SWBUniversalPlatform.framework/Resources:/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.bAZFjI/Metal.xctoolchain/usr/bin:/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.bAZFjI/Metal.xctoolchain/usr/local/bin:/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.bAZFjI/Metal.xctoolchain/usr/libexec:/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin:/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/local/bin:/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec:/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/usr/bin:/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/usr/local/bin:/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin:/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/local/bin:/Applications/Xcode_26.6.app/Contents/Developer/usr/bin:/Applications/Xcode_26.6.app/Contents/Developer/usr/local/bin:/Users/runner/hostedtoolcache/Python/3.14.11/arm64/bin:/Users/runner/hostedtoolcache/Python/3.14.11/arm64:/opt/homebrew/opt/rustup/bin:/opt/homebrew/lib/ruby/gems/3.4.0/bin:/opt/homebrew/opt/ruby@3.4/bin:/Users/runner/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/runner/.cargo/bin:/usr/local/opt/curl/bin:/usr/local/bin:/usr/local/sbin:/Users/runner/bin:/Users/runner/.yarn/bin:/Users/runner/Library/Android/sdk/tools:/Users/runner/Library/Android/sdk/platform-tools:/Library/Frameworks/Python.framework/Versions/Current/bin:/Library/Frameworks/Mono.framework/Versions/Current/Commands:/usr/bin:/bin:/usr/sbin:/sbin:/Users/runner/.dotnet/tools
+    export PATH_PREFIXES_EXCLUDED_FROM_HEADER_DEPENDENCIES\=/usr/include\ /usr/local/include\ /System/Library/Frameworks\ /System/Library/PrivateFrameworks\ /Applications/Xcode_26.6.app/Contents/Developer/Headers\ /Applications/Xcode_26.6.app/Contents/Developer/SDKs\ /Applications/Xcode_26.6.app/Contents/Developer/Platforms
+    export PBDEVELOPMENTPLIST_PATH\=SoloQ.app/pbdevelopment.plist
+    export PER_ARCH_MODULE_FILE_DIR\=/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/undefined_arch
+    export PER_ARCH_OBJECT_FILE_DIR\=/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/undefined_arch
+    export PER_VARIANT_OBJECT_FILE_DIR\=/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal
+    export PKGINFO_FILE_PATH\=/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/PkgInfo
+    export PKGINFO_PATH\=SoloQ.app/PkgInfo
+    export PLATFORM_DEVELOPER_APPLICATIONS_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Applications
+    export PLATFORM_DEVELOPER_BIN_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin
+    export PLATFORM_DEVELOPER_LIBRARY_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Library
+    export PLATFORM_DEVELOPER_SDK_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs
+    export PLATFORM_DEVELOPER_TOOLS_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Tools
+    export PLATFORM_DEVELOPER_USR_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr
+    export PLATFORM_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform
+    export PLATFORM_DISPLAY_NAME\=iOS
+    export PLATFORM_FAMILY_NAME\=iOS
+    export PLATFORM_NAME\=iphoneos
+    export PLATFORM_PREFERRED_ARCH\=arm64
+    export PLATFORM_PRODUCT_BUILD_VERSION\=23F81a
+    export PLATFORM_REQUIRES_SWIFT_AUTOLINK_EXTRACT\=NO
+    export PLATFORM_REQUIRES_SWIFT_MODULEWRAP\=NO
+    export PLATFORM_USES_DSYMS\=YES
+    export PLIST_FILE_OUTPUT_FORMAT\=binary
+    export PLUGINS_FOLDER_PATH\=SoloQ.app/PlugIns
+    export PRECOMPS_INCLUDE_HEADERS_FROM_BUILT_PRODUCTS_DIR\=YES
+    export PRECOMP_DESTINATION_DIR\=/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/PrefixHeaders
+    export PRIVATE_HEADERS_FOLDER_PATH\=SoloQ.app/PrivateHeaders
+    export PROCESSED_INFOPLIST_PATH\=/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/undefined_arch/Processed-Info.plist
+    export PRODUCT_BUNDLE_IDENTIFIER\=io.github.weix-xiew.soloq
+    export PRODUCT_BUNDLE_PACKAGE_TYPE\=APPL
+    export PRODUCT_MODULE_NAME\=SoloQ
+    export PRODUCT_NAME\=SoloQ
+    export PRODUCT_SETTINGS_PATH\=/Users/runner/work/soloq/soloq/ios/Info.plist
+    export PRODUCT_TYPE\=com.apple.product-type.application
+    export PROFILING_CODE\=NO
+    export PROJECT\=SoloQ
+    export PROJECT_DERIVED_FILE_DIR\=/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/DerivedSources
+    export PROJECT_DIR\=/Users/runner/work/soloq/soloq/ios
+    export PROJECT_FILE_PATH\=/Users/runner/work/soloq/soloq/ios/SoloQ.xcodeproj
+    export PROJECT_GUID\=6fd61b0115abe80364a3c42290fc2494
+    export PROJECT_NAME\=SoloQ
+    export PROJECT_TEMP_DIR\=/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build
+    export PROJECT_TEMP_ROOT\=/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex
+    export PROVISIONING_PROFILE_REQUIRED\=YES
+    export PROVISIONING_PROFILE_REQUIRED_YES_YES\=YES
+    export PROVISIONING_PROFILE_SUPPORTED\=YES
+    export PUBLIC_HEADERS_FOLDER_PATH\=SoloQ.app/Headers
+    export RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET\=15.0
+    export RECURSIVE_SEARCH_PATHS_FOLLOW_SYMLINKS\=YES
+    export REMOVE_CVS_FROM_RESOURCES\=YES
+    export REMOVE_GIT_FROM_RESOURCES\=YES
+    export REMOVE_HEADERS_FROM_EMBEDDED_BUNDLES\=YES
+    export REMOVE_HG_FROM_RESOURCES\=YES
+    export REMOVE_STATIC_EXECUTABLES_FROM_EMBEDDED_BUNDLES\=YES
+    export REMOVE_SVN_FROM_RESOURCES\=YES
+    export RESCHEDULE_INDEPENDENT_HEADERS_PHASES\=YES
+    export REZ_COLLECTOR_DIR\=/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/ResourceManagerResources
+    export REZ_OBJECTS_DIR\=/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/ResourceManagerResources/Objects
+    export REZ_SEARCH_PATHS\=/Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos\ 
+    export RPATH_ORIGIN\=@loader_path
+    export RUNTIME_EXCEPTION_ALLOW_DYLD_ENVIRONMENT_VARIABLES\=NO
+    export RUNTIME_EXCEPTION_ALLOW_JIT\=NO
+    export RUNTIME_EXCEPTION_ALLOW_UNSIGNED_EXECUTABLE_MEMORY\=NO
+    export RUNTIME_EXCEPTION_DEBUGGING_TOOL\=NO
+    export RUNTIME_EXCEPTION_DISABLE_EXECUTABLE_PAGE_PROTECTION\=NO
+    export RUNTIME_EXCEPTION_DISABLE_LIBRARY_VALIDATION\=NO
+    export SCANNING_PCM_KEEP_CACHE_DIRECTORY\=YES
+    export SCAN_ALL_SOURCE_FILES_FOR_INCLUDES\=NO
+    export SCRIPTS_FOLDER_PATH\=SoloQ.app/Scripts
+    export SCRIPT_INPUT_FILE_COUNT\=0
+    export SCRIPT_INPUT_FILE_LIST_COUNT\=0
+    export SCRIPT_OUTPUT_FILE_COUNT\=0
+    export SCRIPT_OUTPUT_FILE_LIST_COUNT\=0
+    export SDKROOT\=/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk
+    export SDK_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk
+    export SDK_DIR_iphoneos\=/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk
+    export SDK_DIR_iphoneos26_5\=/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk
+    export SDK_NAME\=iphoneos26.5
+    export SDK_NAMES\=iphoneos26.5
+    export SDK_PRODUCT_BUILD_VERSION\=23F81a
+    export SDK_STAT_CACHE_DIR\=/Users/runner/work/soloq/soloq/build
+    export SDK_STAT_CACHE_ENABLE\=YES
+    export SDK_STAT_CACHE_PATH\=/Users/runner/work/soloq/soloq/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache
+    export SDK_VERSION\=26.5
+    export SDK_VERSION_ACTUAL\=260500
+    export SDK_VERSION_MAJOR\=260000
+    export SDK_VERSION_MINOR\=260500
+    export SED\=/usr/bin/sed
+    export SEPARATE_STRIP\=NO
+    export SEPARATE_SYMBOL_EDIT\=NO
+    export SET_DIR_MODE_OWNER_GROUP\=YES
+    export SET_FILE_MODE_OWNER_GROUP\=NO
+    export SHALLOW_BUNDLE\=YES
+    export SHALLOW_BUNDLE_TRIPLE\=ios
+    export SHALLOW_BUNDLE_ios_macabi\=NO
+    export SHALLOW_BUNDLE_macos\=NO
+    export SHARED_DERIVED_FILE_DIR\=/Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/DerivedSources
+    export SHARED_FRAMEWORKS_FOLDER_PATH\=SoloQ.app/SharedFrameworks
+    export SHARED_PRECOMPS_DIR\=/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/PrecompiledHeaders
+    export SHARED_SUPPORT_FOLDER_PATH\=SoloQ.app/SharedSupport
+    export SKIP_INSTALL\=NO
+    export SKIP_MERGEABLE_LIBRARY_BUNDLE_HOOK\=NO
+    export SOURCE_ROOT\=/Users/runner/work/soloq/soloq/ios
+    export SRCROOT\=/Users/runner/work/soloq/soloq/ios
+    export STRINGSDATA_DIR\=/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/undefined_arch
+    export STRINGSDATA_ROOT\=/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build
+    export STRINGS_FILE_INFOPLIST_RENAME\=YES
+    export STRINGS_FILE_OUTPUT_ENCODING\=binary
+    export STRING_CATALOG_GENERATE_SYMBOLS\=NO
+    export STRIP_BITCODE_FROM_COPIED_FILES\=YES
+    export STRIP_INSTALLED_PRODUCT\=YES
+    export STRIP_STYLE\=all
+    export STRIP_SWIFT_SYMBOLS\=YES
+    export SUPPORTED_DEVICE_FAMILIES\=1,2
+    export SUPPORTED_PLATFORMS\=iphoneos\ iphonesimulator
+    export SUPPORTS_MACCATALYST\=NO
+    export SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD\=YES
+    export SUPPORTS_ON_DEMAND_RESOURCES\=YES
+    export SUPPORTS_TEXT_BASED_API\=NO
+    export SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD\=YES
+    export SUPPRESS_WARNINGS\=NO
+    export SWIFT_COMPILATION_MODE\=wholemodule
+    export SWIFT_EMIT_CONST_VALUE_PROTOCOLS\=AnyResolverProviding\ AppEntity\ AppEnum\ AppExtension\ AppIntent\ AppIntentsPackage\ AppShortcutProviding\ AppShortcutsProvider\ DynamicOptionsProvider\ EntityQuery\ ExtensionPointDefining\ IntentValueQuery\ Resolver\ TransientEntity\ _AssistantIntentsProvider\ _GenerativeFunctionExtractable\ _IntentValueRepresentable
+    export SWIFT_EMIT_LOC_STRINGS\=NO
+    export SWIFT_ENABLE_EXPLICIT_MODULES\=YES
+    export SWIFT_OBJC_BRIDGING_HEADER\=SoloQ/Python/Bridge.h
+    export SWIFT_PLATFORM_TARGET_PREFIX\=ios
+    export SWIFT_RESPONSE_FILE_PATH_normal_arm64\=/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ.SwiftFileList
+    export SWIFT_VERSION\=5.0
+    export SYMROOT\=/Users/runner/work/soloq/soloq/build/Build/Products
+    export SYSTEM_ADMIN_APPS_DIR\=/Applications/Utilities
+    export SYSTEM_APPS_DIR\=/Applications
+    export SYSTEM_CORE_SERVICES_DIR\=/System/Library/CoreServices
+    export SYSTEM_DEMOS_DIR\=/Applications/Extras
+    export SYSTEM_DEVELOPER_APPS_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Applications
+    export SYSTEM_DEVELOPER_BIN_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/usr/bin
+    export SYSTEM_DEVELOPER_DEMOS_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Applications/Utilities/Built\ Examples
+    export SYSTEM_DEVELOPER_DIR\=/Applications/Xcode_26.6.app/Contents/Developer
+    export SYSTEM_DEVELOPER_DOC_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/ADC\ Reference\ Library
+    export SYSTEM_DEVELOPER_GRAPHICS_TOOLS_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Applications/Graphics\ Tools
+    export SYSTEM_DEVELOPER_JAVA_TOOLS_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Applications/Java\ Tools
+    export SYSTEM_DEVELOPER_PERFORMANCE_TOOLS_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Applications/Performance\ Tools
+    export SYSTEM_DEVELOPER_RELEASENOTES_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/ADC\ Reference\ Library/releasenotes
+    export SYSTEM_DEVELOPER_TOOLS\=/Applications/Xcode_26.6.app/Contents/Developer/Tools
+    export SYSTEM_DEVELOPER_TOOLS_DOC_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/ADC\ Reference\ Library/documentation/DeveloperTools
+    export SYSTEM_DEVELOPER_TOOLS_RELEASENOTES_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/ADC\ Reference\ Library/releasenotes/DeveloperTools
+    export SYSTEM_DEVELOPER_USR_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/usr
+    export SYSTEM_DEVELOPER_UTILITIES_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Applications/Utilities
+    export SYSTEM_DEXT_INSTALL_PATH\=/System/Library/DriverExtensions
+    export SYSTEM_DOCUMENTATION_DIR\=/Library/Documentation
+    export SYSTEM_EXTENSIONS_FOLDER_PATH\=SoloQ.app/SystemExtensions
+    export SYSTEM_EXTENSIONS_FOLDER_PATH_SHALLOW_BUNDLE_NO\=SoloQ.app/Library/SystemExtensions
+    export SYSTEM_EXTENSIONS_FOLDER_PATH_SHALLOW_BUNDLE_YES\=SoloQ.app/SystemExtensions
+    export SYSTEM_KEXT_INSTALL_PATH\=/System/Library/Extensions
+    export SYSTEM_LIBRARY_DIR\=/System/Library
+    export TAPI_DEMANGLE\=YES
+    export TAPI_ENABLE_PROJECT_HEADERS\=NO
+    export TAPI_LANGUAGE\=objective-c
+    export TAPI_LANGUAGE_STANDARD\=compiler-default
+    export TAPI_USE_SRCROOT\=YES
+    export TAPI_VERIFY_MODE\=Pedantic
+    export TARGETED_DEVICE_FAMILY\=1
+    export TARGETNAME\=SoloQ
+    export TARGET_BUILD_DIR\=/Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos
+    export TARGET_NAME\=SoloQ
+    export TARGET_TEMP_DIR\=/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build
+    export TEMP_DIR\=/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build
+    export TEMP_FILES_DIR\=/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build
+    export TEMP_FILE_DIR\=/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build
+    export TEMP_ROOT\=/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex
+    export TEMP_SANDBOX_DIR\=/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/TemporaryTaskSandboxes
+    export TEST_FRAMEWORK_SEARCH_PATHS\=\ /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Library/Frameworks\ /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/Developer/Library/Frameworks
+    export TEST_LIBRARY_SEARCH_PATHS\=\ /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib
+    export TOOLCHAINS\=com.apple.dt.toolchain.Metal.32023.883\ com.apple.dt.toolchain.XcodeDefault
+    export TOOLCHAIN_DIR\=/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.bAZFjI/Metal.xctoolchain
+    export TOOLCHAIN_VERSION\=32023.883
+    export TREAT_MISSING_BASELINES_AS_TEST_FAILURES\=NO
+    export TREAT_MISSING_SCRIPT_PHASE_OUTPUTS_AS_ERRORS\=NO
+    export UID\=501
+    export UNINSTALLED_PRODUCTS_DIR\=/Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/UninstalledProducts
+    export UNLOCALIZED_RESOURCES_FOLDER_PATH\=SoloQ.app
+    export UNLOCALIZED_RESOURCES_FOLDER_PATH_SHALLOW_BUNDLE_NO\=SoloQ.app/Resources
+    export UNLOCALIZED_RESOURCES_FOLDER_PATH_SHALLOW_BUNDLE_YES\=SoloQ.app
+    export UNSTRIPPED_PRODUCT\=NO
+    export USER\=runner
+    export USER_APPS_DIR\=/Users/runner/Applications
+    export USER_LIBRARY_DIR\=/Users/runner/Library
+    export USE_DYNAMIC_NO_PIC\=YES
+    export USE_HEADERMAP\=YES
+    export USE_HEADER_SYMLINKS\=NO
+    export VALIDATE_DEVELOPMENT_ASSET_PATHS\=YES_ERROR
+    export VALIDATE_PRODUCT\=YES
+    export VALID_ARCHS\=arm64\ arm64e\ armv7\ armv7s
+    export VERBOSE_PBXCP\=NO
+    export VERSIONPLIST_PATH\=SoloQ.app/version.plist
+    export VERSION_INFO_BUILDER\=runner
+    export VERSION_INFO_FILE\=SoloQ_vers.c
+    export VERSION_INFO_STRING\=\"@\(\#\)PROGRAM:SoloQ\ \ PROJECT:SoloQ-18\"
+    export WORKSPACE_DIR\=/Users/runner/work/soloq/soloq/ios/SoloQ.xcodeproj
+    export WRAPPER_EXTENSION\=app
+    export WRAPPER_NAME\=SoloQ.app
+    export WRAPPER_SUFFIX\=.app
+    export WRAP_ASSET_PACKS_IN_SEPARATE_DIRECTORIES\=NO
+    export XCODE_APP_SUPPORT_DIR\=/Applications/Xcode_26.6.app/Contents/Developer/Library/Xcode
+    export XCODE_PRODUCT_BUILD_VERSION\=17F113
+    export XCODE_VERSION_ACTUAL\=2660
+    export XCODE_VERSION_MAJOR\=2600
+    export XCODE_VERSION_MINOR\=2660
+    export XPCSERVICES_FOLDER_PATH\=SoloQ.app/XPCServices
+    export YACC\=yacc
+    export _DISCOVER_COMMAND_LINE_LINKER_INPUTS\=YES
+    export _DISCOVER_COMMAND_LINE_LINKER_INPUTS_INCLUDE_WL\=YES
+    export _LD_MULTIARCH\=YES
+    export _WRAPPER_CONTENTS_DIR_SHALLOW_BUNDLE_NO\=/Contents
+    export _WRAPPER_PARENT_PATH_SHALLOW_BUNDLE_NO\=/..
+    export _WRAPPER_RESOURCES_DIR_SHALLOW_BUNDLE_NO\=/Resources
+    export __DIAGNOSE_DEPRECATED_ARCHS\=YES
+    export __IS_NOT_MACOS\=YES
+    export __IS_NOT_MACOS_macosx\=NO
+    export __IS_NOT_SIMULATOR\=YES
+    export __IS_NOT_SIMULATOR_simulator\=NO
+    export __ORIGINAL_SDK_DEFINED_LLVM_TARGET_TRIPLE_SYS\=ios
+    export arch\=undefined_arch
+    export variant\=normal
+    /bin/sh -c /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Script-A000000000000000000000D4.sh
+Installing Python modules for iOS Device
+Install Python python3.14 standard library extension modules...
+Creating framework for python/lib/python3.14/lib-dynload/_interpchannels.cpython-314-iphoneos.so
+Installing binary for Frameworks/_interpchannels.framework/_interpchannels
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_zstd.cpython-314-iphoneos.so
+Installing binary for Frameworks/_zstd.framework/_zstd
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_hashlib.cpython-314-iphoneos.so
+Installing binary for Frameworks/_hashlib.framework/_hashlib
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_testsinglephase.cpython-314-iphoneos.so
+Installing binary for Frameworks/_testsinglephase.framework/_testsinglephase
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_codecs_hk.cpython-314-iphoneos.so
+Installing binary for Frameworks/_codecs_hk.framework/_codecs_hk
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_testbuffer.cpython-314-iphoneos.so
+Installing binary for Frameworks/_testbuffer.framework/_testbuffer
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_csv.cpython-314-iphoneos.so
+Installing binary for Frameworks/_csv.framework/_csv
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_testinternalcapi.cpython-314-iphoneos.so
+Installing binary for Frameworks/_testinternalcapi.framework/_testinternalcapi
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_testlimitedcapi.cpython-314-iphoneos.so
+Installing binary for Frameworks/_testlimitedcapi.framework/_testlimitedcapi
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_testclinic.cpython-314-iphoneos.so
+Installing binary for Frameworks/_testclinic.framework/_testclinic
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_testclinic_limited.cpython-314-iphoneos.so
+Installing binary for Frameworks/_testclinic_limited.framework/_testclinic_limited
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_random.cpython-314-iphoneos.so
+Installing binary for Frameworks/_random.framework/_random
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_xxtestfuzz.cpython-314-iphoneos.so
+Installing binary for Frameworks/_xxtestfuzz.framework/_xxtestfuzz
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_testimportmultiple.cpython-314-iphoneos.so
+Installing binary for Frameworks/_testimportmultiple.framework/_testimportmultiple
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_sha2.cpython-314-iphoneos.so
+Installing binary for Frameworks/_sha2.framework/_sha2
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_uuid.cpython-314-iphoneos.so
+Installing binary for Frameworks/_uuid.framework/_uuid
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_codecs_cn.cpython-314-iphoneos.so
+Installing binary for Frameworks/_codecs_cn.framework/_codecs_cn
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_json.cpython-314-iphoneos.so
+Installing binary for Frameworks/_json.framework/_json
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/zlib.cpython-314-iphoneos.so
+Installing binary for Frameworks/zlib.framework/zlib
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_ctypes.cpython-314-iphoneos.so
+Installing binary for Frameworks/_ctypes.framework/_ctypes
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_elementtree.cpython-314-iphoneos.so
+Installing binary for Frameworks/_elementtree.framework/_elementtree
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_lzma.cpython-314-iphoneos.so
+Installing binary for Frameworks/_lzma.framework/_lzma
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_sha1.cpython-314-iphoneos.so
+Installing binary for Frameworks/_sha1.framework/_sha1
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_blake2.cpython-314-iphoneos.so
+Installing binary for Frameworks/_blake2.framework/_blake2
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_interpreters.cpython-314-iphoneos.so
+Installing binary for Frameworks/_interpreters.framework/_interpreters
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/pyexpat.cpython-314-iphoneos.so
+Installing binary for Frameworks/pyexpat.framework/pyexpat
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_struct.cpython-314-iphoneos.so
+Installing binary for Frameworks/_struct.framework/_struct
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_lsprof.cpython-314-iphoneos.so
+Installing binary for Frameworks/_lsprof.framework/_lsprof
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_codecs_jp.cpython-314-iphoneos.so
+Installing binary for Frameworks/_codecs_jp.framework/_codecs_jp
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_sqlite3.cpython-314-iphoneos.so
+Installing binary for Frameworks/_sqlite3.framework/_sqlite3
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_bz2.cpython-314-iphoneos.so
+Installing binary for Frameworks/_bz2.framework/_bz2
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/binascii.cpython-314-iphoneos.so
+Installing binary for Frameworks/binascii.framework/binascii
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_codecs_iso2022.cpython-314-iphoneos.so
+Installing binary for Frameworks/_codecs_iso2022.framework/_codecs_iso2022
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_statistics.cpython-314-iphoneos.so
+Installing binary for Frameworks/_statistics.framework/_statistics
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_socket.cpython-314-iphoneos.so
+Installing binary for Frameworks/_socket.framework/_socket
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/fcntl.cpython-314-iphoneos.so
+Installing binary for Frameworks/fcntl.framework/fcntl
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_ssl.cpython-314-iphoneos.so
+Installing binary for Frameworks/_ssl.framework/_ssl
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_sha3.cpython-314-iphoneos.so
+Installing binary for Frameworks/_sha3.framework/_sha3
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_multibytecodec.cpython-314-iphoneos.so
+Installing binary for Frameworks/_multibytecodec.framework/_multibytecodec
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/unicodedata.cpython-314-iphoneos.so
+Installing binary for Frameworks/unicodedata.framework/unicodedata
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/termios.cpython-314-iphoneos.so
+Installing binary for Frameworks/termios.framework/termios
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_bisect.cpython-314-iphoneos.so
+Installing binary for Frameworks/_bisect.framework/_bisect
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_hmac.cpython-314-iphoneos.so
+Installing binary for Frameworks/_hmac.framework/_hmac
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_ctypes_test.cpython-314-iphoneos.so
+Installing binary for Frameworks/_ctypes_test.framework/_ctypes_test
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_testcapi.cpython-314-iphoneos.so
+Installing binary for Frameworks/_testcapi.framework/_testcapi
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_remote_debugging.cpython-314-iphoneos.so
+Installing binary for Frameworks/_remote_debugging.framework/_remote_debugging
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_interpqueues.cpython-314-iphoneos.so
+Installing binary for Frameworks/_interpqueues.framework/_interpqueues
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/cmath.cpython-314-iphoneos.so
+Installing binary for Frameworks/cmath.framework/cmath
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/resource.cpython-314-iphoneos.so
+Installing binary for Frameworks/resource.framework/resource
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_testmultiphase.cpython-314-iphoneos.so
+Installing binary for Frameworks/_testmultiphase.framework/_testmultiphase
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/xxsubtype.cpython-314-iphoneos.so
+Installing binary for Frameworks/xxsubtype.framework/xxsubtype
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_pickle.cpython-314-iphoneos.so
+Installing binary for Frameworks/_pickle.framework/_pickle
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_zoneinfo.cpython-314-iphoneos.so
+Installing binary for Frameworks/_zoneinfo.framework/_zoneinfo
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/mmap.cpython-314-iphoneos.so
+Installing binary for Frameworks/mmap.framework/mmap
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_queue.cpython-314-iphoneos.so
+Installing binary for Frameworks/_queue.framework/_queue
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/select.cpython-314-iphoneos.so
+Installing binary for Frameworks/select.framework/select
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/array.cpython-314-iphoneos.so
+Installing binary for Frameworks/array.framework/array
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_decimal.cpython-314-iphoneos.so
+Installing binary for Frameworks/_decimal.framework/_decimal
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_heapq.cpython-314-iphoneos.so
+Installing binary for Frameworks/_heapq.framework/_heapq
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_codecs_tw.cpython-314-iphoneos.so
+Installing binary for Frameworks/_codecs_tw.framework/_codecs_tw
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_asyncio.cpython-314-iphoneos.so
+Installing binary for Frameworks/_asyncio.framework/_asyncio
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/math.cpython-314-iphoneos.so
+Installing binary for Frameworks/math.framework/math
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_dbm.cpython-314-iphoneos.so
+Installing binary for Frameworks/_dbm.framework/_dbm
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_md5.cpython-314-iphoneos.so
+Installing binary for Frameworks/_md5.framework/_md5
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/xxlimited_35.cpython-314-iphoneos.so
+Installing binary for Frameworks/xxlimited_35.framework/xxlimited_35
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/xxlimited.cpython-314-iphoneos.so
+Installing binary for Frameworks/xxlimited.framework/xxlimited
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/lib-dynload/_codecs_kr.cpython-314-iphoneos.so
+Installing binary for Frameworks/_codecs_kr.framework/_codecs_kr
+Signing framework as  (-)...
+Install Python python3.14 site-packages extension modules...
+Creating framework for python/lib/python3.14/site-packages/charset_normalizer/md.cpython-314-iphoneos.so
+Installing binary for Frameworks/charset_normalizer.md.framework/charset_normalizer.md
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/site-packages/charset_normalizer/cd.cpython-314-iphoneos.so
+Installing binary for Frameworks/charset_normalizer.cd.framework/charset_normalizer.cd
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/site-packages/PIL/_imagingmorph.cpython-314-iphoneos.so
+Installing binary for Frameworks/PIL._imagingmorph.framework/PIL._imagingmorph
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/site-packages/PIL/_imagingcms.cpython-314-iphoneos.so
+Installing binary for Frameworks/PIL._imagingcms.framework/PIL._imagingcms
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/site-packages/PIL/_webp.cpython-314-iphoneos.so
+Installing binary for Frameworks/PIL._webp.framework/PIL._webp
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/site-packages/PIL/_imaging.cpython-314-iphoneos.so
+Installing binary for Frameworks/PIL._imaging.framework/PIL._imaging
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/site-packages/PIL/_imagingmath.cpython-314-iphoneos.so
+Installing binary for Frameworks/PIL._imagingmath.framework/PIL._imagingmath
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/site-packages/PIL/_imagingft.cpython-314-iphoneos.so
+Installing binary for Frameworks/PIL._imagingft.framework/PIL._imagingft
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/site-packages/PIL/_imagingtk.cpython-314-iphoneos.so
+Installing binary for Frameworks/PIL._imagingtk.framework/PIL._imagingtk
+Signing framework as  (-)...
+Creating framework for python/lib/python3.14/site-packages/PIL/_avif.cpython-314-iphoneos.so
+Installing binary for Frameworks/PIL._avif.framework/PIL._avif
+Signing framework as  (-)...
+
+Copy /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app/Frameworks/Python.framework /Users/runner/work/soloq/soloq/ios/Python.xcframework/ios-arm64/Python.framework (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -bitcode-strip all -bitcode-strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip -resolve-src-symlinks -remove-static-executable /Users/runner/work/soloq/soloq/ios/Python.xcframework/ios-arm64/Python.framework /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app/Frameworks
+/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip /Users/runner/work/soloq/soloq/ios/Python.xcframework/ios-arm64/Python.framework/Python -r -o /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app/Frameworks/Python.framework/Python
+ProcessInfoPlistFile /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app/Info.plist /Users/runner/work/soloq/soloq/ios/Info.plist (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    builtin-infoPlistUtility /Users/runner/work/soloq/soloq/ios/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app/PkgInfo -expandbuildsettings -format binary -platform iphoneos -additionalcontentfile /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/assetcatalog_generated_info.plist -scanforprivacyfile /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app/Frameworks/Python.framework -requiredArchitecture arm64 -o /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app/Info.plist
+
+ExtractAppIntentsMetadata (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.bAZFjI/Metal.xctoolchain --module-name SoloQ --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 17.0 --bundle-identifier io.github.weix-xiew.soloq --output /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app --target-triple arm64-apple-ios17.0 --binary-file /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app/SoloQ --dependency-file /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ_dependency_info.dat --stringsdata-file /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ.SwiftFileList --metadata-file-list /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/SoloQ.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/SoloQ.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/Objects-normal/arm64/SoloQ.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-24 21:46:47.890 appintentsmetadataprocessor[3986:13716] Starting appintentsmetadataprocessor export
+2026-12-24 21:46:47.902 appintentsmetadataprocessor[3986:13716] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app/SoloQ --scan-folder /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app/Frameworks --scan-folder /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app/PlugIns --scan-folder /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app/SystemExtensions --scan-folder /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app/Extensions --platform iphoneos --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.bAZFjI/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+AppIntentsSSUTraining (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app/Info.plist --temp-dir-path /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/ssu --bundle-id io.github.weix-xiew.soloq --product-path /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app --extracted-metadata-path /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app/Metadata.appintents --metadata-file-list /Users/runner/work/soloq/soloq/build/Build/Intermediates.noindex/SoloQ.build/Release-iphoneos/SoloQ.build/SoloQ.DependencyMetadataFileList --source-file /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app/Info.plist --archive-ssu-assets
+2026-12-24 21:46:47.952 appintentsnltrainingprocessor[3991:13743] Parsing options for appintentsnltrainingprocessor
+2026-12-24 21:46:47.953 appintentsnltrainingprocessor[3991:13743] Starting AppIntents SSU YAML Generation
+2026-12-24 21:46:47.962 appintentsnltrainingprocessor[3991:13743] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app
+
+Validate /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    builtin-validationUtility /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app -validate-for-store -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app (in target 'SoloQ' from project 'SoloQ')
+    cd /Users/runner/work/soloq/soloq/ios
+    /usr/bin/touch -c /Users/runner/work/soloq/soloq/build/Build/Products/Release-iphoneos/SoloQ.app
+
+note: Run script build phase 'Python' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'SoloQ' from project 'SoloQ')
+** BUILD SUCCEEDED **
+
+4.0K	build/Build/Products/Release-iphoneos/SoloQ.app/Info.plist
+4.0K	build/Build/Products/Release-iphoneos/SoloQ.app/PkgInfo
+8.0K	build/Build/Products/Release-iphoneos/SoloQ.app/AppIcon60x60@2x.png
+8.0K	build/Build/Products/Release-iphoneos/SoloQ.app/AppIcon76x76@2x~ipad.png
+ 56K	build/Build/Products/Release-iphoneos/SoloQ.app/Assets.car
+6.0M	build/Build/Products/Release-iphoneos/SoloQ.app/SoloQ
+ 36M	build/Build/Products/Release-iphoneos/SoloQ.app/Frameworks
+ 71M	build/Build/Products/Release-iphoneos/SoloQ.app/python
