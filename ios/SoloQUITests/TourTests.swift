@@ -44,6 +44,7 @@ final class TourTests: XCTestCase {
         XCTAssertGreaterThan(position(), before, "The song doesn't move on")
 
         app.buttons["lyrics"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["lyrics-page"].waitForExistence(timeout: 15), "The lyrics didn't open")
         pause(6)
         shot("07-lyrics")
         pause(3)

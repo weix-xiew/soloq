@@ -38,6 +38,7 @@ struct NowPlayingView: View {
             .task(id: track.videoId) { await findLyrics(track) }
             .onAppear { showLyrics = prefs.openLyrics }
             .sheet(isPresented: $showQueue) { QueueView().tint(accent) }
+            .accessibilityElement(children: .contain) // otherwise every part of the page counts as modal
             .accessibilityAddTraits(.isModal)
             .accessibilityAction(.escape, close)
         }
@@ -53,6 +54,9 @@ struct NowPlayingView: View {
         }
         looking = false
     }
+
+    /// Also when they are still being looked for: they open as soon as they are found.
+    private var lyricsWanted: Bool { showLyrics && (lyrics != nil || looking) }
 
     private func close() { withAnimation(.smooth(duration: 0.34)) { open = false } }
 
@@ -130,10 +134,10 @@ struct NowPlayingView: View {
             transport(accent)
             HStack {
                 Button { showLyrics.toggle() } label: {
-                    Image(systemName: showLyrics && lyrics != nil ? "quote.bubble.fill" : "quote.bubble").frame(width: 44, height: 40)
-                        .foregroundStyle(showLyrics && lyrics != nil ? AnyShapeStyle(accent) : AnyShapeStyle(.primary))
+                    Image(systemName: lyricsWanted ? "quote.bubble.fill" : "quote.bubble").frame(width: 44, height: 40)
+                        .foregroundStyle(lyricsWanted ? AnyShapeStyle(accent) : AnyShapeStyle(.primary))
                 }
-                .disabled(lyrics == nil).opacity(lyrics == nil ? 0.3 : 1)
+                .disabled(lyrics == nil && !looking).opacity(lyrics == nil && !lyricsWanted ? 0.3 : 1)
                 .accessibilityLabel(lyrics != nil ? "Lyrics" : looking ? "Looking for lyrics" : "No lyrics for this song").accessibilityIdentifier("lyrics")
                 Spacer()
                 RoutePicker(color: UIColor(prefs.theme.textColor), active: UIColor(accent)).frame(width: 44, height: 40)
