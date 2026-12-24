@@ -171,6 +171,9 @@ function prime() {
   if (next?.online) prepare(next).catch(() => {});
 }
 
+/** The second that is heard right now, finer than `player.position`. Not reactive. */
+export const clock = () => engine.position;
+
 let following = false;
 
 /** Moves the position smoothly while the song plays, in steps that are too small to see. */

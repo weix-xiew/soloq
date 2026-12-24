@@ -1,6 +1,6 @@
 # SoloQ
 
-Hudobná appka pre Windows: vyhľadáš skladbu na YouTube Music a hneď si ju pustíš, alebo ju uložíš ako MP3 aj s metadátami a coverom a počúvaš bez internetu. Každý playlist má vlastné odporúčania a dá sa poslať kamarátovi. Klikni na skladbu v prehrávači a uvidíš jej text, ktorý ide spolu s hudbou. Farby rozhrania sa menia podľa coveru skladby, ktorá práve hrá, a celý vzhľad si upravíš v Settings.
+Hudobná appka pre Windows: vyhľadáš skladbu na YouTube Music a hneď si ju pustíš, alebo ju uložíš ako MP3 aj s metadátami a coverom a počúvaš bez internetu. Každý playlist má vlastné odporúčania a dá sa poslať kamarátovi. Klikni na skladbu v prehrávači a uvidíš jej text, ktorý sa slovo po slove rozsvecuje s hudbou. Farby rozhrania sa menia podľa coveru skladby, ktorá práve hrá, a celý vzhľad si upravíš v Settings.
 
 Bez účtu, bez reklám, bez telemetrie. Namiesto pribaleného prehliadača (Electron) používa WebView2, ktorý je súčasťou Windows 11.
 

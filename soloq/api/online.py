@@ -45,12 +45,16 @@ def routes(services: Services) -> list[Route]:
         return yt.songs([check.video_id(id) for id in ids])
 
     def lyrics(call: Call) -> dict[str, Any]:
-        title, artist = (" ".join(call.query.get(field, "").split())[: check.MAX_NAME] for field in ("title", "artist"))
+        title = " ".join(call.query.get("title", "").split())[: check.MAX_NAME]
         try:
             duration = float(call.query.get("duration", ""))
         except ValueError:
             duration = None
-        return services.lyrics.get(check.video_id(call.params["video_id"]), title, artist, duration)
+        video_id = check.video_id(call.params["video_id"])
+        artists = [" ".join(name.split())[: check.MAX_NAME] for name in call.query.get("artists", "").split("\n")[:6] if name.strip()]
+        if call.query.get("words"):
+            return services.lyrics.words(video_id, title, artists, duration)
+        return services.lyrics.get(video_id, title, artists, duration)
 
     def color(call: Call) -> dict[str, str | None]:
         return {"color": services.covers.color(check.name(call.query.get("url", ""), "The address", limit=2000))}

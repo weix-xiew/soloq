@@ -59,13 +59,21 @@ export const DEFAULT = {
   barCover: "still", // still | record
   buttons: BUTTONS,
   nowPlaying: "classic", // classic | centred | record | poster
+  nowSpin: true, // the cover turns like a record, in the classic and centred style
+  spinSeconds: 16, // one turn
   nowBackdrop: "cover", // cover | colour | aurora | plain
   lyrics: true, // on the page of the song
   lyricsSize: 100, // %
   lyricsAlign: "left", // left | centre
   lyricsFade: 38, // % visibility of the lines that are not sung now
+  lyricsWords: "sweep", // sweep | word | line: what lights up
+  lyricsScroll: "flow", // flow | smooth | jump
+  lyricsSpeed: 100, // %
+  lyricsBlur: 45, // % of 1px for every line further away
+  lyricsGrow: 104, // % size of the current line
 
   motion: "full", // full | reduced | off
+  pace: 100, // % speed of the animations
   css: "",
 };
 
@@ -142,12 +150,20 @@ const CHECKS = {
   barCover: oneOf("still", "record"),
   buttons: some(BUTTONS),
   nowPlaying: oneOf("classic", "centred", "record", "poster"),
+  nowSpin: boolean,
+  spinSeconds: number(4, 60),
   nowBackdrop: oneOf("cover", "colour", "aurora", "plain"),
   lyrics: boolean,
   lyricsSize: number(60, 170),
   lyricsAlign: oneOf("left", "centre"),
   lyricsFade: number(10, 100),
+  lyricsWords: oneOf("sweep", "word", "line"),
+  lyricsScroll: oneOf("flow", "smooth", "jump"),
+  lyricsSpeed: number(40, 200),
+  lyricsBlur: number(0, 150),
+  lyricsGrow: number(100, 115),
   motion: oneOf("full", "reduced", "off"),
+  pace: number(40, 200),
   css: (value) => (typeof value === "string" ? value.slice(0, MAX_CSS) : undefined),
 };
 

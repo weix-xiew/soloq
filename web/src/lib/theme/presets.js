@@ -15,7 +15,7 @@ export const PRESETS = [
     id: "oled",
     name: "Blackout",
     theme: {
-      background: "#000000", accent: "cover", text: "#f2f2f2", tinted: 0, depth: 0, glow: 0, round: 2, covers: "square",
+      background: "#000000", accent: "cover", text: "#f2f2f2", tinted: 0, depth: 0, glow: 0, round: 2, covers: "square", nowSpin: false,
       contrast: 60, nowBackdrop: "plain",
     },
   },
@@ -37,7 +37,7 @@ export const PRESETS = [
     id: "terminal",
     name: "Terminal",
     theme: {
-      background: "#060a07", accent: "#4be37a", text: "#c9f5d2", tinted: 40, depth: 40, glow: 0, round: 0, covers: "square",
+      background: "#060a07", accent: "#4be37a", text: "#c9f5d2", tinted: 40, depth: 40, glow: 0, round: 0, covers: "square", nowSpin: false,
       font: "Cascadia Mono", titleSize: 78, density: "compact", cards: 130, player: "top", motion: "off",
       columns: ["album", "added", "plays", "time"], nowBackdrop: "plain",
     },
@@ -106,7 +106,7 @@ export const PRESETS = [
     id: "mono",
     name: "Mono",
     theme: {
-      background: "#f4f4f2", accent: "#111111", text: "#111111", tinted: 0, depth: 30, glow: 0, round: 0, covers: "square",
+      background: "#f4f4f2", accent: "#111111", text: "#111111", tinted: 0, depth: 30, glow: 0, round: 0, covers: "square", nowSpin: false,
       controls: "square", borders: 220, cardStyle: "framed", rowLines: true, titleWeight: 780, titleSize: 118, barSize: 2,
       nowPlaying: "poster", nowBackdrop: "plain", contrast: 66,
     },
@@ -144,7 +144,7 @@ export const PRESETS = [
     theme: {
       background: "#0b0b12", accent: "#ffd23f", accent2: "#5b5bff", text: "#ffffff", tinted: 40, glow: 150, round: 12,
       controls: "round", wallpaper: "cover", wallBlur: 90, wallDim: 80, titleWeight: 780, barSize: 7, nowPlaying: "centred",
-      nowBackdrop: "cover", lyricsSize: 145, lyricsAlign: "centre", lyricsFade: 22, contrast: 64,
+      nowBackdrop: "cover", lyricsGrow: 108, lyricsBlur: 80, lyricsSize: 145, lyricsAlign: "centre", lyricsFade: 22, contrast: 64,
     },
   },
 ];
@@ -186,7 +186,11 @@ export function surprise(random = Math.random) {
     barCover: pick(random, "still", "still", "record"),
     rowLines: random() < 0.25,
     nowPlaying: pick(random, "classic", "centred", "record", "poster"),
+    nowSpin: random() < 0.5,
+    spinSeconds: between(random, 8, 24),
     nowBackdrop: pick(random, "cover", "colour", "aurora"),
+    lyricsWords: pick(random, "sweep", "sweep", "word"),
+    lyricsBlur: between(random, 0, 90),
     lyricsAlign: pick(random, "left", "left", "centre"),
   };
 }

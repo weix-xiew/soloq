@@ -6,6 +6,7 @@ yt_dlp is imported inside the functions: it is slow to load, and `updater.activa
 from __future__ import annotations
 
 import errno
+import json
 import re
 import time
 from collections.abc import Callable
@@ -70,6 +71,25 @@ def channel_id(address: str) -> str | None:
     """The UC... id behind /@name, /c/name or /user/name."""
     info = _look_up(f"https://www.youtube.com/{address}", {"extract_flat": True, "playlist_items": "0"})
     return info.get("channel_id")
+
+
+def captions(video_id: str) -> list[tuple[float, str]]:
+    """What YouTube itself heard in a video: every word with its second. Empty when it has nothing."""
+    import yt_dlp
+
+    try:
+        with yt_dlp.YoutubeDL({**_options(None), "skip_download": True, "retries": 1, "socket_timeout": 10}) as client:
+            info = client.extract_info(f"https://www.youtube.com/watch?v={video_id}", download=False, process=False)
+            tracks = info.get("automatic_captions") or {}
+            spoken = next((tracks[name] for name in tracks if name.endswith("-orig")), [])  # the others are translations
+            url = next((item["url"] for item in spoken if item.get("ext") == "json3"), None)
+            events = json.loads(client.urlopen(url).read()).get("events", []) if url else []
+    except Exception as error:
+        raise explain(error) from error
+    return [
+        ((event.get("tStartMs", 0) + part.get("tOffsetMs", 0)) / 1000, part["utf8"].strip())
+        for event in events for part in event.get("segs") or [] if part.get("utf8", "").strip()
+    ]  # fmt: skip
 
 
 def _look_up(url: str, extra: dict[str, Any]) -> dict[str, Any]:

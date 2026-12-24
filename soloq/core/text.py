@@ -15,7 +15,7 @@ _NOISE = re.compile(
 )
 # Bracketed text that does change the recording must survive the filter above.
 _VERSION = re.compile(
-    r"\b(live|remix|acoustic|cover|instrumental|karaoke|sped|slowed|nightcore|demo|edit|mix|version|remaster(?:ed)?)\b",
+    r"\b(live|remix|acoustic|cover|instrumental|karaoke|sped|slowed|nightcore|hardstyle|frenchcore|demo|edit|mix|version|remaster(?:ed)?)\b",
     re.IGNORECASE,
 )
 _FEAT = re.compile(r"\s*[\(\[]?\b(?:feat\.?|ft\.?|featuring)\s+[^\)\]]+[\)\]]?", re.IGNORECASE)
@@ -34,6 +34,18 @@ def clean_title(title: str) -> str:
 
     cleaned = _NOISE.sub(replace, title)
     return re.sub(r"\s{2,}", " ", cleaned).strip(" -–—|") or title.strip()
+
+
+def plain_title(title: str) -> str:
+    """Only the name of the song, in ordinary letters: no brackets, guests or fancy fonts."""
+    title = unicodedata.normalize("NFKC", title)
+    bare = _FEAT.sub("", re.sub(r"\s*[\(\[\{][^\)\]\}]*[\)\]\}]", " ", title))
+    return re.sub(r"\s{2,}", " ", bare).strip(" -–—|") or title.strip()
+
+
+def is_version(title: str) -> bool:
+    """Another take on a song, so its words fit but their times don't."""
+    return bool(_VERSION.search(unicodedata.normalize("NFKC", title)))
 
 
 def clean_channel(name: str) -> str:

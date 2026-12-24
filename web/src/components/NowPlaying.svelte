@@ -1,12 +1,15 @@
 <script>
   import { onMount } from "svelte";
-  import { fade } from "svelte/transition";
+  import { tick } from "svelte";
+  import { fade, fly, scale } from "svelte/transition";
   import { api } from "../lib/api.js";
   import { library } from "../lib/library.svelte.js";
   import { player } from "../lib/player.svelte.js";
   import { settings } from "../lib/settings.svelte.js";
   import { albumHref, artUrl, song } from "../lib/songs.svelte.js";
   import { change, look, ms } from "../lib/theme.svelte.js";
+  import { spring, SPRING } from "../lib/spring.js";
+  import { turning } from "../lib/spin.svelte.js";
   import { closeNowPlaying, openMenu, openNowPlaying, ui } from "../lib/ui.svelte.js";
   import ArtistLinks from "./ArtistLinks.svelte";
   import Cover from "./Cover.svelte";
@@ -30,6 +33,30 @@
   const href = $derived(track && albumHref(track));
   const album = $derived(track && (library.album(track.albumId) ?? (track.album && { title: track.album.name })));
   const next = $derived(player.upcoming.length ? song(player.upcoming[0].id) : null);
+
+  const record = $derived(style === "record" || (look.theme.nowSpin && style !== "poster"));
+
+  let screen = $state();
+  const places = () => [".art", ".text"].map((part) => screen.querySelector(part)).filter(Boolean);
+
+  /** When the lyrics come or go, the cover and the title travel to their new places instead of jumping there. */
+  $effect.pre(() => {
+    void singing;
+    void style;
+    if (!screen || look.theme.motion !== "full") return;
+    const before = places().map((element) => element.getBoundingClientRect());
+    tick().then(() => {
+      if (!screen) return;
+      places().forEach((element, i) => {
+        const now = element.getBoundingClientRect();
+        const was = before[i];
+        if (!now.width || !was?.width) return;
+        const size = element.matches(".art") ? was.width / now.width : 1;
+        const from = `translate(${was.left - now.left}px, ${was.top - now.top}px) scale(${size})`;
+        element.animate([{ transform: from, transformOrigin: "0 0" }, { transform: "none", transformOrigin: "0 0" }], { duration: ms(750), easing: SPRING });
+      });
+    });
+  });
 
   function wake() {
     idle = false;
@@ -59,7 +86,7 @@
 
 {#if track}
   <!-- svelte-ignore a11y_no_static_element_interactions -->
-  <div class={["screen", style, backdrop, { singing, idle: full && idle && player.playing, "dark-scene": ["cover", "colour"].includes(backdrop) && !look.colors.dark }]} transition:fade={{ duration: ms(220) }} onclick={follow} onpointermove={wake} onpointerdown={wake} onkeydown={wake}>
+  <div bind:this={screen} class={["screen", style, backdrop, { singing, idle: full && idle && player.playing, "dark-scene": ["cover", "colour"].includes(backdrop) && !look.colors.dark }]} in:fly={{ y: look.theme.motion === "full" ? 70 : 0, duration: ms(620), easing: spring }} out:fly={{ y: look.theme.motion === "full" ? 50 : 0, duration: ms(240) }} onclick={follow} onpointermove={wake} onpointerdown={wake} onkeydown={wake}>
     {#if backdrop === "cover"}
       {#key artUrl(track, 160)}
         <div class="wash" transition:fade={{ duration: ms(900) }} style:background-image={artUrl(track, 160) ? `url("${artUrl(track, 160)}")` : null}></div>
@@ -83,19 +110,21 @@
     <main>
       <div class="art">
         {#key track.id}
-          <div class={{ disc: style === "record", still: !player.playing }} in:fade={{ duration: ms(420) }} out:fade={{ duration: ms(320) }}>
-            <Cover src={artUrl(track)} radius={style === "record" ? "50%" : "var(--art-l)"} lazy={false} />
+          <div class="piece" class:resting={!player.playing} in:scale={{ start: 0.9, duration: ms(700), easing: spring }} out:fade={{ duration: ms(320) }}>
+            <div class={{ disc: record }} {@attach record && turning}>
+              <Cover src={artUrl(track)} radius={record ? "50%" : "var(--art-l)"} lazy={false} />
+            </div>
           </div>
         {/key}
       </div>
       {#key track.id}
-        <div class="text" in:fade={{ duration: ms(420), delay: ms(60) }}>
+        <div class="text" in:fly={{ y: look.theme.motion === "full" ? 18 : 0, duration: ms(620), delay: ms(70), easing: spring }}>
           <h1>{track.title}</h1>
           <p class="artist"><ArtistLinks {track} /></p>
           {#if album}<p class="album">{#if href}<a class="link" {href}>{album.title}</a>{:else}{album.title}{/if}{album.year ? `, ${album.year}` : ""}</p>{/if}
         </div>
       {/key}
-      {#if singing}<div class="words"><Lyrics {track} /></div>{/if}
+      {#if singing}<div class="words" in:fly={{ x: look.theme.motion === "full" ? 60 : 0, duration: ms(750), easing: spring }} out:fade={{ duration: ms(90) }}><Lyrics {track} /></div>{/if}
     </main>
 
     <div class="controls">
@@ -328,6 +357,17 @@
   .singing.poster .text {
     padding-left: clamp(28px, 3vw, 60px);
   }
+  /* the cover leans back while the music rests */
+  .piece {
+    transition: scale calc(700ms / var(--pace)) var(--spring);
+  }
+  .resting {
+    scale: 0.93;
+  }
+  .poster .piece {
+    display: grid;
+    scale: none;
+  }
   .disc {
     position: relative;
     display: grid;
@@ -335,10 +375,6 @@
     aspect-ratio: 1;
     border-radius: 50%;
     background: repeating-radial-gradient(circle, #111 0 2px, #1c1c1c 3px 4px);
-    animation: spin 14s linear infinite;
-  }
-  .disc.still {
-    animation-play-state: paused;
   }
   .disc > :global(.cover) {
     width: 62% !important;
@@ -351,14 +387,6 @@
     border-radius: 50%;
     background: #0b0b0b;
     box-shadow: 0 0 0 3px rgb(255 255 255 / 0.35);
-  }
-  @keyframes spin {
-    to {
-      transform: rotate(1turn);
-    }
-  }
-  :global([data-motion="reduced"]) .disc {
-    animation: none;
   }
   .text {
     padding-bottom: clamp(8px, 4vh, 52px);

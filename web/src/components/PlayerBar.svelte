@@ -3,6 +3,7 @@
   import { player } from "../lib/player.svelte.js";
   import { artUrl } from "../lib/songs.svelte.js";
   import { toggleLyrics } from "../lib/shortcuts.js";
+  import { turning } from "../lib/spin.svelte.js";
   import { look } from "../lib/theme.svelte.js";
   import { openMenu, openNowPlaying, toggleQueue, ui } from "../lib/ui.svelte.js";
   import ArtistLinks from "./ArtistLinks.svelte";
@@ -16,6 +17,7 @@
   import { songMenu } from "./menus.js";
 
   const track = $derived(player.current);
+  const record = $derived(look.theme.barCover === "record");
   const shown = (button) => look.theme.buttons.includes(button);
   const size = $derived(look.theme.density === "compact" ? 46 : look.theme.density === "roomy" ? 60 : 52);
 </script>
@@ -28,8 +30,8 @@
     {@attach draggable(() => (track && !track.online ? { type: "tracks", ids: [track.id], label: track.title } : null))}
   >
     {#if track}
-      <button class={["art", { spin: look.theme.barCover === "record", still: !player.playing }]} aria-label="Open the song" title="Open the song" onclick={() => openNowPlaying()}>
-        {#key artUrl(track, 120)}<Cover src={artUrl(track, 120)} size="{size}px" lazy={false} />{/key}
+      <button class="art" style:border-radius={record ? "50%" : null} aria-label="Open the song" title="Open the song" onclick={() => openNowPlaying()}>
+        <i class={["platter", { record }]} {@attach record && turning}>{#key artUrl(track, 120)}<Cover src={artUrl(track, 120)} size="{size}px" lazy={false} />{/key}</i>
         <span><Icon name="caret-up" size={18} /></span>
       </button>
       <div class="names">
@@ -99,31 +101,23 @@
   .art:hover span:last-child {
     opacity: 1;
   }
-  .spin {
+  .platter {
+    display: block;
+  }
+  .record {
+    position: relative;
     border-radius: 50%;
-    animation: spin 12s linear infinite;
   }
-  .spin.still {
-    animation-play-state: paused;
-  }
-  .spin > :global(.cover) {
+  .record > :global(.cover) {
     border-radius: 50% !important;
   }
-  .spin::after {
+  .record::after {
     content: "";
     position: absolute;
     inset: 41%;
     border-radius: 50%;
     background: var(--chrome);
     box-shadow: 0 0 0 1px rgb(0 0 0 / 0.4);
-  }
-  @keyframes spin {
-    to {
-      transform: rotate(1turn);
-    }
-  }
-  :global([data-motion="reduced"]) .spin {
-    animation: none;
   }
   .names {
     min-width: 0;

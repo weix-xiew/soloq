@@ -261,8 +261,11 @@ def test_songs_of_a_shared_playlist(client, services):
 
 
 def test_lyrics(client, services):
-    services.lyrics = type("Fake", (), {"get": staticmethod(lambda *asked: {"asked": asked})})
+    fake = {name: staticmethod(lambda *asked, name=name: {name: asked}) for name in ("get", "words")}
+    services.lyrics = type("Fake", (), fake)
     path = f"/api/lyrics/{'a' * 11}"
-    assert client.get(path, params={"title": " A  b", "artist": "C", "duration": "3.5"}).json() == {"asked": ["a" * 11, "A b", "C", 3.5]}
-    assert client.get(path).json() == {"asked": ["a" * 11, "", "", None]}
+    query = {"title": " A  b", "artists": "C\n D  e\n", "duration": "3.5"}
+    assert client.get(path, params=query).json() == {"get": ["a" * 11, "A b", ["C", "D e"], 3.5]}
+    assert client.get(path, params={**query, "words": "1"}).json() == {"words": ["a" * 11, "A b", ["C", "D e"], 3.5]}
+    assert client.get(path).json() == {"get": ["a" * 11, "", [], None]}
     refused(client.get("/api/lyrics/short"), "invalid", 400)

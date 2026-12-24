@@ -39,8 +39,10 @@
   --art-l: var(--r-x);
 
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --fast: 120ms;
-  --mid: 220ms;
+  --pace: 1; /* speed of the animations */
+  --spring: ease-out; /* the real one comes from spring.js */
+  --fast: calc(120ms / var(--pace));
+  --mid: calc(220ms / var(--pace));
 
   --gutter: 32px;
   --nav-row: 34px;
@@ -67,6 +69,18 @@
   line-height: 1.4;
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Numbers the browser can move smoothly from one value to another. */
+@property --lit {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+@property --rest {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
 }
 
 /* The scene is what a dark or light surface needs. Now playing uses the dark one on its darkened cover. */
@@ -252,7 +266,7 @@ button:disabled {
 
 .view {
   padding: 8px var(--gutter) 48px;
-  animation: enter 260ms var(--ease);
+  animation: enter calc(420ms / var(--pace)) var(--spring);
 }
 
 @keyframes enter {

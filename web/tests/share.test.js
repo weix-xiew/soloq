@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import "./setup.js";
-import { lineAt, saveShift, shiftOf } from "../src/lib/lyrics.js";
+import { lineAt, saveShift, shiftOf, sung, wordsOf } from "../src/lib/lyrics.js";
 import { parseRoute } from "../src/lib/routes.js";
 import { findShareCode, readShareCode, sharePath, toShareCode, youtubeLink } from "../src/lib/share.js";
 
@@ -45,4 +45,27 @@ test("moved lyrics are remembered for each song", () => {
   assert.deepEqual([shiftOf("a"), shiftOf("b")], [0.5, 15]);
   saveShift("a", 0);
   assert.equal(shiftOf("a"), 0);
+});
+
+test("words of a line follow each other and stay inside it", () => {
+  const lines = [[10, "hey beautiful world", 14, null], [15, "", null, null], [21, "a b", null, [[21, "a"], [22, "b"]]]];
+  const words = wordsOf(lines, 0);
+  assert.deepEqual(words.map((word) => word.text), ["hey", "beautiful", "world"]);
+  assert.equal(words[0].start, 10);
+  assert.ok(words.at(-1).end <= 14);
+  words.slice(1).forEach((word, i) => assert.equal(word.start, words[i].end));
+  assert.ok(words[1].end - words[1].start > words[0].end - words[0].start, "a longer word takes longer");
+  assert.deepEqual(wordsOf(lines, 1).map((dot) => [dot.start, dot.end]), [[15, 17], [17, 19], [19, 21]]);
+  const known = wordsOf(lines, 2);
+  assert.deepEqual([known[0].start, known[0].end, known[1].start], [21, 22, 22]);
+  assert.ok(known[1].end > 22 && known[1].end < 24);
+});
+
+test("a word fills from its beginning to its end", () => {
+  assert.deepEqual([0, 1, 2, 3, 9].map((at) => sung({ start: 1, end: 3 }, at)), [0, 0, 0.5, 1, 1]);
+});
+
+test("short lines don't stretch over a long pause", () => {
+  const [word] = wordsOf([[0, "hey"], [30, "you"]], 0);
+  assert.ok(word.end < 1);
 });

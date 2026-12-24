@@ -132,9 +132,39 @@ class YouTubeMusic:
             return None
         source = (raw.get("source") or "").removeprefix("Source: ") or "YouTube Music"
         if raw.get("hasTimestamps"):
-            lines = [[line.start_time / 1000, "" if line.text.strip() in ("♪", "") else line.text.strip()] for line in raw["lyrics"]]
+            lines = [
+                [line.start_time / 1000, "" if line.text.strip() in ("♪", "") else line.text.strip(), line.end_time / 1000 if line.end_time else None, None]
+                for line in raw["lyrics"]
+            ]
             return {"synced": True, "lines": lines, "source": source}
-        return {"synced": False, "lines": [[None, line.strip()] for line in raw["lyrics"].strip().splitlines()], "source": source}
+        return {"synced": False, "lines": [[None, line.strip(), None, None] for line in raw["lyrics"].strip().splitlines()], "source": source}
+
+    def recordings(self, title: str, artists: list[str]) -> list[Json]:
+        """Songs with this title by one of these artists: the same song from other albums and uploads."""
+        names = {text.key(name) for name in artists}
+        same = text.key(title)
+        found = self._search(f"{artists[0]} {title}", "songs", 20)
+        return [
+            track for track in found
+            if text.key(text.plain_title(track["title"])) == same and names & {text.key(artist["name"]) for artist in track["artists"]}
+        ]  # fmt: skip
+
+    def uploads(self, title: str, artists: list[str]) -> list[Json]:
+        """Videos of this song, whoever put them on YouTube."""
+
+        def load() -> list[Json]:
+            raw = self._ask(lambda client: client.search(f"{artists[0]} {title}", filter="videos", limit=20))
+            return [track for item in raw if (track := shapes.track(item))["videoId"]]
+
+        names = [f" {key} " for name in artists if (key := text.key(name))]
+        same = f" {text.key(title)} "
+        found = []
+        for track in self._cached(("uploads", title.casefold(), artists[0].casefold()), load):
+            said = f" {text.key(track['title'])} "
+            by = said + " ".join(f" {text.key(artist['name'])} " for artist in track["artists"])
+            if same in said and any(name in by for name in names):
+                found.append(track)
+        return found
 
     def radio(self, video_id: str, limit: int = 25) -> list[Json]:
         def load() -> list[Json]:

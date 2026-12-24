@@ -3,6 +3,7 @@ import { saveSettings, settings } from "./settings.svelte.js";
 import {
   BUNDLED_FONT, colors, difference, fontStack, fromCode, normalize, PERSONAL, ROWS, sameTheme, secondGlow, toCode, withPreset,
 } from "./theme/options.js";
+import { SPRING } from "./spring.js";
 import { PRESETS, surprise } from "./theme/presets.js";
 import { dismissToast, toast, toastError } from "./ui.svelte.js";
 
@@ -68,7 +69,7 @@ export const look = {
 };
 
 /** Milliseconds for an animation made in JavaScript; none when motion is turned off. */
-export const ms = (duration) => (theme.motion === "off" ? 0 : duration);
+export const ms = (duration) => (theme.motion === "off" ? 0 : (duration * 100) / theme.pace);
 
 function store(changes) {
   cache = { ...cache, ...changes };
@@ -109,7 +110,9 @@ function apply() {
   set("--depth", theme.depth / 100);
   set("--glow-alpha", Math.min(1, theme.glow / 100));
   set("--glow-extra", Math.max(0, theme.glow / 100 - 1));
+  set("--spring", SPRING);
   set("--glow-2", secondGlow(theme, palette.dark));
+  set("--pace", theme.pace / 100);
   set("--borders", theme.borders / 100);
   set("--pattern-alpha", theme.patternStrength / 100);
   set("--bar-size", `${theme.barSize}px`);

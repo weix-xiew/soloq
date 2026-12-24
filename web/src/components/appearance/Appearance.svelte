@@ -179,17 +179,25 @@
   <p class="quiet">Click the song in the player to open it.</p>
   <Choice title="Style" options={[["classic", "Classic"], ["centred", "Centred"], ["record", "Record"], ["poster", "Poster"]]} value={theme.nowPlaying} onselect={set("nowPlaying")} />
   <Choice title="Background" options={[["cover", "Blurred cover"], ["colour", "Colour"], ["aurora", "Moving lights"], ["plain", "Plain"]]} value={theme.nowBackdrop} onselect={set("nowBackdrop")} />
+  {#if theme.nowPlaying === "classic" || theme.nowPlaying === "centred"}<Toggle title="Cover turns like a record" value={theme.nowSpin} onselect={set("nowSpin")} />{/if}
+  {#if theme.nowPlaying === "record" || theme.barCover === "record" || (theme.nowSpin && theme.nowPlaying !== "poster")}<Range title="One turn takes" value={theme.spinSeconds} min={4} max={60} unit="s" onselect={set("spinSeconds")} />{/if}
   <Toggle title="Lyrics" value={theme.lyrics} onselect={set("lyrics")} />
   {#if theme.lyrics}
     <Range title="Size of the lyrics" value={theme.lyricsSize} min={60} max={170} step={5} onselect={set("lyricsSize")} />
     <Choice title="Lyrics start" options={[["left", "Left"], ["centre", "Centre"]]} value={theme.lyricsAlign} onselect={set("lyricsAlign")} />
     <Range title="Visibility of the other lines" value={theme.lyricsFade} min={10} onselect={set("lyricsFade")} />
+    <Choice title="What lights up" options={[["sweep", "Words, smoothly"], ["word", "Whole words"], ["line", "Whole line"]]} value={theme.lyricsWords} onselect={set("lyricsWords")} />
+    <Choice title="Lines move" options={[["flow", "One after another"], ["smooth", "Together"], ["jump", "At once"]]} value={theme.lyricsScroll} onselect={set("lyricsScroll")} />
+    <Range title="Speed of the lyrics" value={theme.lyricsSpeed} min={40} max={200} step={10} onselect={set("lyricsSpeed")} />
+    <Range title="Blur of the other lines" value={theme.lyricsBlur} max={150} step={5} onselect={set("lyricsBlur")} />
+    <Range title="Size of the current line" value={theme.lyricsGrow} min={100} max={115} onselect={set("lyricsGrow")} />
   {/if}
 </section>
 
 <section>
   <h2 class="heading">Motion</h2>
   <Choice title="Animations" options={[["full", "All"], ["reduced", "Fewer"], ["off", "None"]]} value={theme.motion} onselect={set("motion")} />
+  {#if theme.motion !== "off"}<Range title="Speed of animations" value={theme.pace} min={40} max={200} step={10} onselect={set("pace")} />{/if}
 </section>
 
 <section>
