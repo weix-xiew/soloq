@@ -1,9 +1,11 @@
 import AVFoundation
 import SwiftUI
 
-/// The first page: how to get the music here.
+/// How to get music here that is already on a computer.
 struct ConnectView: View {
     @Environment(Prefs.self) private var prefs
+    @Environment(Store.self) private var store
+    @Environment(\.dismiss) private var dismiss
     @State private var scanning = false
     @State private var wrong = false
 
@@ -12,8 +14,8 @@ struct ConnectView: View {
             VStack(spacing: 26) {
                 Mark().frame(width: 104, height: 104).padding(.top, 48)
                 VStack(spacing: 8) {
-                    Text("Your music, on your iPhone").font(.title.bold())
-                    Text("SoloQ copies the library from your computer. After that it plays anywhere, also without internet.")
+                    Text("Music from your computer").font(.title.bold())
+                    Text("If you use SoloQ on Windows, your songs and playlists can be copied here. The iPhone works without it, too.")
                         .quiet()
                 }
                 .multilineTextAlignment(.center)
@@ -35,6 +37,8 @@ struct ConnectView: View {
         .backdrop(prefs.theme.accent)
         .sheet(isPresented: $scanning) { ScanView() }
         .wrongCode($wrong)
+        .navigationBarTitleDisplayMode(.inline)
+        .onChange(of: store.connection) { if store.connection != nil { dismiss() } } // Home shows how far it is
     }
 
     private func step(_ number: Int, _ text: String) -> some View {

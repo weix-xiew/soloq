@@ -10,6 +10,23 @@ final class Prefs {
         var points: CGFloat { switch self { case .small: 23; case .medium: 28; case .large: 34 } }
     }
 
+    enum Font: String, CaseIterable, Identifiable {
+        case standard = "Standard", rounded = "Rounded", serif = "Serif", mono = "Typewriter"
+        var id: String { rawValue }
+        var design: SwiftUI.Font.Design { switch self { case .standard: .default; case .rounded: .rounded; case .serif: .serif; case .mono: .monospaced } }
+    }
+
+    /// What is behind the pages.
+    enum Behind: String, CaseIterable, Identifiable {
+        case plain = "Plain", glow = "Glow", cover = "Cover"
+        var id: String { rawValue }
+    }
+
+    enum Shelf: String, CaseIterable, Identifiable {
+        case shortcuts = "Playlists", played = "Recently played", recommended = "Recommended", added = "Recently added", most = "Most played"
+        var id: String { rawValue }
+    }
+
     var look: String { didSet { keep("look", look) } }
     var coverAccent: Bool { didSet { keep("coverAccent", coverAccent) } }
     var coverBackground: Bool { didSet { keep("coverBackground", coverBackground) } }
@@ -20,6 +37,20 @@ final class Prefs {
     var blurLyrics: Bool { didSet { keep("blurLyrics", blurLyrics) } }
     var lyricsSize: LyricsSize { didSet { keep("lyricsSize", lyricsSize.rawValue) } }
     var crossfade: Int { didSet { keep("crossfade", crossfade) } }
+    /// The user's own looks.
+    var looks: [Look] { didSet { keep("looks", (try? JSONEncoder().encode(looks)) ?? Data()) } }
+    var font: Font { didSet { keep("font", font.rawValue) } }
+    var behind: Behind { didSet { keep("behind", behind.rawValue) } }
+    var glow: Double { didSet { keep("glow", glow) } }
+    /// 0 for square covers and buttons, 1 is the standard.
+    var corners: Double { didSet { keep("corners", corners) } }
+    var turn: Double { didSet { keep("turn", turn) } }
+    var beams: Double { didSet { keep("beams", beams) } }
+    var centredLyrics: Bool { didSet { keep("centredLyrics", centredLyrics) } }
+    var glowingWords: Bool { didSet { keep("glowingWords", glowingWords) } }
+    var hiddenShelves: Set<String> { didSet { keep("hiddenShelves", Array(hiddenShelves)) } }
+    var startPage: String { didSet { keep("startPage", startPage) } }
+    var autoCopy: Bool { didSet { keep("autoCopy", autoCopy) } }
 
     init() {
         let saved = UserDefaults.standard
@@ -34,11 +65,33 @@ final class Prefs {
         blurLyrics = flag("blurLyrics", true)
         lyricsSize = LyricsSize(rawValue: saved.string(forKey: "lyricsSize") ?? "") ?? .medium
         crossfade = saved.object(forKey: "crossfade") as? Int ?? 4
+        looks = saved.data(forKey: "looks").flatMap { try? JSONDecoder().decode([Look].self, from: $0) } ?? []
+        font = Font(rawValue: saved.string(forKey: "font") ?? "") ?? .standard
+        behind = Behind(rawValue: saved.string(forKey: "behind") ?? "") ?? .glow
+        glow = saved.object(forKey: "glow") as? Double ?? 1
+        corners = saved.object(forKey: "corners") as? Double ?? 1
+        turn = saved.object(forKey: "turn") as? Double ?? 26
+        beams = saved.object(forKey: "beams") as? Double ?? 1
+        centredLyrics = flag("centredLyrics", false)
+        glowingWords = flag("glowingWords", true)
+        hiddenShelves = Set(saved.stringArray(forKey: "hiddenShelves") ?? [])
+        startPage = saved.string(forKey: "startPage") ?? "Home"
+        autoCopy = flag("autoCopy", true)
+    }
+
+    /// The standard look. Own looks, crossfade and copying aren't touched.
+    func reset() {
+        (look, font, behind) = (Look.all[0].id, .standard, .glow)
+        (coverAccent, coverBackground, round, spin, rays) = (true, true, true, true, true)
+        (openLyrics, blurLyrics, centredLyrics, glowingWords, lyricsSize) = (false, true, false, true, .medium)
+        (glow, corners, turn, beams) = (1, 1, 26, 1)
+        (hiddenShelves, startPage) = ([], "Home")
     }
 
     private func keep(_ name: String, _ value: Any) { UserDefaults.standard.set(value, forKey: name) }
 
-    var theme: Look { Look.all.first { $0.id == look } ?? Look.all[0] }
+    var theme: Look { (looks + Look.all).first { $0.id == look } ?? Look.all[0] }
+    func shows(_ shelf: Shelf) -> Bool { !hiddenShelves.contains(shelf.rawValue) }
 
     /// The colour of a song's cover, bright or dark enough for this look; the look's own colour without one.
     func accent(_ color: String?) -> Color {
@@ -48,11 +101,11 @@ final class Prefs {
 }
 
 /// Colours of the whole app; the same presets as in SoloQ on the computer.
-struct Look: Identifiable, Equatable {
-    let id: String
-    let background: String
-    let accent: String
-    let text: String
+struct Look: Identifiable, Equatable, Codable {
+    var id: String
+    var background: String
+    var accent: String
+    var text: String
     var light = false
 
     static let all = [
@@ -81,6 +134,12 @@ struct Look: Identifiable, Equatable {
             : Color(hue: hue, saturation: min(saturation, 0.72 - 0.25 * bluish), brightness: max(brightness, 0.92))
     }
 
+    /// How bright a colour looks, 0 to 1.
+    static func brightness(_ hex: String) -> Double {
+        let (r, g, b) = rgb(hex) ?? (0, 0, 0)
+        return 0.299 * r + 0.587 * g + 0.114 * b
+    }
+
     static func rgb(_ hex: String) -> (Double, Double, Double)? {
         guard hex.count == 7, hex.first == "#", let value = Int(hex.dropFirst(), radix: 16) else { return nil }
         return (Double(value >> 16) / 255, Double(value >> 8 & 255) / 255, Double(value & 255) / 255)
@@ -91,5 +150,12 @@ extension Color {
     init(hex: String) {
         let (r, g, b) = Look.rgb(hex) ?? (0.5, 0.5, 0.5)
         self.init(.sRGB, red: r, green: g, blue: b)
+    }
+
+    var hex: String {
+        var (r, g, b, a): (CGFloat, CGFloat, CGFloat, CGFloat) = (0, 0, 0, 0)
+        UIColor(self).getRed(&r, green: &g, blue: &b, alpha: &a)
+        func part(_ value: CGFloat) -> Int { Int((min(1, max(0, value)) * 255).rounded()) }
+        return String(format: "#%02x%02x%02x", part(r), part(g), part(b))
     }
 }

@@ -1,36 +1,40 @@
 import SwiftUI
 
 struct RootView: View {
-    enum Page: Hashable { case home, library, search, settings }
-
     @Environment(Store.self) private var store
     @Environment(Prefs.self) private var prefs
     @Environment(Player.self) private var player
-    @State private var page = Page.home
-    @State private var open = false
+    @Environment(Ui.self) private var ui
 
     var body: some View {
-        @Bindable var player = player
+        @Bindable var ui = ui
         let accent = prefs.accent(player.current?.color)
-        Group {
-            if store.connection == nil {
-                ConnectView()
-            } else {
-                TabView(selection: $page) {
-                    tab(.home, "Home", "house.fill") { HomeView(page: $page) }
-                    tab(.library, "Library", "square.stack.fill") { LibraryView() }
-                    tab(.search, "Search", "magnifyingglass") { SearchView() }
-                    tab(.settings, "Settings", "gearshape.fill") { SettingsView() }
-                }
-                .overlay {
-                    if open, player.current != nil {
-                        NowPlayingView(open: $open).transition(.move(edge: .bottom)).zIndex(1)
-                    }
+        TabView(selection: $ui.page) {
+            tab(.home, "house.fill") { HomeView() }
+            tab(.library, "square.stack.fill") { LibraryView() }
+            tab(.search, "magnifyingglass") { SearchView() }
+            tab(.settings, "gearshape.fill") { SettingsView() }
+        }
+        .overlay {
+            if ui.playerOpen, player.current != nil {
+                NowPlayingView(open: $ui.playerOpen).transition(.move(edge: .bottom)).zIndex(1)
+            }
+        }
+        .overlay(alignment: .top) { NoticeView() }
+        .sheet(item: $ui.sheet) { sheet in
+            Group {
+                switch sheet {
+                case .add(let tracks): AddSheet(tracks: tracks)
+                case .edit(let track): EditSheet(track: track)
+                case .newPlaylist(let tracks): NewPlaylistSheet(tracks: tracks)
+                case .arrange(let playlist): ArrangeSheet(playlist: playlist)
                 }
             }
+            .tint(accent).foregroundStyle(prefs.theme.textColor).fontDesign(prefs.font.design)
         }
         .tint(accent)
         .foregroundStyle(prefs.theme.textColor)
+        .fontDesign(prefs.font.design)
         .background(prefs.theme.backgroundColor.ignoresSafeArea())
         .animation(.smooth(duration: 0.6), value: accent)
         .alert("Can't play", isPresented: .init(get: { player.problem != nil }, set: { if !$0 { player.problem = nil } })) {
@@ -38,27 +42,75 @@ struct RootView: View {
         } message: {
             Text(player.problem ?? "")
         }
-        .onChange(of: player.current == nil) { _, nothing in if nothing { open = false } }
+        .alert(ui.question?.title ?? "", isPresented: .init(get: { ui.question != nil }, set: { if !$0 { ui.question = nil } }), presenting: ui.question) { question in
+            Button(question.button, role: question.destructive ? .destructive : nil, action: question.action)
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text($0.text)
+        }
+        .onChange(of: player.current == nil) { _, nothing in if nothing { ui.playerOpen = false } }
     }
 
-    private func tab(_ page: Page, _ title: String, _ icon: String, @ViewBuilder content: () -> some View) -> some View {
-        NavigationStack {
+    private func tab(_ page: Ui.Page, _ icon: String, @ViewBuilder content: () -> some View) -> some View {
+        NavigationStack(path: ui.path(page)) {
             content()
                 .navigationDestination(for: Playlist.self) { PlaylistView(id: $0.id) }
                 .navigationDestination(for: Album.self) { AlbumView(album: $0) }
                 .navigationDestination(for: Artist.self) { ArtistView(artist: $0) }
-                .navigationDestination(for: LikedSongs.self) { _ in LikedView() }
+                .navigationDestination(for: Ui.Online.self) { page in
+                    switch page {
+                    case .artist(let id): OnlineArtistView(id: id)
+                    default: OnlineListView(page: page)
+                    }
+                }
+                .navigationDestination(for: Ui.Place.self) { place in
+                    switch place {
+                    case .liked: LikedView()
+                    case .downloads: DownloadsView()
+                    case .look: LookView()
+                    case .computer: ConnectView()
+                    }
+                }
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            if player.current != nil { MiniPlayer { withAnimation(.smooth(duration: 0.38)) { open = true } } }
+            if player.current != nil { MiniPlayer { withAnimation(.smooth(duration: 0.38)) { ui.playerOpen = true } } }
         }
-        .tabItem { Label(title, systemImage: icon) }
+        .tabItem { Label(page.rawValue, systemImage: icon) }
+        .badge(page == .library ? store.activeJobs.count : 0)
         .tag(page)
     }
 }
 
-/// Stands for the page of liked songs in links.
-struct LikedSongs: Hashable {}
+/// A short message that goes away by itself.
+struct NoticeView: View {
+    @Environment(Ui.self) private var ui
+    @Environment(Prefs.self) private var prefs
+
+    var body: some View {
+        if let notice = ui.notice {
+            HStack(spacing: 14) {
+                Text(notice.text).font(.subheadline.weight(.medium)).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("notice")
+                if let button = notice.button {
+                    Button(button) {
+                        ui.notice = nil
+                        notice.action?()
+                    }
+                    .font(.subheadline.bold()).foregroundStyle(.tint)
+                }
+            }
+            .padding(.horizontal, 18).padding(.vertical, 12)
+            .background(.ultraThickMaterial, in: .rect(cornerRadius: 22, style: .continuous))
+            .shadow(color: .black.opacity(0.3), radius: 16, y: 6)
+            .padding(.horizontal, 20).padding(.top, 6)
+            .onTapGesture { withAnimation(.snappy) { ui.notice = nil } }
+            .transition(.move(edge: .top).combined(with: .opacity))
+            .task(id: notice.id) {
+                try? await Task.sleep(for: .seconds(notice.button == nil ? 2.8 : 7))
+                if !Task.isCancelled { withAnimation(.snappy) { ui.notice = nil } }
+            }
+        }
+    }
+}
 
 struct MiniPlayer: View {
     @Environment(Player.self) private var player
@@ -76,8 +128,12 @@ struct MiniPlayer: View {
                 }
                 Spacer(minLength: 0)
                 Button(action: player.toggle) {
-                    Image(systemName: player.playing ? "pause.fill" : "play.fill").font(.title3).frame(width: 40, height: 44)
-                        .contentTransition(.symbolEffect(.replace))
+                    if player.waiting, player.playing {
+                        ProgressView().frame(width: 40, height: 44)
+                    } else {
+                        Image(systemName: player.playing ? "pause.fill" : "play.fill").font(.title3).frame(width: 40, height: 44)
+                            .contentTransition(.symbolEffect(.replace))
+                    }
                 }
                 .accessibilityLabel(player.playing ? "Pause" : "Play")
                 .accessibilityIdentifier("mini-toggle")
@@ -89,11 +145,11 @@ struct MiniPlayer: View {
             .buttonStyle(.plain)
             .padding(.leading, 8).padding(.trailing, 6).padding(.vertical, 7)
             .background {
-                RoundedRectangle(cornerRadius: 16, style: .continuous).fill(.ultraThinMaterial)
-                RoundedRectangle(cornerRadius: 16, style: .continuous).fill(accent.opacity(0.14))
+                RoundedRectangle(cornerRadius: 16 * min(1.4, prefs.corners), style: .continuous).fill(.ultraThinMaterial)
+                RoundedRectangle(cornerRadius: 16 * min(1.4, prefs.corners), style: .continuous).fill(accent.opacity(0.14))
             }
             .overlay(alignment: .bottom) { progress(accent) }
-            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: 16 * min(1.4, prefs.corners), style: .continuous))
             .shadow(color: .black.opacity(0.25), radius: 12, y: 4)
             .contentShape(Rectangle())
             .onTapGesture(perform: open)

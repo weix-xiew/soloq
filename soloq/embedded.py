@@ -99,12 +99,14 @@ class Core:
 
 
 _core: Core | None = None
+_starting = threading.Lock()
 
 
 def start(folder: bytes) -> bytes:
     global _core
-    if _core is None:
-        _core = Core(Path(folder.decode()))
+    with _starting:
+        if _core is None:
+            _core = Core(Path(folder.decode()))
     return b""
 
 

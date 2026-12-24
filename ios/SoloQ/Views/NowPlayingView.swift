@@ -6,11 +6,13 @@ struct NowPlayingView: View {
     @Environment(Store.self) private var store
     @Environment(Player.self) private var player
     @Environment(Prefs.self) private var prefs
+    @Environment(Ui.self) private var ui
     @Binding var open: Bool
     @State private var drag: CGFloat = 0
     @State private var showLyrics = false
     @State private var showQueue = false
     @State private var lyrics: Lyrics?
+    @State private var looking = false
 
     var body: some View {
         if let track = player.current {
@@ -19,7 +21,7 @@ struct NowPlayingView: View {
                 header(track)
                 ZStack {
                     if showLyrics, let lyrics {
-                        LyricsView(lyrics: lyrics, accent: accent).id(track.id).transition(.opacity.combined(with: .scale(0.97)))
+                        LyricsView(lyrics: lyrics, accent: accent).id("\(track.videoId) \(lyrics.exact == true)").transition(.opacity.combined(with: .scale(0.97)))
                     } else {
                         Disc(track: track, accent: accent).padding(.horizontal, 34).transition(.opacity.combined(with: .scale(0.92)))
                     }
@@ -33,12 +35,23 @@ struct NowPlayingView: View {
             .gesture(swipeDown)
             .tint(accent)
             .animation(.smooth(duration: 0.4), value: showLyrics)
-            .task(id: track.id) { lyrics = store.lyrics(track.id) }
+            .task(id: track.videoId) { await findLyrics(track) }
             .onAppear { showLyrics = prefs.openLyrics }
             .sheet(isPresented: $showQueue) { QueueView().tint(accent) }
             .accessibilityAddTraits(.isModal)
             .accessibilityAction(.escape, close)
         }
+    }
+
+    /// First the lyrics, then the same ones with the time of every word, which take longer to find.
+    private func findLyrics(_ track: Track) async {
+        (lyrics, looking) = (nil, true)
+        for words in [false, true] {
+            let found = try? await store.lyrics(track, words: words)
+            if Task.isCancelled { return }
+            if let found, !found.isEmpty { withAnimation(.smooth) { lyrics = found } }
+        }
+        looking = false
     }
 
     private func close() { withAnimation(.smooth(duration: 0.34)) { open = false } }
@@ -102,16 +115,16 @@ struct NowPlayingView: View {
             HStack(spacing: 14) {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(track.title).font(.title2.bold()).lineLimit(1).accessibilityIdentifier("song-title")
-                    Text(track.artist).font(.body).quiet().lineLimit(1)
+                    Button { goToArtist(track) } label: { Text(track.artist).font(.body).quiet().lineLimit(1) }
                 }
                 Spacer(minLength: 0)
                 let liked = store.isLiked(track.id)
-                Button { store.like(track.id, !liked) } label: {
+                if track.online { DownloadMark(track: track, size: 25) } else { Button { store.like(track.id, !liked) } label: {
                     Image(systemName: liked ? "heart.fill" : "heart").font(.title2).symbolEffect(.bounce, value: liked)
                         .foregroundStyle(liked ? AnyShapeStyle(accent) : AnyShapeStyle(.primary)).frame(width: 44, height: 44)
                 }
                 .accessibilityLabel(liked ? "Remove from liked" : "Like").accessibilityIdentifier("like")
-                .sensoryFeedback(.impact(weight: .light), trigger: liked)
+                .sensoryFeedback(.impact(weight: .light), trigger: liked) }
             }
             Scrubber(accent: accent)
             transport(accent)
@@ -121,7 +134,7 @@ struct NowPlayingView: View {
                         .foregroundStyle(showLyrics && lyrics != nil ? AnyShapeStyle(accent) : AnyShapeStyle(.primary))
                 }
                 .disabled(lyrics == nil).opacity(lyrics == nil ? 0.3 : 1)
-                .accessibilityLabel(lyrics == nil ? "No lyrics for this song" : "Lyrics").accessibilityIdentifier("lyrics")
+                .accessibilityLabel(lyrics != nil ? "Lyrics" : looking ? "Looking for lyrics" : "No lyrics for this song").accessibilityIdentifier("lyrics")
                 Spacer()
                 RoutePicker(color: UIColor(prefs.theme.textColor), active: UIColor(accent)).frame(width: 44, height: 40)
                 Spacer()
@@ -134,6 +147,10 @@ struct NowPlayingView: View {
         .padding(.horizontal, 26).padding(.bottom, 8)
     }
 
+    private func goToArtist(_ track: Track) {
+        if let artist = track.artistIds.first.flatMap(store.artist) { ui.go(artist) } else if let id = store.song(track.id)?.artists.first?.id { ui.go(Ui.Online.artist(id)) }
+    }
+
     private func transport(_ accent: Color) -> some View {
         HStack {
             Button(action: player.toggleShuffle) {
@@ -144,8 +161,14 @@ struct NowPlayingView: View {
             Button(action: player.previous) { Image(systemName: "backward.fill").font(.title).frame(width: 60, height: 60) }.accessibilityLabel("Previous song")
             Spacer()
             Button(action: player.toggle) {
-                Image(systemName: player.playing ? "pause.fill" : "play.fill").font(.system(size: 30, weight: .bold))
-                    .contentTransition(.symbolEffect(.replace))
+                Group {
+                    if player.waiting, player.playing {
+                        ProgressView().controlSize(.large).tint(prefs.theme.light ? .white : prefs.theme.backgroundColor)
+                    } else {
+                        Image(systemName: player.playing ? "pause.fill" : "play.fill").font(.system(size: 30, weight: .bold))
+                            .contentTransition(.symbolEffect(.replace))
+                    }
+                }
                     .foregroundStyle(prefs.theme.light ? .white : prefs.theme.backgroundColor)
                     .frame(width: 74, height: 74).background(accent, in: .circle)
             }
@@ -178,9 +201,9 @@ struct Disc: View {
             ZStack {
                 if prefs.rays { Rays(round: prefs.round, color: accent).frame(width: side * 1.6, height: side * 1.6) }
                 TimelineView(.animation(paused: !player.playing || !turns)) { _ in
-                    CoverView(id: track.cover, color: track.color, radius: prefs.round ? side / 2 : 20)
+                    CoverView(id: track.cover, color: track.color, radius: prefs.round ? max(61, side / 2) : 20)
                         .frame(width: side, height: side)
-                        .rotationEffect(.degrees(turns ? (player.moment * 14).truncatingRemainder(dividingBy: 360) : 0))
+                        .rotationEffect(.degrees(turns ? (player.moment * 360 / max(2, prefs.turn)).truncatingRemainder(dividingBy: 360) : 0))
                 }
                 .shadow(color: .black.opacity(0.4), radius: 28, y: 14)
                 .scaleEffect(player.playing ? 1 : 0.95)
@@ -201,6 +224,7 @@ struct Rays: View {
     }
 
     @Environment(Player.self) private var player
+    @Environment(Prefs.self) private var prefs
     @State private var levels = Levels()
     @State private var still = true
     let round: Bool
@@ -213,7 +237,7 @@ struct Rays: View {
                 let cover = size.width / 1.6
                 for i in 0..<Spectrum.count {
                     let (from, way) = Rays.place((Double(i) + 0.5) / Double(Spectrum.count), round)
-                    let long = 0.004 + levels.values[i] * 0.15
+                    let long = 0.004 + levels.values[i] * 0.15 * prefs.beams
                     var path = Path()
                     for side in [1.0, -1.0] {
                         let point = { (out: Double) in
@@ -324,7 +348,7 @@ struct QueueView: View {
                 }
                 Section("Next") {
                     ForEach(player.upcoming) { entry in
-                        if let track = store.byId[entry.track] {
+                        if let track = store.track(entry.track) {
                             Button { player.jump(to: entry) } label: { row(track) }.buttonStyle(.plain)
                         }
                     }

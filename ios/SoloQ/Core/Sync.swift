@@ -2,7 +2,7 @@ import Foundation
 import Observation
 import UIKit
 
-/// Copies the library from the computer. A copy that was interrupted continues where it ended.
+/// Copies music from the computer, for those who have SoloQ there, too. A copy that was interrupted continues where it ended.
 @MainActor @Observable
 final class Sync {
     enum Stage: Equatable {
@@ -17,6 +17,7 @@ final class Sync {
     private(set) var stage = Stage.idle
     private let store: Store
     @ObservationIgnored private var task: Task<Void, Never>?
+    @ObservationIgnored private var again = false
 
     init(_ store: Store) {
         self.store = store
@@ -39,8 +40,10 @@ final class Sync {
         return true
     }
 
-    func start(quiet: Bool = false, patience: TimeInterval = 0) {
+    /// `again` also brings back songs that were deleted here.
+    func start(quiet: Bool = false, patience: TimeInterval = 0, again: Bool = false) {
         guard let connection = store.connection else { return }
+        self.again = again
         task?.cancel()
         if !quiet { stage = .connecting } // at once, so that `startIfDue` leaves this one alone
         task = Task { await run(connection, quiet: quiet, patience: patience) }
@@ -53,7 +56,7 @@ final class Sync {
 
     /// When the app opens: brings news if the computer happens to be near, and says nothing if it isn't.
     func startIfDue() {
-        guard !running, !store.rests, store.connection != nil, Date.now.timeIntervalSince(store.synced ?? .distantPast) > 1800 else { return }
+        guard !running, store.connection != nil, Date.now.timeIntervalSince(store.synced ?? .distantPast) > 1800 else { return }
         start(quiet: true)
     }
 
@@ -68,7 +71,7 @@ final class Sync {
             let computer = try await find(connection, patience: patience)
             let (added, missing) = try await copy(from: computer)
             try Task.checkCancellation()
-            store.finished()
+            store.finishedCopying()
             stage = quiet && added == 0 ? .idle : .done(added: added, missing: missing)
         } catch {
             log.error("Copying ended: \(String(describing: error), privacy: .public)")
@@ -88,91 +91,41 @@ final class Sync {
         }
     }
 
+    private struct List: Decodable {
+        struct Song: Decodable {
+            let id: Int
+            let videoId: String
+        }
+
+        let name: String
+        let hosts: [String]
+        let port: Int
+        let tracks: [Song]
+    }
+
     private func copy(from computer: Computer) async throws -> (added: Int, missing: Int) {
+        try await Engine.start()
+        var data = try await computer.data("/phone/library")
+        let list = try JSONDecoder().decode(List.self, from: data)
+        if var connection = store.connection {
+            (connection.name, connection.hosts, connection.port) = (list.name, list.hosts, list.port)
+            store.connect(connection)
+        }
         let changes = store.changes
-        if !changes.isEmpty {
-            try await computer.post("/phone/changes", JSONEncoder().encode(changes))
+        if !changes.isEmpty { // the computer has numbers of its own for the songs
+            let ids = Dictionary(list.tracks.map { ($0.videoId, $0.id) }, uniquingKeysWith: { $1 })
+            let likes = Dictionary(changes.likes.compactMap { video, liked in ids[video].map { (String($0), liked) } }, uniquingKeysWith: { $1 })
+            let plays = changes.plays.compactMap { play in ids[play.video].map { [$0, play.at] } }
+            let body = try JSONSerialization.data(withJSONObject: ["batch": changes.batch, "likes": likes, "plays": plays] as [String: Any])
+            try await computer.post("/phone/changes", body)
             store.delivered(changes)
+            data = try await computer.data("/phone/library")
         }
-        store.accept(try JSONDecoder().decode(Snapshot.self, from: await computer.data("/phone/library")))
-
-        let wanted = store.wanted
-        let need = Int64(wanted.reduce(0) { $0 + $1.size }) + 200_000_000
-        let free = Disk.freeBytes
-        if !wanted.isEmpty, free < need { throw LinkError.full(need - free) }
-
-        let covers = store.coverIds.filter { !Disk.exists(Disk.cover($0)) }
-        try await each(Array(covers), atOnce: 4) { id in
-            try Disk.place(await computer.file("/phone/covers/\(id)"), at: Disk.cover(id))
-        } finished: { _, _ in }
-
-        var done = 0, missing = 0
-        if !wanted.isEmpty { stage = .songs(done: 0, total: wanted.count) }
-        try await each(wanted, atOnce: 3) { track in
-            try Disk.place(await computer.file("/phone/tracks/\(track.id)"), at: Disk.music(track.id))
-        } finished: { [self] track, copied in
-            done += 1
-            if copied { store.arrived(track) } else { missing += 1 }
-            stage = .songs(done: done, total: wanted.count)
-        }
-
-        // The computer may have to look these up on the internet, so they come last: the music can already play.
-        let silent = store.all.filter { !hasFreshLyrics($0.id) }
-        var read = 0
-        if !silent.isEmpty, !wanted.isEmpty { stage = .lyrics(done: 0, total: silent.count) }
-        try await each(silent, atOnce: 2, forgiving: true) { track in
-            try await computer.data("/phone/lyrics/\(track.id)").write(to: Disk.lyrics(track.id), options: .atomic)
-        } finished: { [self] _, _ in
-            read += 1
-            if case .lyrics = stage { stage = .lyrics(done: read, total: silent.count) }
-        }
-        return (wanted.count - missing, missing)
-    }
-
-    /// Songs without lyrics are asked about again after a few days; someone may have written them.
-    private func hasFreshLyrics(_ id: Int) -> Bool {
-        let file = Disk.lyrics(id)
-        guard Disk.exists(file) else { return false }
-        if store.lyrics(id) != nil { return true }
-        let written = (try? file.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate
-        return Date.now.timeIntervalSince(written ?? .distantPast) < 4 * 86400
-    }
-
-    /// Runs `work` for all items, a few at the same time. One that the computer doesn't have is skipped, a lost
-    /// connection is retried twice and then ends everything (or skips the item when `forgiving`).
-    private func each<Item: Sendable>(
-        _ items: [Item], atOnce: Int, forgiving: Bool = false, work: @escaping @Sendable (Item) async throws -> Void,
-        finished: @MainActor (Item, Bool) -> Void
-    ) async throws {
-        try await withThrowingTaskGroup(of: (Item, Bool).self) { group in
-            var waiting = items.makeIterator()
-            func add() {
-                guard let item = waiting.next() else { return }
-                group.addTask {
-                    for attempt in 0... {
-                        do {
-                            try await work(item)
-                            return (item, true)
-                        } catch LinkError.gone {
-                            return (item, false)
-                        } catch {
-                            try Task.checkCancellation()
-                            if attempt == 2 || error is LinkError {
-                                if forgiving { return (item, false) }
-                                throw error
-                            }
-                            try await Task.sleep(for: .seconds(attempt + 1))
-                        }
-                    }
-                    return (item, false)
-                }
-            }
-            for _ in 0..<atOnce { add() }
-            while let (item, worked) = try await group.next() {
-                finished(item, worked)
-                add()
-            }
-        }
+        let intake = try Intake(data, from: computer)
+        let result = try await intake.run(again: again) { [self] done, total in stage = .songs(done: done, total: total) }
+        if case .songs = stage { stage = .lyrics(done: 0, total: 0) }
+        try await intake.takeLyrics { [self] done, total in if stage != .idle { stage = .lyrics(done: done, total: total) } }
+        return result
     }
 
     private func message(_ error: Error, _ name: String) -> String {

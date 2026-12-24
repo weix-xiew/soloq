@@ -13,10 +13,14 @@ final class Player: NSObject {
         var repeating = Repeating.off
         var context = ""
         var position = 0.0
+        var online: [OnlineTrack]? // songs from YouTube in the queue
+        var onlineIds: [Int]?
     }
 
     private(set) var queue = PlayQueue()
     private(set) var playing = false
+    /// The sound is still on its way from YouTube.
+    private(set) var waiting = false
     private(set) var repeating = Repeating.off
     /// What is being played from, for example a playlist's name.
     private(set) var context = ""
@@ -33,23 +37,27 @@ final class Player: NSObject {
     @ObservationIgnored private var counted = false
     @ObservationIgnored private var interrupted = false
     @ObservationIgnored private var startAt = 0.0
+    @ObservationIgnored private var loading: Task<Void, Never>?
+    @ObservationIgnored private var ahead: Int?
     @ObservationIgnored private var clock = Clock()
     @ObservationIgnored private(set) var spectrum: Spectrum?
 
     init(_ store: Store, _ prefs: Prefs) {
         (self.store, self.prefs) = (store, prefs)
         super.init()
-        if let data = UserDefaults.standard.data(forKey: "player"), let saved = try? JSONDecoder().decode(Saved.self, from: data) {
+        if let data = try? Data(contentsOf: Disk.player), let saved = try? JSONDecoder().decode(Saved.self, from: data) {
             (queue, repeating, context, startAt) = (saved.queue, saved.repeating, saved.context, saved.position)
+            store.restore(saved.online ?? [], ids: saved.onlineIds ?? [])
         }
         listenToSystem()
         prepare()
     }
 
-    var current: Track? { queue.current.flatMap { store.byId[$0.track] } }
+    var current: Track? { queue.current.flatMap { store.track($0.track) } }
     var shuffled: Bool { queue.shuffled }
     var upcoming: [PlayQueue.Entry] { queue.upcoming.filter { store.playable($0.track) } }
     var duration: Double { audio?.duration ?? current?.duration ?? 0 }
+    var entry: UUID? { queue.current?.uid }
     var position: Double { audio?.currentTime ?? startAt }
 
     /// The position that is heard right now, running evenly. For everything that moves with the music.
@@ -72,7 +80,10 @@ final class Player: NSObject {
     func toggle() { playing ? pause() : resume() }
 
     func resume() {
-        if audio == nil { load(play: true, at: startAt); return }
+        if audio == nil {
+            if waiting { playing = true; tell() } else { load(play: true, at: startAt) }
+            return
+        }
         begin()
     }
 
@@ -150,12 +161,15 @@ final class Player: NSObject {
     // MARK: - Sound
 
     private func prepare() {
-        guard let current, store.playable(current.id) else { return }
+        // One from YouTube is only fetched when it is played: opening the app asks nobody for anything.
+        guard let current, store.file(current) != nil else { return }
         load(play: false, at: startAt)
     }
 
     private func load(play: Bool, at: Double = 0, fade: Double = 0) {
         endFade()
+        loading?.cancel()
+        (loading, waiting, ahead) = (nil, false, nil)
         let old = audio
         audio = nil
         spectrum = nil
@@ -163,8 +177,16 @@ final class Player: NSObject {
         (heard, counted) = (0, false)
         clock.reset()
         guard let current else { playing = false; old?.stop(); return }
+        guard let file = store.file(current) else {
+            old?.stop()
+            playing = play
+            stopTimer()
+            if play { fetch(current, at) }
+            tell()
+            save()
+            return
+        }
         do {
-            let file = Disk.music(current.id)
             let new = try AVAudioPlayer(contentsOf: file)
             new.delegate = self
             new.prepareToPlay()
@@ -191,10 +213,46 @@ final class Player: NSObject {
             old?.stop()
             playing = false
             stopTimer()
-            problem = "“\(current.title)” can't be played. Remove the music in Settings and copy it again."
+            problem = "“\(current.title)” can't be played. Delete it and download it again."
         }
         tell()
         save()
+    }
+
+    /// The whole song is fetched before it starts, which takes a second or two.
+    private func fetch(_ track: Track, _ at: Double) {
+        waiting = true
+        let more = UIApplication.shared.beginBackgroundTask()
+        loading = Task {
+            defer { UIApplication.shared.endBackgroundTask(more) }
+            do {
+                _ = try await store.fetch(track)
+                guard !Task.isCancelled else { return }
+                load(play: playing, at: at)
+            } catch {
+                guard !Task.isCancelled else { return }
+                (waiting, playing, loading) = (false, false, nil)
+                problem = "“\(track.title)” can't be played. \(error.localizedDescription)"
+                tell()
+            }
+        }
+        Task { await store.findColor(track) }
+    }
+
+    /// The next song from YouTube is fetched while this one plays, so that it follows without a gap.
+    private func lookAhead() {
+        guard let id = queue.following(playable: store.playable), id != ahead, let next = store.track(id) else { return }
+        ahead = id
+        guard store.file(next) == nil else { return }
+        Task {
+            _ = try? await store.fetch(next)
+            await store.findColor(next)
+        }
+    }
+
+    /// The file of this song has changed.
+    func refresh(_ id: Int) {
+        if current?.id == id, audio != nil { load(play: playing, at: position) }
     }
 
     private func begin() {
@@ -234,6 +292,7 @@ final class Player: NSObject {
     private func tick() {
         guard playing, let audio, let current else { return }
         heard += 0.25
+        if heard >= 3 { lookAhead() }
         if !counted, heard >= min(30, audio.duration / 2) {
             counted = true
             store.played(current.id)
@@ -245,7 +304,7 @@ final class Player: NSObject {
         }
         let fade = Double(prefs.crossfade), left = audio.duration - audio.currentTime
         if fade > 0, left <= fade, left > 0.5, audio.duration > fade * 3, repeating != .one, !sleepAfterSong, fading == nil,
-           queue.following(playable: store.playable) != nil, queue.advance(playable: store.playable) {
+           let next = queue.following(playable: store.playable).flatMap(store.track), store.file(next) != nil, queue.advance(playable: store.playable) {
             load(play: true, fade: left)
         }
     }
@@ -274,6 +333,8 @@ final class Player: NSObject {
         guard let entry = queue.current else { return }
         if !store.playable(entry.track) {
             endFade()
+            loading?.cancel()
+            (loading, waiting) = (nil, false)
             audio?.stop()
             audio = nil
             spectrum = nil
@@ -282,14 +343,17 @@ final class Player: NSObject {
             queue = PlayQueue()
             tell()
             save()
-        } else if audio == nil {
+        } else if audio == nil, !waiting {
             prepare()
         }
     }
 
     func save() {
-        let saved = Saved(queue: queue, repeating: repeating, context: context, position: position)
-        UserDefaults.standard.set(try? JSONEncoder().encode(saved), forKey: "player")
+        let ids = queue.entries.map(\.track).filter { $0 < 0 && store.song($0) != nil }.unique(.max)
+        let saved = Saved(
+            queue: queue, repeating: repeating, context: context, position: position, online: ids.compactMap(store.song), onlineIds: ids
+        )
+        try? JSONEncoder().encode(saved).write(to: Disk.player, options: .atomic)
     }
 
     // MARK: - Lock screen, headphones, calls
@@ -352,11 +416,15 @@ final class Player: NSObject {
             MPMediaItemPropertyArtist: current.artist,
             MPMediaItemPropertyPlaybackDuration: duration,
             MPNowPlayingInfoPropertyElapsedPlaybackTime: position,
-            MPNowPlayingInfoPropertyPlaybackRate: playing ? 1.0 : 0.0,
+            MPNowPlayingInfoPropertyPlaybackRate: playing && !waiting ? 1.0 : 0.0,
         ]
         if let album = store.album(current.albumId) { info[MPMediaItemPropertyAlbumTitle] = album.title }
-        if let cover = current.cover, let image = UIImage(contentsOfFile: Disk.cover(cover).path) {
-            info[MPMediaItemPropertyArtwork] = Player.artwork(image)
+        if let cover = current.cover {
+            if let image = CoverCache.known(cover, 720) ?? (current.online ? nil : UIImage(contentsOfFile: Disk.cover(cover).path)) {
+                info[MPMediaItemPropertyArtwork] = Player.artwork(image)
+            } else if current.online {
+                Task { if await CoverCache.load(cover, 720) != nil, self.current?.cover == cover { tell() } }
+            }
         }
         center.nowPlayingInfo = info
         center.playbackState = playing ? .playing : .paused

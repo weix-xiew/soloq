@@ -5,53 +5,26 @@ struct SettingsView: View {
     @Environment(Sync.self) private var sync
     @Environment(Player.self) private var player
     @Environment(Prefs.self) private var prefs
+    @Environment(Ui.self) private var ui
     @State private var scanning = false
-    @State private var asking: Question?
+    @State private var tool: Tool?
+    @State private var checking = false
 
-    private enum Question { case music, computer }
+    /// The part that understands YouTube. YouTube changes often, so it is updated apart from the app.
+    private struct Tool: Decodable {
+        let current: String
+        let latest: String?
+        let restartNeeded: Bool
+    }
+
+    private struct System: Decodable { let engine: Tool }
 
     var body: some View {
         @Bindable var prefs = prefs
         List {
             Section {
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(store.connection?.name ?? "").font(.headline).lineLimit(1)
-                    Text(status).font(.subheadline).quiet().fixedSize(horizontal: false, vertical: true)
-                }
-                if sync.running {
-                    Button("Stop copying") { sync.cancel() }.foregroundStyle(.tint)
-                } else {
-                    Button("Copy new music now") { sync.start() }.foregroundStyle(.tint).accessibilityIdentifier("sync-now")
-                }
-                Button("Scan a new code") { scanning = true }.foregroundStyle(.tint)
-            } header: {
-                Text("Computer")
-            } footer: {
-                Text("SoloQ also looks for new music when you open it. Hearts and plays from this iPhone go to the computer.")
-            }
-            .listRowBackground(row)
-
-            Section("Look") {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 14) { ForEach(Look.all) { swatch($0) } }.padding(.horizontal, 18).padding(.vertical, 4)
-                }
-                .listRowInsets(.init(top: 8, leading: 0, bottom: 8, trailing: 0))
-                Toggle("Colours from the cover", isOn: $prefs.coverAccent)
-                Toggle("Cover behind the song page", isOn: $prefs.coverBackground)
-            }
-            .listRowBackground(row)
-
-            Section("Page of the song") {
-                Toggle("Round cover", isOn: $prefs.round)
-                Toggle("Spin the cover", isOn: $prefs.spin).disabled(!prefs.round)
-                Toggle("Rays move with the music", isOn: $prefs.rays)
-            }
-            .listRowBackground(row)
-
-            Section("Lyrics") {
-                Toggle("Open songs with lyrics", isOn: $prefs.openLyrics)
-                Toggle("Blur the other lines", isOn: $prefs.blurLyrics)
-                Picker("Size", selection: $prefs.lyricsSize) { ForEach(Prefs.LyricsSize.allCases) { Text($0.rawValue).tag($0) } }
+                NavigationLink(value: Ui.Place.look) { LabeledContent { Text(prefs.look) } label: { Label("Look", systemImage: "paintpalette") } }
+                    .accessibilityIdentifier("look")
             }
             .listRowBackground(row)
 
@@ -59,39 +32,120 @@ struct SettingsView: View {
                 Stepper(value: $prefs.crossfade, in: 0...12) {
                     LabeledContent("Crossfade", value: prefs.crossfade == 0 ? "Off" : "\(prefs.crossfade) s")
                 }
+                Button("Forget what I have listened to") {
+                    ui.question = .init(title: "Forget your listening history?", text: "Play counts and recommendations start again from nothing.", button: "Forget") {
+                        ui.attempt { try await Engine.send("POST", "/api/history/clear") }
+                    }
+                }
+                .foregroundStyle(.tint)
             }
             .listRowBackground(row)
 
             Section {
-                LabeledContent("Music on this iPhone", value: "\(store.tracks.count.songs()), \(Int64(store.bytes).formatted(.byteCount(style: .file)))")
+                NavigationLink(value: Ui.Place.downloads) { LabeledContent("Downloads", value: store.activeJobs.isEmpty ? "" : "\(store.activeJobs.count) to go") }
+                Stepper(value: .init(get: { store.settings.parallel_downloads }, set: { new in ui.attempt { try await store.change(["parallel_downloads": new]) } }), in: 1...4) {
+                    LabeledContent("At the same time", value: "\(store.settings.parallel_downloads)")
+                }
+                if !store.lost.isEmpty {
+                    Button("Download \(store.lost.count.songs()) whose file is missing") { ui.attempt { try await store.findLost(); ui.go(Ui.Place.downloads) } }.foregroundStyle(.tint)
+                }
+            } header: {
+                Text("Downloads")
+            } footer: {
+                Text("Songs are saved exactly as YouTube sends them, without converting.")
+            }
+            .listRowBackground(row)
+
+            computer
+
+            Section {
+                LabeledContent("Music", value: "\(store.tracks.count.songs()), \(Int64(store.bytes).formatted(.byteCount(style: .file)))")
                 LabeledContent("Free space", value: Disk.freeBytes.formatted(.byteCount(style: .file)))
-                Button("Remove the music from this iPhone", role: .destructive) { asking = .music }.foregroundStyle(.red).disabled(store.tracks.isEmpty)
-                Button("Disconnect from the computer", role: .destructive) { asking = .computer }.foregroundStyle(.red)
+                Button("Remove all music from this iPhone") {
+                    ui.question = .init(title: "Remove all \(store.tracks.count.songs())?", text: "The files are deleted from this iPhone. The names of your playlists stay.", button: "Remove") {
+                        sync.cancel()
+                        ui.attempt { try await store.delete(store.tracks.map(\.id)) }
+                    }
+                }
+                .foregroundStyle(.red).disabled(store.tracks.isEmpty)
             } header: {
                 Text("Storage")
+            }
+            .listRowBackground(row)
+
+            Section {
+                if let tool {
+                    LabeledContent("YouTube support", value: tool.current)
+                    if tool.restartNeeded {
+                        Text("The new version is used after you close SoloQ and open it again.").font(.subheadline).quiet()
+                    } else {
+                        Button { update() } label: { HStack { Text("Check for a newer version"); if checking { Spacer(); ProgressView() } } }.foregroundStyle(.tint).disabled(checking)
+                    }
+                }
+                Link("New versions of SoloQ", destination: URL(string: "https://github.com/weix-xiew/soloq/releases/latest")!).foregroundStyle(.tint)
+            } header: {
+                Text("Updates")
             } footer: {
-                Text("SoloQ \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "")")
+                Text("If songs from YouTube stop playing, a newer YouTube support usually helps.\n\nSoloQ \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "")")
             }
             .listRowBackground(row)
         }
         .backdrop()
         .navigationTitle("Settings")
         .sheet(isPresented: $scanning) { ScanView() }
-        .confirmationDialog(
-            asking == .computer ? "Disconnect and remove everything?" : "Remove the music?",
-            isPresented: .init(get: { asking != nil }, set: { if !$0 { asking = nil } }), titleVisibility: .visible, presenting: asking
-        ) { question in
-            Button(question == .computer ? "Disconnect" : "Remove", role: .destructive) {
-                sync.cancel()
-                if question == .computer { store.forget() } else { store.removeMusic() }
-                player.libraryChanged()
+        .task { tool = (try? await Engine.get("/api/system") as System)?.engine }
+    }
+
+    @ViewBuilder
+    private var computer: some View {
+        @Bindable var prefs = prefs
+        if let connection = store.connection {
+            Section {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(connection.name).font(.headline).lineLimit(1)
+                    Text(status).font(.subheadline).quiet().fixedSize(horizontal: false, vertical: true)
+                }
+                if sync.running {
+                    Button("Stop copying") { sync.cancel() }.foregroundStyle(.tint)
+                } else {
+                    Button("Copy new music now") { sync.start() }.foregroundStyle(.tint).accessibilityIdentifier("sync-now")
+                    Button("Also copy songs I deleted here") { sync.start(again: true) }.foregroundStyle(.tint)
+                }
+                Toggle("Look for new music by itself", isOn: $prefs.autoCopy)
+                Button("Scan a new code") { scanning = true }.foregroundStyle(.tint)
+                Button("Disconnect") {
+                    ui.question = .init(title: "Disconnect from \(connection.name)?", text: "The music stays on this iPhone.", button: "Disconnect") {
+                        sync.cancel()
+                        store.connect(nil)
+                    }
+                }
+                .foregroundStyle(.red)
+            } header: {
+                Text("Computer")
+            } footer: {
+                Text("Copies what is new there. Songs and playlists you changed here stay as they are. Hearts and plays go both ways.")
             }
-        } message: { _ in
-            Text("Nothing changes on your computer. You can copy the music again at any time.")
+            .listRowBackground(row)
+        } else {
+            Section {
+                NavigationLink(value: Ui.Place.computer) { Label("Copy music from a computer", systemImage: "desktopcomputer") }.accessibilityIdentifier("from-computer")
+            }
+            .listRowBackground(row)
         }
     }
 
     private var row: some View { prefs.theme.textColor.opacity(0.07) }
+
+    private func update() {
+        checking = true
+        ui.attempt {
+            defer { checking = false }
+            let before = tool?.current
+            let new: Tool = try await Engine.ask("POST", "/api/system/engine", json: ["action": "update"])
+            tool = new
+            if !new.restartNeeded, new.current == before { ui.say("YouTube support is up to date") }
+        }
+    }
 
     private var status: String {
         switch sync.stage {
@@ -102,28 +156,5 @@ struct SettingsView: View {
         case .idle, .done:
             store.synced.map { "Last copied \($0.formatted(.relative(presentation: .named)))." } ?? "Not copied yet."
         }
-    }
-
-    private func swatch(_ look: Look) -> some View {
-        let chosen = prefs.look == look.id
-        return Button { withAnimation(.smooth) { prefs.look = look.id } } label: {
-            VStack(spacing: 6) {
-                ZStack(alignment: .bottomLeading) {
-                    look.backgroundColor
-                    VStack(alignment: .leading, spacing: 5) {
-                        Circle().fill(Color(hex: look.accent)).frame(width: 22)
-                        Capsule().fill(look.textColor).frame(width: 34, height: 5)
-                        Capsule().fill(look.textColor.opacity(0.4)).frame(width: 22, height: 5)
-                    }
-                    .padding(10)
-                }
-                .frame(width: 74, height: 84)
-                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(chosen ? AnyShapeStyle(.tint) : AnyShapeStyle(prefs.theme.textColor.opacity(0.15)), lineWidth: chosen ? 3 : 1))
-                Text(look.id).font(.caption.weight(chosen ? .bold : .regular))
-            }
-        }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(chosen ? .isSelected : [])
     }
 }

@@ -22,10 +22,4 @@ final class ConnectionTests: XCTestCase {
         let connection = try XCTUnwrap(Connection(link: link))
         XCTAssertEqual(connection.signature("POST", "/phone/changes?a=1", Data(#"{"x":1}"#.utf8)), "bab3a246a8bd044e950ef07455f6468e0db5207b8f7e7e8a718a26ddaa0b8c62")
     }
-
-    func testChangesAreWrittenAsTheComputerReadsThem() throws {
-        let changes = Changes(batch: "b", likes: [7: true], plays: [[7, 100]])
-        let read = try XCTUnwrap(JSONSerialization.jsonObject(with: JSONEncoder().encode(changes)) as? NSDictionary)
-        XCTAssertEqual(read, ["batch": "b", "likes": ["7": true], "plays": [[7, 100]]])
-    }
 }

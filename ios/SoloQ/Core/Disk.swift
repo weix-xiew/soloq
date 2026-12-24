@@ -1,38 +1,33 @@
 import Foundation
 
-/// Where the music lives on the phone. Everything can be copied again, so none of it goes to the iCloud backup.
+/// Where things live on the phone.
 enum Disk {
     static let root: URL = {
-        var url = URL.applicationSupportDirectory.appending(path: "SoloQ", directoryHint: .isDirectory)
-        for folder in ["music", "covers", "lyrics"] {
+        let url = URL.applicationSupportDirectory.appending(path: "SoloQ", directoryHint: .isDirectory)
+        for folder in ["core/music", "core/covers", "core/cache"] {
             try? FileManager.default.createDirectory(at: url.appending(path: folder), withIntermediateDirectories: true)
         }
-        var values = URLResourceValues()
-        values.isExcludedFromBackup = true
-        try? url.setResourceValues(values)
+        // The list of songs and the playlists are worth a place in the iCloud backup. The music can be downloaded again.
+        backUp(url, true)
+        for folder in ["core/music", "core/cache"] { backUp(url.appending(path: folder, directoryHint: .isDirectory), false) }
         return url
     }()
 
-    static let state = root.appending(path: "library.json")
-    static func music(_ id: Int) -> URL { root.appending(path: "music/\(id).mp3") }
-    static func cover(_ id: String) -> URL { root.appending(path: "covers/\(id).jpg") }
-    static func lyrics(_ id: Int) -> URL { root.appending(path: "lyrics/\(id).json") }
+    private static func backUp(_ folder: URL, _ wanted: Bool) {
+        var folder = folder, values = URLResourceValues()
+        values.isExcludedFromBackup = !wanted
+        try? folder.setResourceValues(values)
+    }
+
+    /// Belongs to the core: its database, `music` and `covers`.
+    static let core = root.appending(path: "core", directoryHint: .isDirectory)
+    static let state = root.appending(path: "state.json")
+    static let player = root.appending(path: "player.json")
+    static func cover(_ id: String) -> URL { core.appending(path: "covers/\(id).jpg") }
 
     static func exists(_ url: URL) -> Bool { FileManager.default.fileExists(atPath: url.path) }
 
-    /// Puts a downloaded file in its place, over an older one.
-    static func place(_ file: URL, at target: URL) throws {
-        try? FileManager.default.removeItem(at: target)
-        try FileManager.default.moveItem(at: file, to: target)
-    }
-
-    /// Deletes everything in a folder whose name isn't in `keep`.
-    static func clean(_ folder: String, keep: Set<String>) {
-        let url = root.appending(path: folder)
-        for name in (try? FileManager.default.contentsOfDirectory(atPath: url.path)) ?? [] where !keep.contains(name) {
-            try? FileManager.default.removeItem(at: url.appending(path: name))
-        }
-    }
+    static func size(_ url: URL) -> Int { (try? url.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? 0 }
 
     static var freeBytes: Int64 {
         let values = try? root.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey])

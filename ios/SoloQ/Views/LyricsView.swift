@@ -19,11 +19,12 @@ struct LyricsView: View {
         GeometryReader { box in
             ScrollViewReader { scroll in
                 ScrollView(showsIndicators: false) {
-                    VStack(alignment: .leading, spacing: prefs.lyricsSize.points * 0.75) {
+                    VStack(alignment: prefs.centredLyrics ? .center : .leading, spacing: prefs.lyricsSize.points * 0.75) {
                         if timing.lines.isEmpty { plain } else { ForEach(timing.lines) { line($0) } }
                         if let source = lyrics.source { Text("Lyrics from \(source)").font(.caption).quiet().padding(.top, 12) }
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .multilineTextAlignment(prefs.centredLyrics ? .center : .leading)
+                    .frame(maxWidth: .infinity, alignment: prefs.centredLyrics ? .center : .leading)
                     .padding(.horizontal, 28)
                     .padding(.top, timing.lines.isEmpty ? 24 : box.size.height * 0.32)
                     .padding(.bottom, box.size.height * 0.55)
@@ -73,7 +74,7 @@ struct LyricsView: View {
         }
         .opacity(active ? 1 : free > .now ? 0.6 : max(0.22, 0.5 - Double(away) * 0.06))
         .blur(radius: prefs.blurLyrics && !active && free < .now ? min(3.5, CGFloat(away) * 0.8) : 0)
-        .scaleEffect(active ? 1 : 0.97, anchor: .leading)
+        .scaleEffect(active ? 1 : 0.97, anchor: prefs.centredLyrics ? .center : .leading)
         .frame(height: line.pause && !active ? 8 : nil)
         .contentShape(Rectangle())
         .onTapGesture {
@@ -98,7 +99,7 @@ struct LyricsView: View {
             }
             .opacity(moment == nil ? 0 : 1)
         } else {
-            WordFlow(space: size * 0.27, leading: size * 0.16) {
+            WordFlow(space: size * 0.27, leading: size * 0.16, centred: prefs.centredLyrics) {
                 ForEach(line.words.indices, id: \.self) { i in
                     word(line.words[i], moment, size)
                 }
@@ -111,14 +112,14 @@ struct LyricsView: View {
         let bright = prefs.theme.textColor, dim = bright.opacity(moment == nil ? 1 : 0.36)
         let edge = sung * 1.25 // soft: the light runs a little ahead of itself
         return Text(word.text)
-            .font(.system(size: size, weight: .bold, design: .rounded))
+            .font(.system(size: size, weight: .bold, design: prefs.font == .standard ? .rounded : prefs.font.design))
             .foregroundStyle(
                 sung <= 0 ? AnyShapeStyle(dim) : sung >= 1 ? AnyShapeStyle(bright) : AnyShapeStyle(LinearGradient(
                     stops: [.init(color: bright, location: max(0, edge - 0.25)), .init(color: dim, location: min(1, edge))],
                     startPoint: .leading, endPoint: .trailing
                 ))
             )
-            .shadow(color: accent.opacity(sung > 0 && sung < 1 ? 0.55 : 0), radius: 9)
+            .shadow(color: accent.opacity(prefs.glowingWords && sung > 0 && sung < 1 ? 0.55 : 0), radius: 9)
             .offset(y: -1.6 * (sung * sung * (3 - 2 * sung)))
     }
 }
@@ -127,6 +128,7 @@ struct LyricsView: View {
 struct WordFlow: Layout {
     var space: CGFloat
     var leading: CGFloat
+    var centred = false
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         arrange(proposal.width ?? .infinity, subviews).size
@@ -150,6 +152,13 @@ struct WordFlow: Layout {
             widest = max(widest, x + size.width)
             x += size.width + space
             row = max(row, size.height)
+        }
+        if centred { // every row on its own
+            for top in Set(frames.map(\.minY)) {
+                let row = frames.indices.filter { frames[$0].minY == top }
+                let shift = (widest - (row.map { frames[$0].maxX }.max() ?? 0)) / 2
+                for at in row { frames[at].origin.x += shift }
+            }
         }
         return (CGSize(width: widest, height: y + row), frames)
     }
