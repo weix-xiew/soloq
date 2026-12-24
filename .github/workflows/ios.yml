@@ -89,6 +89,7 @@ jobs:
         with:
           path: report
       - run: |
+          mkdir -p report
           echo "${{ needs.app.result }}, ${{ github.sha }}" | tee report/result.txt
           cd report
           git init -q -b ios-build

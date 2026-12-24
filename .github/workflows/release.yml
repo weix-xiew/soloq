@@ -1,5 +1,6 @@
 # A pushed tag like v1.2.0 becomes a release with SoloQ-1.2.0-win64.zip, which running copies of SoloQ install,
-# and SoloQ.ipa for the iPhone. Without a working iPhone app there is no release.
+# and gets SoloQ.ipa for the iPhone as soon as that has passed its tests. GitHub is sometimes short of Macs, so the
+# release for Windows doesn't wait for it.
 name: Release
 on:
   push:
@@ -15,7 +16,6 @@ jobs:
       contents: write
 
   release:
-    needs: iphone
     runs-on: windows-latest
     timeout-minutes: 40
     env:
@@ -47,11 +47,18 @@ jobs:
         run: |
           if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup --yes --no-progress }
           ./tools/build.ps1 -Zip -Setup
+      - name: Publish
+        run: |
+          $files = Get-ChildItem dist -File -Filter 'SoloQ-*' | ForEach-Object FullName
+          gh release create $env:GITHUB_REF_NAME $files --title "SoloQ $($env:GITHUB_REF_NAME.TrimStart('v'))" --generate-notes --verify-tag
+
+  add-iphone:
+    needs: [iphone, release]
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
       - uses: actions/download-artifact@v5
         with:
           name: ipa
-          path: iphone
-      - name: Publish
-        run: |
-          $files = @(Get-ChildItem dist -File -Filter 'SoloQ-*' | ForEach-Object FullName) + (Resolve-Path iphone/SoloQ.ipa).Path
-          gh release create $env:GITHUB_REF_NAME $files --title "SoloQ $($env:GITHUB_REF_NAME.TrimStart('v'))" --generate-notes --verify-tag
+      - run: gh release upload "$GITHUB_REF_NAME" SoloQ.ipa --repo "$GITHUB_REPOSITORY" --clobber
