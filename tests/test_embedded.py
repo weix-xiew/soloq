@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import shutil
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -64,3 +66,24 @@ def test_library_survives_a_move(tmp_path):
         assert second.services.settings["music_dir"] == str(after / "music")
     finally:
         second.stop()
+
+
+def test_needs_only_the_packages_of_the_iphone(tmp_path):
+    """The app gets ios/python/requirements.txt, not everything the computer has."""
+    script = """
+import sys
+class Missing:
+    def find_spec(self, name, path=None, target=None):
+        if name.partition(".")[0] in {"uvicorn", "h11", "click", "webview", "pystray", "clr", "clr_loader", "httpx", "yt_dlp_ejs"}:
+            raise ModuleNotFoundError(name)
+sys.meta_path.insert(0, Missing())
+from soloq import embedded
+embedded.start(sys.argv[1].encode())
+answer = embedded.request(b'{"method": "GET", "path": "/api/bootstrap"}\\n')
+import yt_dlp, ytmusicapi
+print(answer[:15])
+embedded._core.stop()
+"""
+    root = Path(__file__).resolve().parent.parent
+    done = subprocess.run([sys.executable, "-c", script, str(tmp_path)], cwd=root, capture_output=True, text=True, timeout=60)
+    assert done.stdout.strip() == """b'{"status": 200,'""", done.stderr

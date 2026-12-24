@@ -5,13 +5,16 @@ from __future__ import annotations
 import socket
 import threading
 import time
+from typing import TYPE_CHECKING
 
-import uvicorn
 from starlette.types import ASGIApp
 
 from ..core.events import EventHub
 from .events import CLOSING
 from .security import HOST
+
+if TYPE_CHECKING:
+    import uvicorn
 
 _START_SECONDS = 15
 EVERYWHERE = "0.0.0.0"  # every network of this computer, see phone.py
@@ -29,6 +32,8 @@ class Server:
 
     def start(self, app: ASGIApp, events: EventHub | None = None) -> None:
         """`events` are told when the server ends, so that open event streams end too."""
+        import uvicorn  # not on the iPhone, where nothing starts a server
+
         config = uvicorn.Config(
             app,
             http="h11",
