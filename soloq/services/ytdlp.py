@@ -103,8 +103,8 @@ def _look_up(url: str, extra: dict[str, Any]) -> dict[str, Any]:
         raise explain(error) from error
 
 
-def find_audio(video_id: str, cache: Path) -> Source:
-    """The best audio stream that a browser can play while it loads."""
+def find_audio(video_id: str, cache: Path, *, m4a: bool = False) -> Source:
+    """The best audio stream that a browser can play while it loads. `m4a` is the only kind Apple's player takes."""
     import yt_dlp
 
     live = False
@@ -118,7 +118,7 @@ def find_audio(video_id: str, cache: Path) -> Source:
     def look_up(extra: dict[str, Any]) -> dict[str, Any]:
         options = {
             **_options(cache),
-            "format": "bestaudio[protocol=https]/best[protocol=https]",
+            "format": "bestaudio[ext=m4a][protocol=https]" if m4a else "bestaudio[protocol=https]/best[protocol=https]",
             "noplaylist": True,
             "match_filter": refuse_live,
             "socket_timeout": 10,

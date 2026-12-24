@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 import pytest
 from conftest import picture
 
 from soloq import embedded
-from soloq.services import mp4, ytdlp
+from soloq.api import handheld
+from soloq.services import mp4, streams
 from soloq.services.errors import OnlineError
 
 
@@ -110,22 +112,33 @@ def test_nonsense_is_refused(phone, tmp_path):
     assert ask(phone, "POST", "/api/local/song", {"track": song(1), "artists": [], "file": str(tmp_path / "no")})[0] == 404
 
 
-def test_listening_fetches_once(phone, monkeypatch, tmp_path):
-    fetched = []
+def test_lyrics_come_along(phone):
+    words = {"synced": True, "exact": True, "lines": [[1.0, "La la", 2.0, [[1.0, "La"], [1.5, "la"]]]], "source": "me", "more": 1}
+    assert ask(phone, "POST", "/api/local/lyrics", {"videoId": "video000001", "lyrics": words})[0] == 200
+    assert ask(phone, "POST", "/api/local/lyrics", {"videoId": "video000001", "lyrics": {**words, "source": "other"}})[0] == 200
+    assert ask(phone, "POST", "/api/local/lyrics", {"videoId": "video000002", "lyrics": {"synced": False, "lines": []}})[0] == 200
+    assert ask(phone, "GET", "/api/local/lyrics")[1] == ["video000001"]
+    found = ask(phone, "GET", "/api/lyrics/video000001?title=x&artists=y&duration=9&words=1")[1]
+    assert found["source"] == "me" and found["lines"] == words["lines"]
 
-    def fetch(video_id, folder, *_, m4a):
-        assert m4a
+
+def test_listening_fetches_once(phone, monkeypatch, tmp_path):
+    fetched, song = [], b"0123456789"
+
+    def read(self, video_id, start, end):
         if video_id == "video000009":
             raise OnlineError("youtube", "No.")
-        fetched.append(video_id)
-        (folder / "x").write_bytes(b"sound")
-        return ytdlp.Fetched(folder / "x", 1.0)
+        fetched.append((video_id, start))
+        if len(fetched) == 2:
+            raise OnlineError("youtube", "Later.", temporary=True)
+        return streams.Piece(song[start : start + 4], start, len(song), "audio/mp4")
 
-    monkeypatch.setattr(ytdlp, "fetch_audio", fetch)
+    monkeypatch.setattr(streams.Streams, "read", read)
+    monkeypatch.setattr(handheld.time, "sleep", lambda _: None)
     monkeypatch.setattr(mp4, "join", lambda source, target: target.write_bytes(source.read_bytes()))
     for _ in range(2):
         status, answer = ask(phone, "POST", "/api/local/listen/video000001")
-        assert status == 200 and answer["file"].endswith("video000001.m4a")
-    assert fetched == ["video000001"]
+        assert status == 200 and Path(answer["file"]).read_bytes() == song
+    assert fetched == [("video000001", 0), ("video000001", 4), ("video000001", 4), ("video000001", 8)]
     assert ask(phone, "POST", "/api/local/listen/video000009")[1]["message"] == "No."
     assert [f.name for f in (tmp_path / "phone/cache/listen").iterdir()] == ["video000001.m4a"]

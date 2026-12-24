@@ -46,6 +46,11 @@ _TOLD_APART = 3  # words in a title that is unlikely to belong to two songs
 _NOTHING: Json = {"synced": False, "lines": [], "source": None}
 
 
+def lyrics_name(video_id: str) -> str:
+    """Where the cache table keeps the lyrics of a song."""
+    return f"lyrics2:{video_id}"
+
+
 class Lyrics:
     def __init__(self, yt: YouTubeMusic, history: History, captions: Callable[[str], Spoken] = ytdlp.captions) -> None:
         """`yt` must not be used by anyone else: asking for lyrics turns it into a phone for a moment."""
@@ -62,7 +67,7 @@ class Lyrics:
 
         `exact` tells whether the words have their own times; None when `words` hasn't looked for them yet.
         """
-        name = f"lyrics2:{video_id}"
+        name = lyrics_name(video_id)
         value, created = self._history.cached(name) or (None, 0)
         if value and (value["synced"] or time.time() - created < (_KEEP_PLAIN if value["lines"] else _KEEP_NOTHING)):
             return value
@@ -83,7 +88,7 @@ class Lyrics:
             return found
         lines = timed_words(found["lines"], self._listen(video_id))
         found = {**found, "lines": lines, "exact": any(line[3] for line in lines)}
-        self._history.store(f"lyrics2:{video_id}", found)
+        self._history.store(lyrics_name(video_id), found)
         return found
 
     def _look(self, video_id: str, title: str, artists: list[str], duration: float | None) -> tuple[Json, OnlineError | None]:

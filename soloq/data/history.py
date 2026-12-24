@@ -58,6 +58,11 @@ class History:
         row = self._db.one("SELECT value, created_at FROM cache WHERE key = ?", (name,))
         return (json.loads(row["value"]), row["created_at"]) if row else None
 
+    def names(self, start: str) -> list[str]:
+        """The rest of the names that begin like this and hold something."""
+        rows = self._db.all("SELECT key FROM cache WHERE substr(key, 1, ?) = ? AND value LIKE '%[[%'", (len(start), start))
+        return [row["key"][len(start) :] for row in rows]
+
     def store(self, name: str, value: Any) -> None:
         self._db.run(
             "INSERT INTO cache(key, value, created_at) VALUES(?, ?, ?)"

@@ -6,9 +6,10 @@ phone: a song or playlist that is deleted or edited here isn't brought back by t
 
 from __future__ import annotations
 
-import shutil
 import threading
+import time
 import uuid
+from functools import partial
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -16,7 +17,9 @@ from starlette.routing import Route
 
 from ..core import text
 from ..services import files, mp4, ytdlp
+from ..services.streams import PIECE, Streams
 from ..services.errors import OnlineError
+from ..services.lyrics import lyrics_name
 from . import check
 from .errors import ApiError
 from .http import Call, route
@@ -24,6 +27,7 @@ from .http import Call, route
 if TYPE_CHECKING:
     from ..container import Services
 
+_RETRIES = 3  # while one song is on its way
 _KEPT = 40  # songs that were listened to and may be wanted again
 
 Json = dict[str, Any]
@@ -33,6 +37,7 @@ class Handheld:
     def __init__(self, services: Services) -> None:
         self._services = services
         self._memory = services.history  # its cache table remembers what has been copied
+        self._streams = Streams(services.paths.cache, partial(ytdlp.find_audio, m4a=True))
         self._listening = services.paths.cache / "listen"
         self._listening.mkdir(parents=True, exist_ok=True)
         self._locks: dict[str, threading.Lock] = {}
@@ -154,6 +159,19 @@ class Handheld:
                 self._memory.store(memory, {"id": id, "name": name, "songs": playlists.get(id)["trackIds"]})
                 self._services.events.publish("playlist", playlists.get(id))
 
+    def take_lyrics(self, call: Call) -> None:
+        """What the computer found, so that the lyrics are here without the internet. Doesn't replace anything."""
+        body = check.fields(call.body)
+        lyrics = check.fields(body.get("lyrics"))
+        name = lyrics_name(check.video_id(body.get("videoId")))
+        known = self._memory.cached(name)
+        if lyrics.get("lines") and not (known and known[0]["lines"]):
+            self._memory.store(name, {key: lyrics.get(key) for key in ("synced", "exact", "lines", "source")})
+
+    def lyrics(self, call: Call) -> list[str]:
+        """The songs whose lyrics are here already."""
+        return self._memory.names(lyrics_name(""))
+
     def _file(self, body: Json) -> Path:
         file = Path(check.name(body.get("file"), "The file", limit=2000))
         if not file.is_file():
@@ -181,17 +199,29 @@ class Handheld:
         return {"file": str(target)}
 
     def _fetch(self, video_id: str, target: Path) -> None:
-        folder = self._listening / uuid.uuid4().hex
-        folder.mkdir()
+        name = uuid.uuid4().hex
+        pieces, joined = self._listening / f"{name}.part", self._listening / f"{name}.tmp"
         try:
-            fetched = ytdlp.fetch_audio(video_id, folder, self._services.paths.cache, lambda *_: None, lambda: False, m4a=True)
-            joined = folder / "joined.m4a"
-            mp4.join(fetched.path, joined)
+            with pieces.open("wb") as out:
+                at, total, failures = 0, 1, 0
+                while at < total:
+                    try:
+                        piece = self._streams.read(video_id, at, at + PIECE - 1)
+                    except OnlineError as error:
+                        failures += 1
+                        if failures > _RETRIES or not (error.temporary or (at and error.code == "offline")):
+                            raise
+                        time.sleep(failures)  # continues where it stopped
+                        continue
+                    out.write(piece.data)
+                    at, total = at + len(piece.data), piece.total
+            mp4.join(pieces, joined)
             joined.replace(target)
         except mp4.NotReadable as error:
             raise OnlineError("youtube", "YouTube sent this song in a form SoloQ can't read. Try again later.") from error
         finally:
-            shutil.rmtree(folder, ignore_errors=True)
+            pieces.unlink(missing_ok=True)
+            joined.unlink(missing_ok=True)
 
     def _tidy(self, keep: Path) -> None:
         songs = sorted(self._listening.glob("*.m4a"), key=lambda file: file.stat().st_mtime, reverse=True)
@@ -207,6 +237,8 @@ def routes(services: Services) -> list[Route]:
         route("POST", "/api/local/cover", phone.take_cover),
         route("POST", "/api/local/song", phone.take_song),
         route("POST", "/api/local/playlists", phone.take_playlists),
+        route("POST", "/api/local/lyrics", phone.take_lyrics),
+        route("GET", "/api/local/lyrics", phone.lyrics),
         route("GET", "/api/local/paths", phone.paths),
         route("POST", "/api/local/listen/{video_id}", phone.listen),
     ]
