@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import "./setup.js";
-import { lineAt, saveShift, shiftOf, sung, wordsOf } from "../src/lib/lyrics.js";
+import { beatOf, lineAt, saveShift, shiftOf, sung, wordsOf } from "../src/lib/lyrics.js";
 import { parseRoute } from "../src/lib/routes.js";
 import { findShareCode, readShareCode, sharePath, toShareCode, youtubeLink } from "../src/lib/share.js";
 
@@ -68,4 +68,13 @@ test("a word fills from its beginning to its end", () => {
 test("short lines don't stretch over a long pause", () => {
   const [word] = wordsOf([[0, "hey"], [30, "you"]], 0);
   assert.ok(word.end < 1);
+});
+
+test("words go as slowly as the song", () => {
+  const song = (gap) => [0, 1, 2, 3, 4, 5].map((i) => [i * gap, "la la la la", null, null]);
+  const ends = [2, 8].map((gap) => wordsOf(song(gap), 1, beatOf(song(gap))).at(-1).end - gap);
+  assert.ok(ends[0] > 1.7 && ends[0] <= 2);
+  assert.ok(ends[1] > 7 && ends[1] <= 8);
+  assert.ok(wordsOf([...song(2), [60, "end"]], 5, beatOf(song(2))).at(-1).end < 12.1, "a pause after a line isn't sung");
+  assert.equal(beatOf([[0, "a"]]), 0.42);
 });

@@ -1,7 +1,7 @@
 <script>
   import { untrack } from "svelte";
   import { api } from "../lib/api.js";
-  import { lineAt, saveShift, shiftOf, sung, wordsOf } from "../lib/lyrics.js";
+  import { beatOf, lineAt, saveShift, shiftOf, sung, wordsOf } from "../lib/lyrics.js";
   import { clock, player, seek } from "../lib/player.svelte.js";
   import { SPRING } from "../lib/spring.js";
   import { look } from "../lib/theme.svelte.js";
@@ -29,7 +29,12 @@
   const theme = $derived(look.theme);
   const videoId = $derived(track.videoId);
   const active = $derived(data?.synced ? lineAt(data.lines, player.position + shift + EARLY) : -1);
-  const words = $derived(data?.synced ? data.lines.map((_, i) => wordsOf(data.lines, i)) : []);
+  const words = $derived(data?.synced ? inWords(data.lines) : []);
+
+  function inWords(lines) {
+    const beat = beatOf(lines);
+    return lines.map((_, i) => wordsOf(lines, i, beat));
+  }
 
   $effect(() => {
     void videoId;

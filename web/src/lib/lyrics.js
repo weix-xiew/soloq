@@ -10,17 +10,30 @@ export function lineAt(lines, seconds) {
   return low - 1;
 }
 
-const BEAT = 0.42; // seconds a sung syllable takes at most, when nobody knows better
+const BEAT = 0.42; // seconds a sung syllable takes, when the song doesn't tell
+const BEATS = [0.2, 1.6]; // the quickest and the slowest singing that is believable
 const HELD = 2.6; // the longest a single word is filled
 
 /** Roughly how long a word takes to sing: its groups of vowels. */
 const syllables = (word) => (word.match(/[aeiouyáäéíóôúýěůàâèêëîïûüöőűąęаеёиоуыэюяіїє]+/gi)?.length || Math.max(1, word.length / 4)) + 0.35;
 
+/** Seconds a syllable takes in this song: a slow carol needs several times more than rap. */
+export function beatOf(lines) {
+  const beats = lines
+    .slice(0, -1)
+    .map(([start, text], i) => text && (lines[i + 1][0] - start) / text.split(/\s+/).reduce((sum, word) => sum + syllables(word), 0))
+    .filter(Boolean)
+    .sort((a, b) => a - b);
+  if (beats.length < 4) return BEAT;
+  // The line in the middle also has a breath in it, so most lines end just before the next one begins.
+  return Math.min(BEATS[1], Math.max(BEATS[0], beats[beats.length >> 1] * 0.95));
+}
+
 /**
  * The words of line `index` with the seconds when each one begins and ends: [{text, start, end}].
  * Known times are used as they are. Otherwise the line is divided by the length of its words.
  */
-export function wordsOf(lines, index) {
+export function wordsOf(lines, index, beat = BEAT) {
   const [start, text, end, known] = lines[index];
   const next = lines[index + 1]?.[0] ?? Infinity;
   if (!text) {
@@ -31,14 +44,14 @@ export function wordsOf(lines, index) {
   const last = Math.max(start + 0.2, Math.min(end ?? Infinity, next));
   if (known) {
     return known.map(([at, word], i) => {
-      const until = known[i + 1]?.[0] ?? Math.min(last, at + BEAT * syllables(word) * 1.6);
+      const until = known[i + 1]?.[0] ?? Math.min(last, at + beat * syllables(word) * 1.6);
       return { text: word, start: at, end: Math.max(at + 0.08, Math.min(until, at + HELD)) };
     });
   }
   const words = text.split(/\s+/);
   const weights = words.map(syllables);
   const total = weights.reduce((sum, weight) => sum + weight, 0);
-  const length = Math.min(last - start, total * BEAT);
+  const length = Math.min(last - start, total * beat);
   let done = 0;
   return words.map((word, i) => {
     const from = start + (length * done) / total;
