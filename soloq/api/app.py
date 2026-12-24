@@ -16,7 +16,7 @@ from starlette.requests import Request
 from starlette.responses import Response
 
 from ..core.paths import STATIC_DIR
-from . import appearance, downloads, events, library, media, online, phone, playlists, static, system, updates
+from . import appearance, downloads, events, handheld, library, media, online, phone, playlists, static, system, updates
 from .http import error_response
 from .security import Session, SessionGuard
 from .shell import Shell
@@ -55,6 +55,7 @@ def create_app(
             *media.routes(services),
             *updates.routes(services),
             *phone.routes(link),
+            *(handheld.routes(services) if session is None else []),
             *static.routes(static_dir),
         ],
         middleware=[Middleware(SessionGuard, session=session)] if session else [],

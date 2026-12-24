@@ -198,6 +198,13 @@ class Library:
                 else:
                     self._db.run(f"UPDATE tracks SET liked_at = NULL WHERE id IN ({marks(part)})", part)
 
+    def adopt(self, track_id: int, *, added: int, liked: int | None, plays: int, last: int | None) -> None:
+        """What another SoloQ knows about a song it handed over."""
+        self._db.run(
+            "UPDATE tracks SET added_at = ?, liked_at = ?, play_count = ?, last_played = ? WHERE id = ?",
+            (added, liked, plays, last, track_id),
+        )
+
     def set_path(self, track_id: int, path: Path) -> None:
         self._db.run("UPDATE tracks SET path = ?, missing = 0 WHERE id = ?", (str(path), track_id))
 
