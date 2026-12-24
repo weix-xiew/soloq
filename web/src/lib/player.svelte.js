@@ -174,6 +174,9 @@ function prime() {
 /** The second that is heard right now, finer than `player.position`. Not reactive. */
 export const clock = () => engine.position;
 
+/** Watches the loudness of the notes, see the engine. */
+export const listen = () => engine.listen();
+
 let following = false;
 
 /** Moves the position smoothly while the song plays, in steps that are too small to see. */

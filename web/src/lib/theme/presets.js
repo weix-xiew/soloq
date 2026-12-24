@@ -188,6 +188,7 @@ export function surprise(random = Math.random) {
     nowPlaying: pick(random, "classic", "centred", "record", "poster"),
     nowSpin: random() < 0.5,
     spinSeconds: between(random, 8, 24),
+    nowRays: random() < 0.75,
     nowBackdrop: pick(random, "cover", "colour", "aurora"),
     lyricsWords: pick(random, "sweep", "sweep", "word"),
     lyricsBlur: between(random, 0, 90),

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
-import { audios, breakFiles, install, settle, tick } from "./fake-audio.js";
+import { analysers, audios, breakFiles, gains, install, settle, tick } from "./fake-audio.js";
 import { fakeServer, track } from "./setup.js";
 
 const session = install();
@@ -215,4 +215,21 @@ test("media keys and status", async () => {
   ]);
   putLibrary({ tracks: [track(2, { title: "New title" })] });
   assert.equal(player.current.title, "New title");
+});
+
+test("the sound is only watched while someone looks", async () => {
+  p.playTracks([1, 2]);
+  await settle();
+  const bytes = new Uint8Array(4);
+  const [one, two] = [p.listen(), p.listen()];
+  const before = analysers.length;
+  assert.ok(one.read(bytes) && two.read(bytes));
+  assert.deepEqual([bytes[0], one.rate, analysers.length], [200, 48000, before + 1]);
+  const watched = () => gains.filter((gain) => gain.heardBy.has(analysers.at(-1))).length;
+  assert.equal(watched(), 2, "both decks, for crossfades");
+  one.stop();
+  one.stop();
+  assert.equal(watched(), 2);
+  two.stop();
+  assert.equal(watched(), 0);
 });

@@ -9,9 +9,10 @@
 
   /**
    * The words of a song. With known times they fill as they are sung, and the lines move along;
-   * a click jumps to a line.
+   * a click jumps to a line. `onfound` learns whether there are any ("yes", "none" or "failed"): without them
+   * this shows nothing and the page looks different.
    */
-  let { track } = $props();
+  let { track, onfound } = $props();
 
   const WAIT = 3500; // ms after scrolling by hand before the text follows the song again
   const EARLY = 0.18; // seconds; a line lights up just before it is sung
@@ -19,7 +20,6 @@
   const LATER = 45; // ms every further line waits before it moves
 
   let data = $state.raw(null);
-  let error = $state.raw(null);
   let shift = $state(0);
   let free = $state(false); // the user is reading somewhere else
   let box = $state();
@@ -42,9 +42,10 @@
     return () => clearTimeout(timer);
   });
 
-  async function load() {
+  /** Also for trying again after a failure. */
+  export async function load() {
     const wanted = videoId;
-    data = error = null;
+    data = null;
     free = false;
     first = true;
     shift = shiftOf(wanted);
@@ -55,12 +56,13 @@
       const found = await api.get(`/api/lyrics/${wanted}?${query}`);
       if (wanted !== videoId) return;
       data = found;
+      onfound(found.lines.length ? "yes" : "none");
       if (!found.synced || found.exact !== null) return;
       // The lines are here at once; when each word is sung takes a little longer to find out.
       const exact = await api.get(`/api/lyrics/${wanted}?${query}&words=1`).catch(() => null);
       if (exact?.exact && wanted === videoId) data = exact;
-    } catch (failure) {
-      if (wanted === videoId) error = failure;
+    } catch {
+      if (wanted === videoId) onfound("failed");
     }
   }
 
@@ -149,16 +151,9 @@
   style:--speed={theme.lyricsSpeed / 100}
   aria-label="Lyrics"
 >
-  {#if error}
-    <div class="empty">
-      <p>{error.message}</p>
-      <button class="btn" onclick={load}>Try again</button>
-    </div>
-  {:else if !data}
+  {#if !data}
     <div class="wait" aria-label="Looking for the lyrics">{#each [62, 84, 48, 73, 56] as width, i (width)}<i style:width="{width}%" style:animation-delay="{i * 0.12}s"></i>{/each}</div>
-  {:else if !data.lines.length}
-    <div class="empty"><p>No lyrics found for this song.</p></div>
-  {:else}
+  {:else if data.lines.length}
     <!-- svelte-ignore a11y_no_static_element_interactions -->
     <div class="scroll" bind:this={box} onwheel={browse} onpointerdown={(event) => event.target === box && browse()}>
       {#each data.lines as line, i (i)}
@@ -369,17 +364,6 @@
   }
   .shift .num:disabled {
     opacity: 1;
-  }
-  .empty {
-    align-self: center;
-    display: grid;
-    justify-items: start;
-    gap: 14px;
-    font-size: 17px;
-    color: rgb(from var(--text) r g b / 0.72);
-  }
-  .centre .empty {
-    justify-items: center;
   }
   .wait {
     align-self: center;

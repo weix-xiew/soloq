@@ -181,6 +181,7 @@
   <Choice title="Background" options={[["cover", "Blurred cover"], ["colour", "Colour"], ["aurora", "Moving lights"], ["plain", "Plain"]]} value={theme.nowBackdrop} onselect={set("nowBackdrop")} />
   {#if theme.nowPlaying === "classic" || theme.nowPlaying === "centred"}<Toggle title="Cover turns like a record" value={theme.nowSpin} onselect={set("nowSpin")} />{/if}
   {#if theme.nowPlaying === "record" || theme.barCover === "record" || (theme.nowSpin && theme.nowPlaying !== "poster")}<Range title="One turn takes" value={theme.spinSeconds} min={4} max={60} unit="s" onselect={set("spinSeconds")} />{/if}
+  {#if theme.nowPlaying !== "poster"}<Toggle title="Rays move with the music" note="Around the cover when it is in the middle: in the centred style, and for songs without lyrics." value={theme.nowRays} onselect={set("nowRays")} />{/if}
   <Toggle title="Lyrics" value={theme.lyrics} onselect={set("lyrics")} />
   {#if theme.lyrics}
     <Range title="Size of the lyrics" value={theme.lyricsSize} min={60} max={170} step={5} onselect={set("lyricsSize")} />

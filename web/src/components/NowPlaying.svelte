@@ -1,6 +1,5 @@
 <script>
-  import { onMount } from "svelte";
-  import { tick } from "svelte";
+  import { onMount, tick } from "svelte";
   import { fade, fly, scale } from "svelte/transition";
   import { api } from "../lib/api.js";
   import { library } from "../lib/library.svelte.js";
@@ -17,6 +16,7 @@
   import HeartButton from "./HeartButton.svelte";
   import Icon from "./Icon.svelte";
   import Lyrics from "./Lyrics.svelte";
+  import Rays from "./Rays.svelte";
   import Timeline from "./Timeline.svelte";
   import Transport from "./Transport.svelte";
   import Volume from "./Volume.svelte";
@@ -28,7 +28,14 @@
   const track = $derived(player.current);
   const style = $derived(look.theme.nowPlaying);
   const backdrop = $derived(look.theme.nowBackdrop);
-  const singing = $derived(look.theme.lyrics);
+  let lyrics = $state();
+  /** Of the last song that was looked up: the page only changes once it is known what the next one needs. */
+  let found = $state("yes");
+  const alone = $derived(look.theme.lyrics && found !== "yes");
+  const singing = $derived(look.theme.lyrics && !alone);
+  /** Without words there is nothing to make room for, so the cover takes the middle. */
+  const layout = $derived(alone && style !== "poster" ? "centred" : style);
+  const rays = $derived(look.theme.nowRays && layout === "centred" && !singing && look.theme.motion === "full");
   const full = $derived(ui.nowPlaying === "screen");
   const href = $derived(track && albumHref(track));
   const album = $derived(track && (library.album(track.albumId) ?? (track.album && { title: track.album.name })));
@@ -42,7 +49,8 @@
   /** When the lyrics come or go, the cover and the title travel to their new places instead of jumping there. */
   $effect.pre(() => {
     void singing;
-    void style;
+    void layout;
+    void rays;
     if (!screen || look.theme.motion !== "full") return;
     const before = places().map((element) => element.getBoundingClientRect());
     tick().then(() => {
@@ -86,7 +94,7 @@
 
 {#if track}
   <!-- svelte-ignore a11y_no_static_element_interactions -->
-  <div bind:this={screen} class={["screen", style, backdrop, { singing, idle: full && idle && player.playing, "dark-scene": ["cover", "colour"].includes(backdrop) && !look.colors.dark }]} in:fly={{ y: look.theme.motion === "full" ? 70 : 0, duration: ms(620), easing: spring }} out:fly={{ y: look.theme.motion === "full" ? 50 : 0, duration: ms(240) }} onclick={follow} onpointermove={wake} onpointerdown={wake} onkeydown={wake}>
+  <div bind:this={screen} class={["screen", layout, backdrop, { singing, rays, idle: full && idle && player.playing, "dark-scene": ["cover", "colour"].includes(backdrop) && !look.colors.dark }]} in:fly={{ y: look.theme.motion === "full" ? 70 : 0, duration: ms(620), easing: spring }} out:fly={{ y: look.theme.motion === "full" ? 50 : 0, duration: ms(240) }} onclick={follow} onpointermove={wake} onpointerdown={wake} onkeydown={wake}>
     {#if backdrop === "cover"}
       {#key artUrl(track, 160)}
         <div class="wash" transition:fade={{ duration: ms(900) }} style:background-image={artUrl(track, 160) ? `url("${artUrl(track, 160)}")` : null}></div>
@@ -98,9 +106,15 @@
     <div class="top">
       <button class="icon-btn" aria-label="Close" title="Close (Esc)" onclick={closeNowPlaying}><Icon name="caret-down" size={21} /></button>
       <span></span>
-      <button class={["icon-btn", { on: singing }]} aria-pressed={singing} aria-label="Lyrics" title={singing ? "Hide the lyrics (T)" : "Show the lyrics (T)"} onclick={() => change({ lyrics: !singing })}>
-        <Icon name="microphone-stage" size={21} />
-      </button>
+      {#if alone}
+        <button class="icon-btn" aria-label={found === "failed" ? "Look for the lyrics again" : "No lyrics"} title={found === "failed" ? "The lyrics couldn't be loaded. Click to try again" : "Nobody has written down the lyrics of this song"} aria-disabled={found !== "failed"} onclick={() => found === "failed" && lyrics.load()}>
+          <Icon name="microphone-slash" size={21} />
+        </button>
+      {:else}
+        <button class={["icon-btn", { on: singing }]} aria-pressed={singing} aria-label="Lyrics" title={singing ? "Hide the lyrics (T)" : "Show the lyrics (T)"} onclick={() => change({ lyrics: !singing })}>
+          <Icon name="microphone-stage" size={21} />
+        </button>
+      {/if}
       <button class="icon-btn" aria-label={full ? "Exit full screen" : "Full screen"} title={full ? "Exit full screen" : "Full screen (F)"} onclick={() => openNowPlaying(full ? "window" : "screen")}>
         <Icon name={full ? "corners-in" : "corners-out"} size={21} />
       </button>
@@ -109,8 +123,9 @@
 
     <main>
       <div class="art">
+        {#if rays}<div class={["around", { resting: !player.playing }]} transition:fade={{ duration: ms(600) }}><Rays round={record || look.theme.covers === "circle"} /></div>{/if}
         {#key track.id}
-          <div class="piece" class:resting={!player.playing} in:scale={{ start: 0.9, duration: ms(700), easing: spring }} out:fade={{ duration: ms(320) }}>
+          <div class={["piece", { resting: !player.playing }]} in:scale={{ start: 0.9, duration: ms(700), easing: spring }} out:fade={{ duration: ms(320) }}>
             <div class={{ disc: record }} {@attach record && turning}>
               <Cover src={artUrl(track)} radius={record ? "50%" : "var(--art-l)"} lazy={false} />
             </div>
@@ -124,7 +139,7 @@
           {#if album}<p class="album">{#if href}<a class="link" {href}>{album.title}</a>{:else}{album.title}{/if}{album.year ? `, ${album.year}` : ""}</p>{/if}
         </div>
       {/key}
-      {#if singing}<div class="words" in:fly={{ x: look.theme.motion === "full" ? 60 : 0, duration: ms(750), easing: spring }} out:fade={{ duration: ms(90) }}><Lyrics {track} /></div>{/if}
+      {#if look.theme.lyrics}<div class="words" hidden={alone} in:fly={{ x: look.theme.motion === "full" ? 60 : 0, duration: ms(750), easing: spring }} out:fade={{ duration: ms(90) }}><Lyrics bind:this={lyrics} {track} onfound={(answer) => (found = answer)} /></div>{/if}
     </main>
 
     <div class="controls">
@@ -244,8 +259,8 @@
   .art {
     display: grid;
     align-self: center;
+    position: relative;
     width: min(58vh, 42vw);
-    filter: drop-shadow(0 30px 60px rgb(0 0 0 / calc(0.45 * var(--drop))));
   }
   .art > div {
     grid-area: 1 / 1;
@@ -262,6 +277,13 @@
   }
   .centred .text {
     padding-bottom: 0;
+  }
+  /* room for the rays, so they end before the title */
+  .rays main {
+    row-gap: clamp(54px, 9.5vh, 110px);
+  }
+  .rays .art {
+    width: min(41vh, 50vw);
   }
   .centred h1 {
     -webkit-line-clamp: 2;
@@ -282,7 +304,6 @@
     place-self: stretch;
     grid-template: 100% / 100%;
     width: auto;
-    filter: none;
     /* fades out below the song and the controls, so they are readable on any picture */
     mask-image: linear-gradient(to right, #000 62%, transparent), linear-gradient(to bottom, #000 52%, transparent 84%);
     mask-composite: intersect;
@@ -358,8 +379,12 @@
     padding-left: clamp(28px, 3vw, 60px);
   }
   /* the cover leans back while the music rests */
-  .piece {
+  .piece,
+  .around {
     transition: scale calc(700ms / var(--pace)) var(--spring);
+  }
+  .piece {
+    filter: drop-shadow(0 30px 60px rgb(0 0 0 / calc(0.45 * var(--drop))));
   }
   .resting {
     scale: 0.93;
@@ -367,6 +392,7 @@
   .poster .piece {
     display: grid;
     scale: none;
+    filter: none;
   }
   .disc {
     position: relative;
@@ -397,7 +423,8 @@
     -webkit-line-clamp: 4;
     line-clamp: 4;
     overflow: hidden;
-    padding-bottom: 0.08em;
+    padding-bottom: 0.18em; /* letters that reach below the line */
+    margin-bottom: -0.1em;
     font-family: var(--title-font);
     text-transform: var(--title-case);
     font-size: clamp(38px, 5.6vw, 108px);

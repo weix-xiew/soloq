@@ -42,6 +42,7 @@ import ArrowElbowDownRight from "@phosphor-icons/core/assets/regular/arrow-elbow
 import Disc from "@phosphor-icons/core/assets/regular/disc.svg?raw";
 import Minus from "@phosphor-icons/core/assets/regular/minus.svg?raw";
 import GlobeSimple from "@phosphor-icons/core/assets/regular/globe-simple.svg?raw";
+import MicrophoneSlash from "@phosphor-icons/core/assets/regular/microphone-slash.svg?raw";
 import MicrophoneStage from "@phosphor-icons/core/assets/regular/microphone-stage.svg?raw";
 import ShareNetwork from "@phosphor-icons/core/assets/regular/share-network.svg?raw";
 import Sparkle from "@phosphor-icons/core/assets/regular/sparkle.svg?raw";
@@ -102,6 +103,7 @@ export const regular = {
   "disc": body(Disc),
   "minus": body(Minus),
   "globe-simple": body(GlobeSimple),
+  "microphone-slash": body(MicrophoneSlash),
   "microphone-stage": body(MicrophoneStage),
   "share-network": body(ShareNetwork),
   "sparkle": body(Sparkle),

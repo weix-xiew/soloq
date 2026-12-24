@@ -61,6 +61,7 @@ export const DEFAULT = {
   nowPlaying: "classic", // classic | centred | record | poster
   nowSpin: true, // the cover turns like a record, in the classic and centred style
   spinSeconds: 16, // one turn
+  nowRays: true, // around the cover in the middle, moving with the sound
   nowBackdrop: "cover", // cover | colour | aurora | plain
   lyrics: true, // on the page of the song
   lyricsSize: 100, // %
@@ -152,6 +153,7 @@ const CHECKS = {
   nowPlaying: oneOf("classic", "centred", "record", "poster"),
   nowSpin: boolean,
   spinSeconds: number(4, 60),
+  nowRays: boolean,
   nowBackdrop: oneOf("cover", "colour", "aurora", "plain"),
   lyrics: boolean,
   lyricsSize: number(60, 170),

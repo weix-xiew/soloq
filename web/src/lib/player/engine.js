@@ -24,6 +24,8 @@ function curve(from, to) {
 
 export function createEngine(hooks) {
   let context = null;
+  let analyser = null; // only while someone watches the sound
+  let watching = 0;
   let master = null;
   let active = null; // the deck of the current song
   let idle = null;
@@ -75,6 +77,17 @@ export function createEngine(hooks) {
       }
     }
     if (context.state !== "running") context.resume();
+  }
+
+  /** Taps the sound before the master volume, so a quiet player moves as much as a loud one. */
+  function tap() {
+    if (analyser || !context) return;
+    analyser = context.createAnalyser();
+    analyser.fftSize = 2048;
+    analyser.smoothingTimeConstant = 0.55;
+    analyser.minDecibels = -78;
+    analyser.maxDecibels = -16;
+    for (const deck of [active, idle]) deck.gain.connect(analyser);
   }
 
   /** A running audio context keeps a thread busy even in silence. */
@@ -347,6 +360,29 @@ export function createEngine(hooks) {
     setVolume(value) {
       volume = value;
       master?.gain.setTargetAtTime(value, context.currentTime, 0.015);
+    },
+    /** Lets someone watch the sound until they call `stop`. `read` fills 1024 bytes, or returns false before the first sound. */
+    listen() {
+      let done = false;
+      watching += 1;
+      return {
+        get rate() {
+          return context.sampleRate;
+        },
+        read(bytes) {
+          tap();
+          analyser?.getByteFrequencyData(bytes);
+          return analyser !== null;
+        },
+        stop() {
+          if (done) return;
+          done = true;
+          watching -= 1;
+          if (watching || !analyser) return;
+          for (const deck of [active, idle]) deck.gain.disconnect(analyser);
+          analyser = null;
+        },
+      };
     },
     setCrossfade(seconds) {
       crossfade = seconds;

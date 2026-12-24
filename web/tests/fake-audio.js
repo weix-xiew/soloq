@@ -75,12 +75,37 @@ class FakeParam {
   }
 }
 
-const node = () => ({ gain: new FakeParam(), connect: (to) => to });
+const node = () => ({
+  gain: new FakeParam(),
+  heardBy: new Set(),
+  connect(to) {
+    this.heardBy.add(to);
+    return to;
+  },
+  disconnect(to) {
+    this.heardBy.delete(to);
+  },
+});
+
+/** Every analyser that was made, with the loudness it reports. */
+export const analysers = [];
+
+export const gains = [];
 
 class FakeContext {
   state = "running";
   currentTime = 0;
-  createGain = node;
+  sampleRate = 48000;
+  createGain() {
+    const made = node();
+    gains.push(made);
+    return made;
+  }
+  createAnalyser() {
+    const made = { getByteFrequencyData: (bytes) => bytes.fill(200) };
+    analysers.push(made);
+    return made;
+  }
   createMediaElementSource = node;
   async resume() {
     this.state = "running";
