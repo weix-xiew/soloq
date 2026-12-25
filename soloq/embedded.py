@@ -1,7 +1,7 @@
-"""SoloQ's core inside another app. The iPhone app runs it in its own process and asks it without a network.
+"""SoloQ's core inside another app. The apps for phones run it in their own process and ask it without a network.
 
-Every message is one line of JSON, a line break, and the raw body. `ios/SoloQ/Python/PythonHost.m` calls the
-three functions at the end.
+Every message is one line of JSON, a line break, and the raw body. `ios/SoloQ/Python/PythonHost.m` and Android's
+`Engine.kt` call the three functions at the end. Android hands over arrays of Java instead of bytes.
 """
 
 from __future__ import annotations
@@ -106,12 +106,12 @@ def start(folder: bytes) -> bytes:
     global _core
     with _starting:
         if _core is None:
-            _core = Core(Path(folder.decode()))
+            _core = Core(Path(bytes(folder).decode()))
     return b""
 
 
 def request(message: bytes) -> bytes:
-    head, _, body = message.partition(b"\n")
+    head, _, body = bytes(message).partition(b"\n")
     asked = json.loads(head)
     status, media_type, answer = _running().request(asked["method"], asked["path"], body)
     return json.dumps({"status": status, "type": media_type}).encode() + b"\n" + answer

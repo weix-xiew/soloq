@@ -10,7 +10,6 @@ import uuid
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-from PIL import Image, ImageOps, UnidentifiedImageError
 from starlette.responses import FileResponse
 from starlette.routing import Route
 
@@ -20,6 +19,8 @@ from .http import Call, route
 from .shell import Look, Shell
 
 if TYPE_CHECKING:
+    from PIL import Image
+
     from ..container import Services
 
 MAX_SIDE = 2560
@@ -41,6 +42,8 @@ def routes(services: Services, shell: Shell) -> list[Route]:
             return {"picture": None}
 
     def save(call: Call) -> dict[str, Any]:
+        from PIL import Image
+
         image = _open(call.body)
         image.thumbnail((MAX_SIDE, MAX_SIDE), Image.Resampling.LANCZOS)
         partial = file().with_name(f"wallpaper.{uuid.uuid4().hex}.tmp")
@@ -80,6 +83,8 @@ def routes(services: Services, shell: Shell) -> list[Route]:
 
 
 def _open(data: bytes) -> Image.Image:
+    from PIL import Image, ImageOps, UnidentifiedImageError  # only on computers: Android has no Pillow
+
     unreadable = ApiError("invalid", "SoloQ can't read this image. Use a JPEG, PNG or WebP file.")
     try:
         image = Image.open(io.BytesIO(data))

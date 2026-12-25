@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import colorsys
 import hashlib
-import io
 import os
 import re
 import threading
@@ -12,12 +11,17 @@ import time
 import uuid
 from collections import OrderedDict
 from pathlib import Path
+from typing import Any
 from urllib.parse import urlsplit
 
 import requests
-from PIL import Image, ImageOps, UnidentifiedImageError
 
 from .errors import OnlineError, offline
+
+try:
+    from . import pictures
+except ImportError:  # no Pillow
+    from . import pictures_android as pictures  # type: ignore[no-redef]
 
 LARGE, SMALL = 720, 160
 _MAX_BYTES = 15 * 1024 * 1024
@@ -117,20 +121,19 @@ class Covers:
         image = _open(data)
         if trim_bars:
             image = _without_bars(image)
-        side = min(image.size)
-        small = ImageOps.fit(image, (SMALL, SMALL), Image.Resampling.LANCZOS)
-        large = ImageOps.fit(image, (min(LARGE, side),) * 2, Image.Resampling.LANCZOS)
+        small = pictures.square(image, SMALL)
+        large = pictures.square(image, min(LARGE, *pictures.size(image)))
         for picture, is_small, quality in ((large, False, 90), (small, True, 85)):
             self._write(self._file(id, is_small), picture, quality)
         return id, vivid_colour(small)
 
-    def _write(self, target: Path, picture: Image.Image, quality: int) -> None:
+    def _write(self, target: Path, picture: Any, quality: int) -> None:
         if target.is_file():
             os.utime(target)  # keeps it safe from prune until it is referenced
             return
         partial = target.with_name(f"{target.stem}.{uuid.uuid4().hex}.tmp")
         try:
-            picture.save(partial, "JPEG", quality=quality, optimize=True, progressive=True)
+            pictures.write(picture, partial, quality)
             os.replace(partial, target)
         except PermissionError:
             if not target.is_file():  # otherwise another thread saved the same picture first
@@ -144,49 +147,35 @@ def _host_is(url: str, *domains: str) -> bool:
     return any(host == domain or host.endswith(f".{domain}") for domain in domains)
 
 
-def _open(data: bytes) -> Image.Image:
+def _open(data: bytes) -> Any:
     unreadable = OnlineError("invalid", "SoloQ can't read this image. Use a JPEG, PNG or WebP file.")
     if not data or len(data) > _MAX_BYTES:
         raise unreadable
     try:
-        image = Image.open(io.BytesIO(data))
-        if image.width * image.height > _MAX_PIXELS:
-            raise unreadable
-        image = ImageOps.exif_transpose(image)
-        if image.mode in ("RGBA", "LA", "PA") or "transparency" in image.info:
-            image = image.convert("RGBA")
-            backdrop = Image.new("RGBA", image.size, (18, 18, 20, 255))
-            image = Image.alpha_composite(backdrop, image)
-        return image.convert("RGB")
-    except (UnidentifiedImageError, OSError, ValueError, SyntaxError, Image.DecompressionBombError) as error:
+        return pictures.read(data, _MAX_PIXELS)
+    except ValueError as error:
         raise unreadable from error
 
 
-def _without_bars(image: Image.Image) -> Image.Image:
+def _without_bars(image: Any) -> Any:
     """YouTube's 4:3 thumbnails put black bars above and below a widescreen picture."""
-    width, height = image.size
+    width, height = pictures.size(image)
     bar = (height - round(width * 9 / 16)) // 2
     if abs(width * 3 - height * 4) > 8 or bar < 4:
         return image
-    grey = image.convert("L")
-    strips = (grey.crop((0, 0, width, bar - 2)), grey.crop((0, height - bar + 2, width, height)))
-    if any(strip.getextrema()[1] > 28 for strip in strips):
+    strips = ((0, 0, width, bar - 2), (0, height - bar + 2, width, height))
+    if any(pictures.brightest(image, strip) > 28 for strip in strips):
         return image
-    return image.crop((0, bar, width, height - bar))
+    return pictures.crop(image, (0, bar, width, height - bar))
 
 
-def vivid_colour(image: Image.Image) -> str | None:
+def vivid_colour(image: Any) -> str | None:
     """The most characteristic colour as "#rrggbb", or None for a grey picture."""
-    palette_image = image.resize((64, 64), Image.Resampling.BILINEAR).quantize(16, Image.Quantize.MEDIANCUT)
-    palette = palette_image.getpalette()
-    total = 64 * 64
     best, best_score, coloured = None, 0.0, 0.0
-    for count, index in palette_image.getcolors():
-        red, green, blue = palette[index * 3 : index * 3 + 3]
+    for share, (red, green, blue) in pictures.palette(image):
         _, saturation, value = colorsys.rgb_to_hsv(red / 255, green / 255, blue / 255)
         if saturation < 0.18 or value < 0.16:
             continue
-        share = count / total
         coloured += share
         score = share**0.5 * saturation * (0.35 + 0.65 * value)
         if score > best_score:
