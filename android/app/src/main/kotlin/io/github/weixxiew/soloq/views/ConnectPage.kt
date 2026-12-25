@@ -33,8 +33,8 @@ fun ConnectPage() {
                 Text("If you use SoloQ on Windows, your songs and playlists can be copied here. The phone works without it, too.", color = Styles.quiet, textAlign = TextAlign.Center)
                 Column(Modifier.padding(vertical = 8.dp).fillMaxWidth().clip(rounded(20.dp)).background(Styles.card).padding(20.dp), Arrangement.spacedBy(16.dp)) {
                     listOf(
-                        "Open SoloQ on your computer and go to Settings, Phone.",
-                        "Turn on “Copy music to a phone”. A code appears.",
+                        "Open SoloQ on your computer and go to Settings, iPhone.",
+                        "Turn on “Copy music to an iPhone”. A code appears.",
                         "Scan it here. Both have to be on the same Wi-Fi.",
                     ).forEachIndexed { at, step ->
                         Row {

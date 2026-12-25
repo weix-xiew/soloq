@@ -1,0 +1,55 @@
+# Builds and tests the Android app. From the branch android it is published as a pre-release of its own, which
+# leaves releases/latest, and with it the updates of the Windows app, alone.
+name: Android app
+on:
+  workflow_dispatch:
+  push:
+    branches: [android]
+    paths: ["android/**", "soloq/**", ".github/workflows/android.yml"]
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+      - name: Test and build
+        working-directory: android
+        run: |
+          export SOLOQ_PYTHON="$(which python)"
+          bash gradlew --console=plain :app:testDebugUnitTest :app:assembleRelease
+          mkdir -p ../out
+          cp app/build/outputs/apk/release/app-release.apk ../out/SoloQ.apk
+      - name: Check the package
+        run: |
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$tools/apksigner" verify --print-certs out/SoloQ.apk
+          "$tools/aapt2" dump badging out/SoloQ.apk | grep -E "^package|^native-code|sdkVersion"
+      - uses: actions/upload-artifact@v5
+        with:
+          name: apk
+          path: out/SoloQ.apk
+      - name: Publish as a pre-release
+        if: github.ref == 'refs/heads/android'
+        run: |
+          version=$(sed -n 's/^__version__ = "\(.*\)"/\1/p' soloq/__init__.py)
+          tag="android-$version-test$GITHUB_RUN_NUMBER"
+          gh release create "$tag" out/SoloQ.apk --target "$GITHUB_SHA" --prerelease --latest=false --title "SoloQ for Android (test $GITHUB_RUN_NUMBER)" \
+            --notes "Test version for Android 8 and newer, 64-bit ARM. Test versions don't have a lasting signature yet: uninstall the previous one first, which also deletes the music downloaded in it."

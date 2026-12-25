@@ -26,6 +26,9 @@ android {
         targetSdk = 36
         versionName = version
         versionCode = version.split(".").fold(0) { all, part -> all * 100 + part.toInt() }
+        // `-Preleases=http://…` tries an update without publishing one.
+        val releases = providers.gradleProperty("releases").getOrElse("https://api.github.com/repos/weix-xiew/soloq/releases/latest")
+        buildConfigField("String", "RELEASES", "\"$releases\"")
         ndk { abiFilters += if (emulator) "x86_64" else "arm64-v8a" }
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

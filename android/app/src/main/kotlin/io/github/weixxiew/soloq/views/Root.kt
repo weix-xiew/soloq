@@ -21,13 +21,17 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -94,7 +98,7 @@ fun Root() {
                     else if (targetState.depth >= initialState.depth) (slideInHorizontally(ease) { it / 5 } + fadeIn(tween(220))) togetherWith fadeOut(tween(160))
                     else fadeIn(tween(220)) togetherWith (slideOutHorizontally(ease) { it / 5 } + fadeOut(tween(180)))
                 },
-                label = "pages",
+                modifier = Modifier.windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Horizontal)), label = "pages",
             ) { shown -> states.SaveableStateProvider("${shown.tab} ${shown.place?.number}") { Shown(shown.tab, shown.place?.page) } }
         }
         BackHandler(ui.pages.isNotEmpty() || ui.tab != Ui.Tab.Home) { if (ui.pages.isEmpty()) ui.open(Ui.Tab.Home) else ui.back() }
@@ -163,7 +167,7 @@ private fun TabButton(tab: Ui.Tab, title: String, icon: ImageVector, modifier: M
         modifier.fillMaxHeight().clickable(remember { MutableInteractionSource() }, null, role = Role.Tab) { ui.open(tab) }.semantics { selected = chosen },
         Arrangement.spacedBy(3.dp, Alignment.CenterVertically), Alignment.CenterHorizontally,
     ) {
-        BadgedBox({ if (news > 0) Badge { Text("$news") } else if (news < 0) Badge() }) { Icon(icon, null, Modifier.size(25.dp), tint = color) }
+        BadgedBox({ if (news != 0) Badge(containerColor = Styles.accent, contentColor = MaterialTheme.colorScheme.onPrimary) { if (news > 0) Text("$news") } }) { Icon(icon, null, Modifier.size(25.dp), tint = color) }
         Text(title, color = color, style = MaterialTheme.typography.labelMedium, fontWeight = if (chosen) FontWeight.Bold else FontWeight.Medium)
     }
 }

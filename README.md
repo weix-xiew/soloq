@@ -35,6 +35,17 @@ S bezplatným Apple ID appka funguje 7 dní, potom ju treba tým istým postupom
 
 **Hudba z počítača (nepovinné).** Ak máš SoloQ aj vo Windowse, vie si z neho appka skopírovať skladby, playlisty, covery a texty cez domácu Wi-Fi. Na počítači otvor Settings, iPhone, zapni **Copy music to an iPhone** a kód naskenuj v appke v časti Settings, **Copy music from a computer**. Keď sa Windows opýta na prístup k sieti, povoľ ho. iPhone sa zas opýta na lokálnu sieť. Čo si v telefóne zmazal alebo upravil, to kopírovanie neprepíše. Srdiečka a počty prehratí sa prenášajú oboma smermi.
 
+## Android
+
+Samostatná appka pre Android 8 a novší (telefóny s 64-bitovým procesorom ARM, teda takmer všetky). Vie to isté čo appka pre iPhone a počítač nepotrebuje.
+
+**Je to testovacia verzia.** Nájdeš ju v časti **Releases** pod názvom „SoloQ for Android“:
+
+1. V telefóne stiahni `SoloQ.apk` a otvor ho.
+2. Keď sa Android opýta, povoľ prehliadaču inštaláciu neznámych aplikácií. Play Protect môže upozorniť, že vývojára nepozná.
+
+Testovacie verzie ešte nemajú stály podpis, preto sa novšia nedá nainštalovať cez staršiu. Starú treba najprv odinštalovať, čím sa zmaže aj hudba stiahnutá v nej.
+
 ## Spustenie zo zdrojového kódu
 
 Zo zdrojového kódu (Python 3.11 alebo novší, overené s 3.14):
@@ -82,6 +93,7 @@ web/        Svelte: rozhranie a prehrávač
 tests/      testy backendu
 web/tests/  testy frontendu
 ios/        Swift: appka pre iPhone, zostavuje ju GitHub (.github/workflows/ios.yml)
+android/    Kotlin: appka pre Android, zostavuje ju GitHub (.github/workflows/android.yml)
 docs/ARCHITECTURE.md  rozhrania medzi časťami
 ```
 

@@ -56,7 +56,7 @@ class Updates(private val context: Context, private val ui: Ui, private val scop
     }
 
     private suspend fun look(): Boolean {
-        val release: Release = json.decodeFromString(open("https://api.github.com/repos/weix-xiew/soloq/releases/latest") { it.inputStream.readBytes().decodeToString() })
+        val release: Release = json.decodeFromString(open(BuildConfig.RELEASES) { it.inputStream.readBytes().decodeToString() })
         val version = release.tag_name.removePrefix("v")
         val file = release.assets.firstOrNull { it.name == "SoloQ.apk" }
         val sum = file?.digest?.takeIf { it.startsWith("sha256:") }?.removePrefix("sha256:")

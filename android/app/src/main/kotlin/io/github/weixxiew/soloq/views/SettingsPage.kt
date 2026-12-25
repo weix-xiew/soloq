@@ -43,7 +43,7 @@ fun pair(link: String) {
     if (sync.pair(link)) {
         ui.open(Ui.Tab.Home) // shows how far it is
         ui.say("Connected to ${store.connection?.name}")
-    } else ui.say("That isn't a SoloQ code. Use the one from Settings, Phone in SoloQ on your computer.")
+    } else ui.say("That isn't a SoloQ code. Use the one from Settings, iPhone in SoloQ on your computer.")
 }
 
 @Composable

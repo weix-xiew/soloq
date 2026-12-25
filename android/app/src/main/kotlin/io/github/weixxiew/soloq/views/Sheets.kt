@@ -62,6 +62,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -78,6 +79,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.toArgb
@@ -442,8 +444,26 @@ private fun Mixer(value: String, part: Int, change: (String) -> Unit) {
     var brightness by remember(part) { mutableFloatStateOf(hsv[2]) }
     fun tell() = change(Color.hsv(hue.coerceIn(0f, 360f), saturation, brightness).hex)
     Column {
-        SliderRow("Colour", hue, 0f..360f) { hue = it; tell() }
-        SliderRow("Strength", saturation, 0f..1f) { saturation = it; tell() }
-        SliderRow("Brightness", brightness, 0f..1f) { brightness = it; tell() }
+        Mix("Colour", hue, 360f, List(7) { Color.hsv(it * 60f, 1f, 1f) }) { hue = it; tell() }
+        Mix("Strength", saturation, 1f, listOf(Color.hsv(hue, 0f, brightness), Color.hsv(hue, 1f, brightness))) { saturation = it; tell() }
+        Mix("Brightness", brightness, 1f, listOf(Color.Black, Color.hsv(hue, saturation, 1f))) { brightness = it; tell() }
+    }
+}
+
+/** A slider on the colours it leads to. */
+@Composable
+private fun Mix(title: String, value: Float, most: Float, colours: List<Color>, change: (Float) -> Unit) {
+    Column(Modifier.padding(vertical = 2.dp)) {
+        Text(title, color = Styles.quiet, style = MaterialTheme.typography.bodyMedium)
+        Box(contentAlignment = Alignment.Center) {
+            Box(Modifier.padding(horizontal = 4.dp).fillMaxWidth().height(16.dp).clip(CircleShape).background(Brush.horizontalGradient(colours)))
+            Slider(
+                value, change, Modifier.semantics { contentDescription = title }, valueRange = 0f..most,
+                colors = SliderDefaults.colors(
+                    thumbColor = MaterialTheme.colorScheme.onSurface, activeTrackColor = Color.Transparent, inactiveTrackColor = Color.Transparent,
+                    activeTickColor = Color.Transparent, inactiveTickColor = Color.Transparent,
+                ),
+            )
+        }
     }
 }

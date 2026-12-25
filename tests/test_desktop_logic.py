@@ -231,7 +231,7 @@ def test_every_module_of_the_app_can_be_loaded():
     import soloq
 
     for module in pkgutil.walk_packages(soloq.__path__, "soloq."):
-        if module.name != "soloq.__main__":
+        if module.name not in ("soloq.__main__", "soloq.services.pictures_android"):  # the second needs a phone
             importlib.import_module(module.name)
 
 

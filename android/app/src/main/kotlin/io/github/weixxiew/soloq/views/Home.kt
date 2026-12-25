@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.CheckCircle
@@ -36,6 +37,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -115,7 +117,9 @@ private fun LazyListScope.shelf(title: String, tracks: List<Track>) {
     if (tracks.isEmpty()) return
     item(title) {
         Heading(title, 22.dp)
-        LazyRow(contentPadding = PaddingValues(horizontal = side - 6.dp)) {
+        val row = rememberLazyListState()
+        LaunchedEffect(tracks.first().id) { row.scrollToItem(0) } // what is new is at the beginning
+        LazyRow(state = row, contentPadding = PaddingValues(horizontal = side - 6.dp)) {
             items(tracks, { it.id }) { track ->
                 Column(
                     Modifier.clip(rounded(14.dp)).combinedClickable(onLongClick = { ui.sheet = Ui.Sheet.OfTrack(track) }) { player.play(tracks, track, from = title) }

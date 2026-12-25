@@ -68,7 +68,7 @@ private fun JobRow(job: Job) {
         onClick = track?.let { { player.play(listOf(it), it, from = "Downloads") } },
         lead = { Cover(track?.cover ?: job.thumb, track?.color, 48.dp, shape = rounded(7.dp)) },
         below = {
-            if (job.active) {
+            if (job.active && job.status != "queued") {
                 val progress by animateFloatAsState((job.progress ?: 0.0).toFloat().coerceIn(0f, 1f), label = "progress")
                 LinearProgressIndicator({ progress }, Modifier.fillMaxWidth().padding(top = 6.dp, end = 8.dp), drawStopIndicator = {})
             }
