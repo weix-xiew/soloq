@@ -16,6 +16,9 @@ Vzdy sa ti stiahne najnovsia verzia. Ako ju nainstalovat, mas napisane nizsie.
 
 - **Hladanie a prehravanie**: pesnicky, albumy, interpreti aj playlisty. Pustis ich rovno, nic netreba najprv stahovat.
 - **Stahovanie**: na PC ako MP3, na mobile ako M4A, vzdy aj s coverom a menami. Staci vlozit odkaz a stiahne sa pokojne cely album alebo playlist.
+- **Import zo Spotify, Apple Music a Tidalu**: vlozis odkaz na playlist, album alebo pesnicku a SoloQ ju najde na YouTube Music. Prihlasovat sa nikam netreba, playlist len musi byt verejny. Spotify takto ukaze najviac 100 pesniciek z jedneho playlistu.
+- **Kvalita stahovania**: na PC MP3 od 128 do 320 kbps alebo original bez konvertovania, na mobile najlepsia alebo mensia, ked setris miesto a data.
+- **Vypadok netu**: co mas stiahnute, hra dalej. Zastavene stahovanie sa samo rozbehne, ked je net spat.
 - **Playlisty**: spravis si vlastne, posles ich kamosovi ako kod a appka ti ku kazdemu odporuci dalsie pesnicky.
 - **Texty**: idu spolu s hudbou a svieti prave ten riadok, co sa spieva. Ked ich chces po slovach, prepnes si to v nastaveniach.
 - **Vzhlad**: 19 hotovych vzhladov vratane Liquid Glass a k tomu si zmenis skoro vsetko, farby, pozadie, pismo, tvary, animacie aj to, co mas na uvodnej stranke. Svoj vzhlad posles kamosovi ako kod.
@@ -77,11 +80,12 @@ Ked mas SoloQ aj na Windowse, vies si z neho cez domacu Wi-Fi skopirovat pesnick
 | M, S, R, L | Stlmit, nahodne, opakovat, srdiecko |
 | Q, T, F | Poradie pesniciek, text, cela obrazovka |
 | Ctrl + K | Hladanie |
-| Ctrl + V | Otvori skopirovany odkaz z YouTube alebo kod playlistu od kamosa |
+| Ctrl + V | Otvori skopirovany odkaz (YouTube, Spotify, Apple Music, Tidal) alebo kod playlistu od kamosa |
 | Alt + ← / → | Spat alebo dopredu |
 | Ctrl + Alt + 0 | Vrati povodny vzhlad |
 
 ## Ked nieco nejde
 
 - **Pesnicky z YouTube prestali hrat alebo sa stahovat.** YouTube sa casto meni. Na PC otvor Settings, Download engine, Check for updates a appku restartuj. Na mobile daj v Settings **Check now**.
+- **Pri importe nejaka pesnicka chyba alebo nesedi.** Na YouTube Music nemusi byt vsetko. Co SoloQ nenajde, to v zozname oznaci, a zvysok vies normalne stiahnut.
 - **Kde mam hudbu na PC?** V `Hudba\SoloQ`, zmenis to v Settings. Kniznica, covery a nastavenia su v `%LOCALAPPDATA%\SoloQ`.
