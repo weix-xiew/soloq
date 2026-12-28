@@ -2,6 +2,16 @@
 
 Appka na hudbu pre Windows, iPhone a Android. Najdes pesnicku na YouTube Music a hned si ju pustis, alebo si ju stiahnes a pocuvas aj bez netu. Ziadny ucet, ziadne reklamy, ziadne sledovanie a ziadny bloatware.
 
+## Stiahnut
+
+| | |
+|---|---|
+| **Windows** | [Stiahnut SoloQ-Setup.exe](https://github.com/weix-xiew/soloq/releases/latest/download/SoloQ-Setup.exe) |
+| **iPhone** | [Stiahnut SoloQ.ipa](https://github.com/weix-xiew/soloq/releases/latest/download/SoloQ.ipa) |
+| **Android** (testovacia verzia) | [Stiahnut SoloQ-Android.apk](https://github.com/weix-xiew/soloq/releases/latest/download/SoloQ-Android.apk) |
+
+Vzdy sa ti stiahne najnovsia verzia. Ako ju nainstalovat, mas napisane nizsie.
+
 ## Co to vie
 
 - **Hladanie a prehravanie**: pesnicky, albumy, interpreti aj playlisty. Pustis ich rovno, nic netreba najprv stahovat.
@@ -15,11 +25,11 @@ Appka na hudbu pre Windows, iPhone a Android. Najdes pesnicku na YouTube Music a
 
 ## Windows
 
-1. V [Releases](https://github.com/weix-xiew/soloq/releases/latest) stiahni `SoloQ-Setup.exe` a spusti ho.
+1. Stiahni [SoloQ-Setup.exe](https://github.com/weix-xiew/soloq/releases/latest/download/SoloQ-Setup.exe) a spusti ho.
 2. Windows mozno ukaze modre okno, ze appku nepozna, lebo nie je digitalne podpisana. Klikni na **Dalsie informacie** a potom **Spustit aj tak**.
 3. Hotovo, SoloQ mas v ponuke Start. Prava spravcu netreba a odinstalujes ho ako hociktory iny program.
 
-Nechces nic instalovat? Stiahni `SoloQ-…-win64.zip`, rozbal ho a spusti `SoloQ.exe`.
+Nechces nic instalovat? V [Releases](https://github.com/weix-xiew/soloq/releases/latest) stiahni `SoloQ-…-win64.zip`, rozbal ho a spusti `SoloQ.exe`.
 
 Na stahovanie do MP3 treba FFmpeg. Ked ho nemas, SoloQ si ho na poziadanie stiahne sam (39 MB).
 
@@ -31,7 +41,7 @@ Samostatna appka pre iOS 17 a novsi. **Pocitac na pouzivanie nepotrebuje**, hlad
 
 V App Store nie je, takze ju do mobilu dostanes cez [Sideloadly](https://sideloadly.io) z PC:
 
-1. Z [Releases](https://github.com/weix-xiew/soloq/releases/latest) stiahni `SoloQ.ipa`.
+1. Stiahni [SoloQ.ipa](https://github.com/weix-xiew/soloq/releases/latest/download/SoloQ.ipa).
 2. Nainstaluj Sideloadly, pripoj iPhone kablom a na mobile potvrd, ze pocitacu veris.
 3. Pretiahni `SoloQ.ipa` do Sideloadly, prihlas sa Apple ID a daj **Start**. Pokojne si na to sprav druhe Apple ID.
 4. Na iPhone zapni **Nastavenia, Sukromie a bezpecnost, Rezim vyvojara**. Po restarte este v **Vseobecne, VPN a sprava zariadenia** potvrd, ze svojmu Apple ID veris.
@@ -48,7 +58,7 @@ Samostatna appka pre Android 8 a novsi (64-bit ARM, cize skoro vsetky mobily). V
 
 **Zatial je to testovacia verzia.**
 
-1. V mobile otvor [Releases](https://github.com/weix-xiew/soloq/releases/latest), stiahni `SoloQ-Android.apk` a otvor ho.
+1. V mobile stiahni [SoloQ-Android.apk](https://github.com/weix-xiew/soloq/releases/latest/download/SoloQ-Android.apk) a otvor ho.
 2. Ked sa Android opyta, povol prehliadacu instalovat nezname appky. Play Protect mozno zahlasi, ze vyvojara nepozna.
 
 Testovacia verzia sa neda nainstalovat cez starsiu. Staru treba najprv odinstalovat a tym sa zmaze aj hudba, co v nej mas.
