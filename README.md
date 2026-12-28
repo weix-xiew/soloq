@@ -21,7 +21,8 @@ Vzdy sa ti stiahne najnovsia verzia. Ako ju nainstalovat, mas napisane nizsie.
 - **Vypadok netu**: co mas stiahnute, hra dalej. Zastavene stahovanie sa samo rozbehne, ked je net spat.
 - **Playlisty**: spravis si vlastne, posles ich kamosovi ako kod a appka ti ku kazdemu odporuci dalsie pesnicky.
 - **Texty**: idu spolu s hudbou a svieti prave ten riadok, co sa spieva. Ked ich chces po slovach, prepnes si to v nastaveniach.
-- **Vzhlad**: 19 hotovych vzhladov vratane Liquid Glass a k tomu si zmenis skoro vsetko, farby, pozadie, pismo, tvary, animacie aj to, co mas na uvodnej stranke. Svoj vzhlad posles kamosovi ako kod.
+- **Uvodna stranka z widgetov**: v nastaveniach si vyberies, co na nej chces, v akom poradi a ako to ma vyzerat. Napriklad naposledy hrane, najhranejsie, oblubeni interpreti, konkretny playlist alebo tvoja hudba v cislach.
+- **Vzhlad**: 19 hotovych vzhladov vratane Liquid Glass a k tomu si zmenis skoro vsetko, farby, pozadie, pismo, tvary, animacie. Svoj vzhlad posles kamosovi ako kod.
 - **Farby podla coveru**: appka sa prefarbi podla toho, co prave hra.
 
 > Stahuj len hudbu, na ktoru mas pravo: vlastne nahravky, veci s volnou licenciou alebo ked ti to autor dovolil. SoloQ neobchadza DRM, prihlasenie ani ochrany YouTube.
