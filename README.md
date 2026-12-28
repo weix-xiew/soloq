@@ -8,7 +8,7 @@ Appka na hudbu pre Windows, iPhone a Android. Najdes pesnicku na YouTube Music a
 |---|---|
 | **Windows** | [Stiahnut SoloQ-Setup.exe](https://github.com/weix-xiew/soloq/releases/latest/download/SoloQ-Setup.exe) |
 | **iPhone** | [Stiahnut SoloQ.ipa](https://github.com/weix-xiew/soloq/releases/latest/download/SoloQ.ipa) |
-| **Android** (testovacia verzia) | [Stiahnut SoloQ-Android.apk](https://github.com/weix-xiew/soloq/releases/latest/download/SoloQ-Android.apk) |
+| **Android** | [Stiahnut SoloQ-Android.apk](https://github.com/weix-xiew/soloq/releases/latest/download/SoloQ-Android.apk) |
 
 Vzdy sa ti stiahne najnovsia verzia. Ako ju nainstalovat, mas napisane nizsie.
 
@@ -56,12 +56,12 @@ Dlhsie stahovanie nechaj bezat s otvorenou appkou alebo ked hra hudba. iOS inak 
 
 Samostatna appka pre Android 8 a novsi (64-bit ARM, cize skoro vsetky mobily). Vie to iste co iPhone a pocitac tiez nepotrebuje.
 
-**Zatial je to testovacia verzia.**
-
 1. V mobile stiahni [SoloQ-Android.apk](https://github.com/weix-xiew/soloq/releases/latest/download/SoloQ-Android.apk) a otvor ho.
 2. Ked sa Android opyta, povol prehliadacu instalovat nezname appky. Play Protect mozno zahlasi, ze vyvojara nepozna.
 
-Testovacia verzia sa neda nainstalovat cez starsiu. Staru treba najprv odinstalovat a tym sa zmaze aj hudba, co v nej mas.
+**Mas verziu 1.7.0 alebo starsiu?** To bola este testovacia. Najprv ju odinstaluj, tym sa zmaze aj hudba, co v nej mas. Treba to len tento jeden raz.
+
+**Aktualizacie:** appka sama zisti, ze je nova verzia. Kliknes na **Update**, potvrdis instalaciu a hudba ti ostane.
 
 ## Hudba z PC do mobilu (ked chces)
 
