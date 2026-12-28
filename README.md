@@ -46,9 +46,9 @@ Dlhsie stahovanie nechaj bezat s otvorenou appkou alebo ked hra hudba. iOS inak 
 
 Samostatna appka pre Android 8 a novsi (64-bit ARM, cize skoro vsetky mobily). Vie to iste co iPhone a pocitac tiez nepotrebuje.
 
-**Zatial je to testovacia verzia.** V [Releases](https://github.com/weix-xiew/soloq/releases) sa vola „SoloQ for Android“:
+**Zatial je to testovacia verzia.**
 
-1. V mobile stiahni `SoloQ.apk` a otvor ho.
+1. V mobile otvor [Releases](https://github.com/weix-xiew/soloq/releases/latest), stiahni `SoloQ-Android.apk` a otvor ho.
 2. Ked sa Android opyta, povol prehliadacu instalovat nezname appky. Play Protect mozno zahlasi, ze vyvojara nepozna.
 
 Testovacia verzia sa neda nainstalovat cez starsiu. Staru treba najprv odinstalovat a tym sa zmaze aj hudba, co v nej mas.
