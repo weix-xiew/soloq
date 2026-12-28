@@ -1,0 +1,23 @@
+# Turns a branch like publish/v1.8.0, which tools/publish.ps1 of the app sends here, into a release.
+name: Publish
+on:
+  push:
+    branches: ["publish/**"]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          tag="${GITHUB_REF_NAME#publish/}"
+          options=(--title "$(cat release/title.txt)" --notes-file release/notes.md --target main)
+          if [ -f release/test ]; then options+=(--prerelease --latest=false); fi
+          gh release create "$tag" release/files/* "${options[@]}"
+          git push origin --delete "$GITHUB_REF_NAME"
