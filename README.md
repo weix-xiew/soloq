@@ -67,9 +67,9 @@ Samostatna appka pre Android 8 a novsi (64-bit ARM, cize skoro vsetky mobily). V
 
 **Aktualizacie:** appka sama zisti, ze je nova verzia. Kliknes na **Update**, potvrdis instalaciu a hudba ti ostane.
 
-## Hudba z PC do mobilu (ked chces)
+## Hudba medzi PC a mobilom (ked chces)
 
-Ked mas SoloQ aj na Windowse, vies si z neho cez domacu Wi-Fi skopirovat pesnicky, playlisty, covery aj texty. Funguje to pre iPhone aj Android. Na PC otvor Settings, Phone a zapni **Copy music to a phone**. V mobile daj Settings, **Copy music from a computer** a naskenuj kod. Co si si v mobile zmazal alebo upravil, to sa neprepise.
+Ked mas SoloQ aj na Windowse, vies si z neho cez domacu Wi-Fi skopirovat pesnicky, playlisty, covery aj texty. Funguje to aj naopak: co si pridas v mobile, pribudne aj v PC. Je to pre iPhone aj Android. Na PC otvor Settings, Phone a zapni **Copy music to and from a phone**. V mobile daj Settings, **Copy music from and to a computer** a naskenuj kod. Obe strany musia byt na rovnakej Wi-Fi a SoloQ na PC zapnute. Co zmazes na jednej strane, ostane na druhej.
 
 ## Skratky na PC
 
